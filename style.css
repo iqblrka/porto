@@ -304,3 +304,12 @@ body {
 .lihat-detail-btn {
     transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
+
+/* ============================
+   BACK TO TOP BUTTON
+   ============================ */
+.btn-back-top.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}

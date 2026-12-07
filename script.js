@@ -198,6 +198,28 @@ function initContactForm() {
 }
 
 /* ============================
+   BACK TO TOP BUTTON
+   ============================ */
+function initBackToTop() {
+    const btn = document.getElementById('back-to-top');
+    if (!btn) return;
+
+    // Tampilkan setelah scroll 400px dari atas
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 400) {
+            btn.classList.add('show');
+        } else {
+            btn.classList.remove('show');
+        }
+    }, { passive: true });
+
+    // Klik → scroll ke atas dengan smooth
+    btn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+}
+
+/* ============================
    INIT — Tunggu DOM siap
    ============================ */
 document.addEventListener('DOMContentLoaded', () => {
@@ -207,4 +229,5 @@ document.addEventListener('DOMContentLoaded', () => {
     initNavbarScroll();
     initScrollReveal();
     initContactForm();
+    initBackToTop();
 });
