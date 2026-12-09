@@ -1,0 +1,36 @@
+{
+  "name": "porto",
+  "version": "1.0.0",
+  "description": "Portfolio Muhammad Iqbal Rakha — Junior Developer (Web, Desktop, Mobile)",
+  "scripts": {
+    "build": "tailwindcss -i ./input.css -o ./style.css --minify",
+    "build:dev": "tailwindcss -i ./input.css -o ./style.css",
+    "watch": "tailwindcss -i ./input.css -o ./style.css --watch",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iqblrka/porto.git"
+  },
+  "keywords": [
+    "portfolio",
+    "web",
+    "tailwind"
+  ],
+  "author": "Muhammad Iqbal Rakha",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/iqblrka/porto/issues"
+  },
+  "homepage": "https://github.com/iqblrka/porto#readme",
+  "devDependencies": {
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.17"
+  },
+  "dependencies": {
+    "@nodelib/fs.stat": "^4.0.0",
+    "@nodelib/fs.walk": "^3.0.1"
+  }
+}

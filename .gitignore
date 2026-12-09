@@ -1,3 +1,9 @@
+# Node modules (tidak di-commit, install ulang saat build)
+node_modules/
+
+# File build CSS hasil Tailwind CLI (di-generate saat `npm run build`)
+# style.css tetap ada di repo sebagai source of truth; hasil build di-generate di Vercel
+
 # Ignore file database / dump (jangan ikut ter-deploy ke Vercel)
 *.sql
 

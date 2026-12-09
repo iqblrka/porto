@@ -1,26 +1,8 @@
 /* ============================
    TAILWIND CONFIGURATION
-   (Harus dieksekusi setelah tailwind CDN dimuat)
+   Konfigurasi theme kini di ./tailwind.config.js (dipakai oleh build statis Tailwind CSS).
+   Tidak perlu lagi set `tailwind.config` di runtime.
    ============================ */
-tailwind.config = {
-    theme: {
-        extend: {
-            fontFamily: { sans: ['Inter', 'sans-serif'] },
-            colors: {
-                primary:  '#080c16',
-                secondary:'#3b82f6',
-                accent:   '#06b6d4',
-                darkCard: '#101725'
-            },
-            // xs breakpoint didefinisikan secara default oleh Tailwind (480px)
-            animation: {
-                'float':      'float 6s ease-in-out infinite',
-                'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                'spin-slow':  'spin 15s linear infinite',
-            }
-        }
-    }
-};
 
 /* ============================
    PARTIKEL BACKGROUND
