@@ -222,7 +222,124 @@ function initBackToTop() {
 /* ============================
    INIT — Tunggu DOM siap
    ============================ */
+/* ============================
+   THEME TOGGLE (Dark / Light)
+   ============================ */
+function toggleTheme() {
+    const body = document.body;
+    const btn = document.getElementById('theme-toggle');
+    const icon = btn ? btn.querySelector('i') : null;
+
+    const current = body.dataset.theme === 'light' ? 'light' : 'dark';
+    const next = current === 'light' ? 'dark' : 'light';
+    body.dataset.theme = next;
+
+    if (icon) {
+        icon.className = next === 'light' ? 'fas fa-sun text-base' : 'fas fa-moon text-base';
+    }
+
+    try { localStorage.setItem('theme', next); } catch (e) {}
+
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.content = next === 'light' ? '#f1f5f9' : '#080c16';
+}
+
+function initTheme() {
+    let saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+    const theme = saved || (prefersLight ? 'light' : 'dark');
+    document.body.dataset.theme = theme;
+
+    const btn = document.getElementById('theme-toggle');
+    const icon = btn ? btn.querySelector('i') : null;
+    if (icon) icon.className = theme === 'light' ? 'fas fa-sun text-base' : 'fas fa-moon text-base';
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.content = theme === 'light' ? '#f1f5f9' : '#080c16';
+}
+
+/* ============================
+   SCROLL PROGRESS BAR
+   ============================ */
+function initScrollProgress() {
+    const bar = document.getElementById('scroll-progress');
+    if (!bar) return;
+
+    function update() {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        bar.style.width = pct + '%';
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+    update();
+}
+
+/* ============================
+   FILTER PROYEK
+   ============================ */
+function initProjectFilter() {
+    const filterWrap = document.getElementById('project-filter');
+    const cards = document.querySelectorAll('#project-grid .project-card-link');
+    if (!filterWrap || cards.length === 0) return;
+
+    const buttons = filterWrap.querySelectorAll('.filter-btn');
+    buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const filter = btn.dataset.filter;
+
+            buttons.forEach(b => {
+                b.classList.remove('active');
+                b.setAttribute('aria-selected', 'false');
+            });
+            btn.classList.add('active');
+            btn.setAttribute('aria-selected', 'true');
+
+            cards.forEach(card => {
+                const cats = card.dataset.category || '';
+                const show = filter === 'all' || cats.split(' ').includes(filter);
+                card.classList.toggle('filtered-out', !show);
+                if (show) {
+                    card.classList.remove('filtered-in');
+                    void card.offsetWidth;
+                    card.classList.add('filtered-in');
+                }
+            });
+        });
+    });
+}
+
+/* ============================
+   SALIN EMAIL
+   ============================ */
+function copyEmail(btn) {
+    const email = 'muhammad.iqbal.rakha@gmail.com';
+    const icon = btn.querySelector('i');
+    const done = () => {
+        btn.classList.add('copied');
+        if (icon) icon.className = 'fas fa-check text-xs';
+        setTimeout(() => {
+            btn.classList.remove('copied');
+            if (icon) icon.className = 'fas fa-copy text-xs';
+        }, 1800);
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(done).catch(done);
+    } else {
+        const ta = document.createElement('textarea');
+        ta.value = email;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        done();
+    }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+    initTheme();
     initParticles();
     initTilt();
     initMouseGlow();
@@ -230,4 +347,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initScrollReveal();
     initContactForm();
     initBackToTop();
+    initScrollProgress();
+    initProjectFilter();
 });

@@ -313,3 +313,222 @@ body {
     pointer-events: auto;
     transform: translateY(0);
 }
+
+/* ============================
+   SKIP LINK (accessibility)
+   ============================ */
+.skip-link {
+    position: absolute;
+    top: -60px;
+    left: 12px;
+    z-index: 100;
+    padding: 0.6rem 1rem;
+    background: #3b82f6;
+    color: #fff;
+    border-radius: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+    top: 12px;
+}
+
+/* ============================
+   SCROLL PROGRESS BAR
+   ============================ */
+#scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    z-index: 100;
+    background: linear-gradient(90deg, #3b82f6 0%, #06b6d4 50%, #a78bfa 100%);
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.6);
+    transition: width 0.1s ease-out;
+}
+
+/* ============================
+   THEME TOGGLE BUTTON
+   ============================ */
+.theme-toggle {
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.theme-toggle:hover {
+    transform: rotate(15deg) scale(1.1);
+}
+
+/* ============================
+   FILTER BUTTONS (proyek)
+   ============================ */
+.filter-btn {
+    padding: 0.45rem 1.1rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #94a3b8;
+    background: rgba(16, 23, 37, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    backdrop-filter: blur(8px);
+}
+
+.filter-btn:hover {
+    color: #fff;
+    border-color: rgba(59, 130, 246, 0.4);
+    background: rgba(59, 130, 246, 0.1);
+}
+
+.filter-btn.active {
+    color: #fff;
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    border-color: transparent;
+    box-shadow: 0 0 18px rgba(59, 130, 246, 0.45);
+}
+
+/* Kartu proyek saat disembunyikan filter */
+.project-card-link.filtered-out {
+    display: none;
+}
+
+.project-card-link.filtered-in {
+    animation: fadeProject 0.4s ease;
+}
+
+@keyframes fadeProject {
+    from { opacity: 0; transform: translateY(12px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ============================
+   EMAIL COPY BUTTON
+   ============================ */
+.copy-btn.copied {
+    color: #4ade80 !important;
+    border-color: rgba(74, 222, 128, 0.5) !important;
+    background: rgba(74, 222, 128, 0.1) !important;
+}
+
+/* ============================
+   FOCUS VISIBLE (keyboard a11y)
+   ============================ */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 3px;
+    border-radius: 0.3rem;
+}
+
+/* ============================
+   LIGHT THEME
+   ============================ */
+body[data-theme="light"] {
+    --c-primary: #f1f5f9;
+    --c-card: #ffffff;
+    --c-text: #0f172a;
+    --c-muted: #475569;
+    --c-surface-bg: #f8fafc;
+}
+
+body[data-theme="dark"] {
+    --c-primary: #080c16;
+    --c-card: #101725;
+    --c-text: #ffffff;
+    --c-muted: #94a3b8;
+    --c-surface-bg: #080c16;
+}
+
+/* Latar utama mengikuti tema */
+body {
+    background-color: var(--c-primary, #080c16);
+    transition: background-color 0.4s ease;
+}
+
+html {
+    background-color: var(--c-primary, #080c16);
+}
+
+/* Saat light, matikan partikel & glow berlebihan */
+body[data-theme="light"] #particles-js,
+body[data-theme="light"] #mouse-glow {
+    display: none;
+}
+
+body[data-theme="light"] .bg-ambient {
+    opacity: 0.5;
+}
+
+/* Override warna Tailwind kustom sesuai tema via CSS var */
+body[data-theme="light"] {
+    color-scheme: light;
+}
+
+body[data-theme="light"] .glass-effect {
+    background: rgba(255, 255, 255, 0.7);
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+body[data-theme="light"] .project-card-inner,
+body[data-theme="light"] .bg-darkCard\/60,
+body[data-theme="light"] .bg-darkCard\/50 {
+    background: rgba(255, 255, 255, 0.6) !important;
+}
+
+/* Teks putih otomatis jadi gelap di tema light untuk elemen utama */
+body[data-theme="light"] h1,
+body[data-theme="light"] h2,
+body[data-theme="light"] h3,
+body[data-theme="light"] .text-gray-100,
+body[data-theme="light"] .text-gray-200,
+body[data-theme="light"] .text-gray-300,
+body[data-theme="light"] .text-gray-400 {
+    color: var(--c-text, #0f172a);
+}
+
+body[data-theme="light"] .text-gray-300 { color: #334155; }
+body[data-theme="light"] .text-gray-400 { color: #64748b; }
+
+/* Navbar & footer light */
+body[data-theme="light"] #navbar,
+body[data-theme="light"] footer {
+    background: rgba(248, 250, 252, 0.85) !important;
+}
+
+body[data-theme="light"] #mobile-menu {
+    background: rgba(248, 250, 252, 0.95) !important;
+}
+
+/* Scrollbar light */
+body[data-theme="light"] ::-webkit-scrollbar-track { background: #f1f5f9; }
+
+/* ============================
+   REDUCED MOTION
+   ============================ */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .animate-float,
+    .animate-bounce,
+    .animate-spin-slow,
+    .animate-pulse-slow {
+        animation: none !important;
+    }
+
+    #particles-js,
+    #mouse-glow {
+        display: none !important;
+    }
+}
+
