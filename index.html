@@ -101,6 +101,9 @@
     <!-- Preload: foto profil (above-the-fold, eager) -->
     <link rel="preload" as="image" href="https://avatars.githubusercontent.com/u/167759806?v=4" fetchpriority="high">
 
+    <!-- Preload: CSS utama (critical, reduce render-blocking) -->
+    <link rel="preload" as="style" href="style.css">
+
     <!-- Tailwind CSS: build statis (di-generate oleh `npm run build`) -->
     <!-- Font Awesome: media=print lalu onload=all â†’ non-blocking -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
@@ -172,8 +175,8 @@
     </nav>
 
     <section id="home" class="min-h-screen flex items-center justify-center relative pt-20 pb-12 sm:pb-0 overflow-hidden">
-        <div class="absolute w-96 h-96 bg-purple-600/10 rounded-full blur-[100px] -top-10 -right-10 animate-pulse-slow"></div>
-        <div class="absolute w-96 h-96 bg-blue-600/10 rounded-full blur-[100px] top-1/2 -left-10 animate-pulse-slow" style="animation-delay: 2s"></div>
+        <div class="glow-orb absolute w-96 h-96 bg-purple-600/10 rounded-full blur-[100px] -top-10 -right-10 animate-pulse-slow"></div>
+        <div class="glow-orb absolute w-96 h-96 bg-blue-600/10 rounded-full blur-[100px] top-[300px] -left-10 animate-pulse-slow" style="animation-delay: 2s"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -188,7 +191,7 @@
                     <p class="text-gray-400 text-base lg:text-lg mb-6 max-w-2xl mx-auto lg:mx-0 px-2 sm:px-0 leading-relaxed font-light">
                         Mahasiswa D4 Teknik Informatika di Politeknik Negeri Jember PSDKU Nganjuk dengan ketertarikan kuat pada pengembangan perangkat lunak (<span class="text-secondary">Software Engineering</span>).
                     </p>
-                    <div class="flex flex-col sm:flex-row flex-wrap gap-3 justify-center lg:justify-start px-4 sm:px-0">
+                    <div class="cta-row flex flex-col sm:flex-row flex-wrap gap-3 justify-center lg:justify-start px-4 sm:px-0">
                         <a href="#projects" class="bg-gradient-to-r from-secondary to-blue-600 hover:from-blue-600 hover:to-secondary text-white px-6 py-3.5 rounded-full font-semibold transition-all transform hover:scale-105 shadow-[0_10px_30px_rgba(59,130,246,0.4)] text-sm sm:text-base text-center w-full sm:w-auto"> Lihat Proyek Saya </a>
                         <a href="#contact" class="glass-effect hover:bg-white/10 text-white px-6 py-3.5 rounded-full font-semibold transition-all border border-white/10 text-sm sm:text-base text-center hover:shadow-[0_0_30px_rgba(255,255,255,0.1)] w-full sm:w-auto"> Hubungi Saya </a>
                         <a href="https://drive.google.com/file/d/18nbAgZPNiHOpb_ZOdJw3y66PuVECv2AI/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 bg-gradient-to-r from-accent to-cyan-500 hover:from-cyan-500 hover:to-accent text-white px-6 py-3.5 rounded-full font-semibold transition-all transform hover:scale-105 shadow-[0_8px_25px_rgba(6,182,212,0.35)] text-sm sm:text-base w-full sm:w-auto"> <i class="fas fa-download text-xs"></i> Download CV </a>
