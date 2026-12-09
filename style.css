@@ -207,7 +207,7 @@ body {
     overflow: hidden;
 }
 
-#mobile-menu.open { max-height: 400px; }
+#mobile-menu.open { max-height: 480px; }
 
 /* ============================
    HOVER LIFT

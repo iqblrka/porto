@@ -94,7 +94,7 @@ Platform untuk membantu pelaku usaha UMKM Cuci Mobil mengelola keuangan dan menc
 |-------------|--------|------|
 | Data Analytics: SQL | Ioda Academy | Des 2025 |
 | Remote Job Search Strategies with Gemini AI | Ioda Academy | Des 2025 |
-| Belajar Dasar AI | Dicoding Indonesia | Des 2025 - Des 2028 |
+| Belajar Dasar AI | Dicoding Indonesia | Des 2025 |
 | Belajar Prinsip Pemrograman SOLID | Dicoding Indonesia | Des 2025 |
 | Memulai Pemrograman Dengan Java | Dicoding Indonesia | Okt 2024 |
 | **Juara 3 KMIPN VII** | Politeknik Negeri Padang | Okt 2025 |
@@ -123,9 +123,9 @@ Platform untuk membantu pelaku usaha UMKM Cuci Mobil mengelola keuangan dan menc
 
 &lt;div align="center"&gt;
 
-![GitHub Stats](https://github-readme-stats.vercel.app/api?username=iqbalrakha&show_icons=true&theme=tokyonight&hide_border=true)
+![GitHub Stats](https://github-readme-stats.vercel.app/api?username=iqblrka&show_icons=true&theme=tokyonight&hide_border=true)
 
-![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=iqbalrakha&layout=compact&theme=tokyonight&hide_border=true)
+![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=iqblrka&layout=compact&theme=tokyonight&hide_border=true)
 
 &lt;/div&gt;
 
@@ -135,7 +135,7 @@ Platform untuk membantu pelaku usaha UMKM Cuci Mobil mengelola keuangan dan menc
 
 &lt;div align="center"&gt;
 
-[![Email](https://img.shields.io/badge/Email-muhammadiqbalrakha%40gmail.com-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:muhammadiqbalrakha@gmail.com)
+[![Email](https://img.shields.io/badge/Email-muhammad.iqbal.rakha%40gmail.com-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:muhammad.iqbal.rakha@gmail.com)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Muhammad%20Iqbal%20Rakha-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/muhammad-iqbal-rakha)
 [![Instagram](https://img.shields.io/badge/Instagram-%40iqbalrakha-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/iqbalrakha)
 

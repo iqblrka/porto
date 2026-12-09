@@ -1,0 +1,7 @@
+# Ignore file database / dump (jangan ikut ter-deploy ke Vercel)
+*.sql
+
+# Ignore file sementara / tooling
+_fix/
+_run_fix/
+_check.js

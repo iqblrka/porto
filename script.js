@@ -12,23 +12,11 @@ tailwind.config = {
                 accent:   '#06b6d4',
                 darkCard: '#101725'
             },
-            screens: {
-                xs: '480px', // tambahkan breakpoint xs agar xs:grid-cols-3 berfungsi
-            },
+            // xs breakpoint didefinisikan secara default oleh Tailwind (480px)
             animation: {
-                'float':       'float 6s ease-in-out infinite',
-                'pulse-slow':  'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                'spin-slow':   'spin 15s linear infinite',
-                'border-beam': 'border-beam 4s linear infinite',
-            },
-            keyframes: {
-                float: {
-                    '0%, 100%': { transform: 'translateY(0)' },
-                    '50%':      { transform: 'translateY(-20px)' }
-                },
-                'border-beam': {
-                    '100%': { 'offset-distance': '100%' }
-                }
+                'float':      'float 6s ease-in-out infinite',
+                'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                'spin-slow':  'spin 15s linear infinite',
             }
         }
     }
@@ -157,6 +145,15 @@ function initNavbarScroll() {
 }
 
 /* ============================
+   ESC KEY — tutup menu mobile (a11y)
+   ============================ */
+function initEscapeKey() {
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && menuOpen) closeMenu();
+    });
+}
+
+/* ============================
    SCROLL REVEAL + SKILL BARS
    ============================ */
 function initScrollReveal() {
@@ -219,9 +216,6 @@ function initBackToTop() {
     });
 }
 
-/* ============================
-   INIT — Tunggu DOM siap
-   ============================ */
 /* ============================
    THEME TOGGLE (Dark / Light)
    ============================ */
@@ -338,15 +332,61 @@ function copyEmail(btn) {
     }
 }
 
+/* ============================
+   BLOG / TULISAN (render dari blog-data.js)
+   ============================ */
+function initBlog() {
+    const grid = document.getElementById('blog-grid');
+    if (!grid) return;
+
+    const posts = (typeof BLOG_POSTS !== 'undefined') ? BLOG_POSTS : [];
+    if (posts.length === 0) {
+        grid.innerHTML = '<div class="text-center text-gray-500 text-sm sm:col-span-2 py-10">Belum ada tulisan. Nanti di sini!</div>';
+        return;
+    }
+
+    const formatDate = (iso) => {
+        try {
+            return new Date(iso).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+        } catch (e) { return iso; }
+    };
+
+    grid.innerHTML = posts.map(post => `
+        <a href="${post.link}" target="_blank" rel="noopener noreferrer"
+           class="blog-card glass-effect rounded-2xl tilt-card shadow-lg hover:shadow-2xl border border-white/5 flex flex-col group transition-all duration-300">
+            <div class="h-2 bg-gradient-to-r from-secondary to-accent rounded-t-2xl"></div>
+            <div class="p-6 flex flex-col flex-grow bg-darkCard/60 backdrop-blur-md relative z-10">
+                <div class="text-3xl mb-3">${post.emoji || '📝'}</div>
+                <h3 class="text-base sm:text-lg font-bold text-gray-100 mb-2 leading-snug group-hover:text-secondary transition-colors">${post.title}</h3>
+                <p class="text-gray-400 text-sm mb-4 leading-relaxed flex-1">${post.excerpt}</p>
+                <div class="flex flex-wrap gap-1.5 mb-4">
+                    ${(post.tags || []).map(t => `<span class="text-[10px] bg-secondary/15 border border-secondary/25 text-blue-200 px-2 py-0.5 rounded">${t}</span>`).join('')}
+                </div>
+                <div class="flex items-center justify-between pt-3 border-t border-white/5">
+                    <span class="text-xs text-gray-500"><i class="far fa-clock mr-1"></i>${formatDate(post.date)} · ${post.readTime} mnt</span>
+                    <span class="text-xs text-secondary font-semibold group-hover:translate-x-1 transition-transform inline-block">Baca <i class="fas fa-arrow-right text-[10px]"></i></span>
+                </div>
+            </div>
+        </a>
+    `).join('');
+}
+
+/* ============================
+   INIT — Tunggu DOM siap
+   ============================ */
 document.addEventListener('DOMContentLoaded', () => {
     initTheme();
     initParticles();
-    initTilt();
     initMouseGlow();
     initNavbarScroll();
+    initEscapeKey();
     initScrollReveal();
     initContactForm();
     initBackToTop();
     initScrollProgress();
     initProjectFilter();
+    initBlog();
+    // Tilt di-init setelah konten dinamis (blog) ter-render,
+    // agar semua .tilt-card (termasuk kartu blog) ikut diberi efek tilt
+    initTilt();
 });
