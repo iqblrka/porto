@@ -133,7 +133,7 @@ const projects: Project[] = [
       frontend: [PROJECT_SKILLS.unity, PROJECT_SKILLS.csharp, PROJECT_SKILLS.gameDesign],
       backend: [],
     },
-    live: "https://youtu.be/SLkD5RecxyY?si=8lu3BBRksG1kRjOG",
+    live: "#",
     get content() {
       return (
         <div>
@@ -146,7 +146,6 @@ const projects: Project[] = [
             menjadi penentu kemenangan kategori Pengembangan Aplikasi Permainan
             (Narration &amp; Storytelling) di KMIPN VII 2025, Politeknik Negeri Padang.
           </TypographyP>
-          <ProjectsLinks live={this.live} liveLabel="Tonton Demo di YouTube" />
           <SlideShow images={["https://files.catbox.moe/kwsdyz.webp"]} />
         </div>
       );

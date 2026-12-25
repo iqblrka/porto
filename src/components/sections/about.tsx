@@ -48,9 +48,7 @@ const AboutSection = () => {
           <CardContent className="space-y-3 text-muted-foreground leading-relaxed">
             <p>
               Mahasiswa D4 Teknik Informatika di{" "}
-              <a href={config.campus} target="_blank" rel="noopener" className="underline">
-                Politeknik Negeri Jember PSDKU Nganjuk
-              </a>{" "}
+              Politeknik Negeri Jember PSDKU Nganjuk{" "}
               (2024–2028), sebelumnya Jurusan MIPA di SMAN 1 Rejoso, Rejoso,
               Nganjuk, Jawa Timur (2021–2024). Saya membangun game fighting 22
               karakter dengan Godot, aplikasi untuk UMKM dan masyarakat, dan game
@@ -80,14 +78,9 @@ const AboutSection = () => {
               Politeknik Negeri Padang, karya FarmCode.
             </p>
             <div className="grid grid-cols-2 gap-3">
-              {CERTIFICATIONS.map((cert) => (
-                <a
-                  key={cert.title}
-                  href={cert.href}
-                  target="_blank"
-                  rel="noopener"
-                  className="group block"
-                >
+              {CERTIFICATIONS.map((cert) => {
+                const inner = (
+                  <>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={cert.image}
@@ -101,8 +94,14 @@ const AboutSection = () => {
                   <p className="text-xs">
                     {cert.issuer} · {cert.date}
                   </p>
-                </a>
-              ))}
+                  </>
+                );
+                return cert.href ? (
+                  <a key={cert.title} href={cert.href} target="_blank" rel="noopener" className="group block">{inner}</a>
+                ) : (
+                  <div key={cert.title} className="group block">{inner}</div>
+                );
+              })}
             </div>
           </CardContent>
         </Card>
@@ -126,15 +125,22 @@ const AboutSection = () => {
           <CardTitle>Tulisan &amp; Catatan</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          {WRITINGS.map((w) => (
-            <a key={w.title} href={w.href} target="_blank" rel="noopener" className="block group">
+          {WRITINGS.map((w) => {
+            const inner = (
+              <>
               <p className="font-medium group-hover:underline">{w.title}</p>
               <p className="text-sm text-muted-foreground leading-relaxed">{w.excerpt}</p>
               <p className="text-xs text-muted-foreground mt-1">
                 {w.date} · {w.readTime} menit baca · {w.tags.join(" · ")}
               </p>
-            </a>
-          ))}
+              </>
+            );
+            return w.href ? (
+              <a key={w.title} href={w.href} target="_blank" rel="noopener" className="block group">{inner}</a>
+            ) : (
+              <div key={w.title} className="block group">{inner}</div>
+            );
+          })}
         </CardContent>
       </Card>
     </SectionWrapper>

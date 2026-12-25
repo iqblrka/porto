@@ -19,7 +19,6 @@ const config = {
   site: "https://iqball.vercel.app",
   cv: "https://drive.google.com/file/d/18nbAgZPNiHOpb_ZOdJw3y66PuVECv2AI/view?usp=sharing",
   avatar: "https://files.catbox.moe/vc5vb3.webp",
-  campus: "https://psdku-nganjuk.polije.ac.id/",
   githubUsername: "iqblrka",
   githubRepo: "porto",
   get ogImg() { return this.avatar; },

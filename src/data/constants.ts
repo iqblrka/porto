@@ -184,21 +184,21 @@ export const CERTIFICATIONS = [
     issuer: "Dicoding Indonesia",
     date: "Des 2025",
     image: "https://files.catbox.moe/45byw1.webp",
-    href: "https://www.dicoding.com/dicodingassets/coursecertificate/bfa6ec62815a8674d9cd9a5bf83251b8d9b180b0/view",
+    href: undefined as string | undefined,
   },
   {
     title: "Belajar Prinsip SOLID",
     issuer: "Dicoding Indonesia",
     date: "Desember 2025",
     image: "https://files.catbox.moe/kmen0e.webp",
-    href: "https://www.dicoding.com/dicodingassets/coursecertificate/118972a70715eab99b8b7248830e1f5cb25f6fb3/view",
+    href: undefined as string | undefined,
   },
   {
     title: "Memulai Pemrograman Java",
     issuer: "Dicoding Indonesia",
     date: "Oktober 2024",
     image: "https://files.catbox.moe/5mbydd.webp",
-    href: "https://www.dicoding.com/dicodingassets/coursecertificate/2d58f23243762289eaccfdd2f23fb5d1d8f4b5cc/view",
+    href: undefined as string | undefined,
   },
   {
     title: "Juara 3 Pengembangan Aplikasi Permainan (Narration & Storytelling)",
@@ -247,7 +247,7 @@ export const WRITINGS = [
     tags: ["Unity", "C#", "Game Design"],
     date: "2026-01-02",
     readTime: 5,
-    href: "https://youtu.be/SLkD5RecxyY",
+    href: undefined as string | undefined,
   },
   {
     title: "Java + MySQL untuk Aplikasi Kasir UMKM: Pelajaran dari Go-Book",
