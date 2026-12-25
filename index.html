@@ -1,721 +1,190 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <meta name="google-site-verification" content="GD6GpSWd5YrYCPhSTqdY42Co9cKLcrBLWPmvll99Jfk">
-
-    <!-- Primary Meta Tags -->
-    <title>Muhammad Iqbal Rakha — Portfolio | D4 Teknik Informatika & Junior Developer</title>
-    <meta name="title" content="Muhammad Iqbal Rakha — Portfolio | D4 Teknik Informatika & Junior Developer">
-    <meta name="description" content="Portfolio Muhammad Iqbal Rakha — Mahasiswa D4 Teknik Informatika di Politeknik Negeri Jember PSDKU Nganjuk. Junior Developer spesialis Web, Desktop, dan Mobile Android. Lihat proyek, sertifikasi, dan keahlian saya.">
-    <meta name="author" content="Muhammad Iqbal Rakha">
-    <meta name="keywords" content="Muhammad Iqbal Rakha, portfolio, junior developer, web developer, android developer, D4 Teknik Informatika, Politeknik Negeri Jember, PSDKU Nganjuk, PHP, Java, C#, Unity, MySQL, JavaScript, C, Game Developer">
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-    <meta name="language" content="Indonesian">
-    <meta name="theme-color" content="#080c16">
-    <meta name="color-scheme" content="dark light">
-    <link rel="canonical" href="https://iqball.vercel.app/">
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://iqball.vercel.app/">
-    <meta property="og:title" content="Muhammad Iqbal Rakha — Portfolio | D4 Teknik Informatika & Junior Developer">
-    <meta property="og:description" content="Junior Developer spesialis Web, Desktop, dan Mobile Android. Mahasiswa D4 Teknik Informatika Politeknik Negeri Jember PSDKU Nganjuk.">
-    <meta property="og:image" content="https://avatars.githubusercontent.com/u/167759806?v=4">
-    <meta property="og:image:width" content="400">
-    <meta property="og:image:height" content="400">
-    <meta property="og:image:alt" content="Muhammad Iqbal Rakha — Junior Developer">
-    <meta property="og:site_name" content="Muhammad Iqbal Rakha Portfolio">
-    <meta property="og:locale" content="id_ID">
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://iqball.vercel.app/">
-    <meta name="twitter:title" content="Muhammad Iqbal Rakha — Portfolio | Junior Developer">
-    <meta name="twitter:description" content="Junior Developer spesialis Web, Desktop, dan Mobile Android. Mahasiswa D4 Teknik Informatika Politeknik Negeri Jember PSDKU Nganjuk.">
-    <meta name="twitter:image" content="https://avatars.githubusercontent.com/u/167759806?v=4">
-    <meta name="twitter:site" content="@iqblrka">
-
-    <!-- Icons: favicon + apple-touch + manifest -->
-    <link rel="icon" type="image/png" href="https://avatars.githubusercontent.com/u/167759806?v=4&f=200" sizes="200x200">
-    <link rel="apple-touch-icon" href="https://avatars.githubusercontent.com/u/167759806?v=4&f=180">
-    <link rel="manifest" href="manifest.json">
-
-    <!-- Structured Data: Person + WebSite (JSON-LD) -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Muhammad Iqbal Rakha",
-      "image": "https://avatars.githubusercontent.com/u/167759806?v=4",
-      "url": "https://iqball.vercel.app/",
-      "jobTitle": "Junior Developer — Web, Desktop, Mobile Android",
-      "email": "muhammad.iqbal.rakha@gmail.com",
-      "affiliation": {
-        "@type": "CollegeOrUniversity",
-        "name": "Politeknik Negeri Jember PSDKU Nganjuk",
-        "url": "https://psdku-nganjuk.polije.ac.id/"
-      },
-      "alumniOf": "Politeknik Negeri Jember PSDKU Nganjuk — D4 Teknik Informatika",
-      "knowsAbout": ["Web Development", "Android Development", "Java", "PHP", "C#", "Unity", "MySQL", "C"],
-      "sameAs": [
-        "https://github.com/iqblrka",
-        "https://linkedin.com/in/muhammad-iqbal-rakha",
-        "https://instagram.com/iqblrka"
-      ],
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Nganjuk",
-        "addressRegion": "Jawa Timur",
-        "addressCountry": "ID"
-      }
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "url": "https://iqball.vercel.app/",
-      "name": "Muhammad Iqbal Rakha — Portfolio",
-      "description": "Portfolio Muhammad Iqbal Rakha — Junior Developer spesialis Web, Desktop, dan Mobile Android.",
-      "inLanguage": "id-ID",
-      "publisher": {
-        "@type": "Person",
-        "name": "Muhammad Iqbal Rakha"
-      }
-    }
-    </script>
-
-    <!-- Preconnect: percepat DNS & koneksi ke CDN sebelum resource diminta -->
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin>
-    <link rel="preconnect" href="https://www.github.com" crossorigin>
-    <!-- Image CDN: Catbox (semua foto proyek & sertifikat, WebP) -->
-    <link rel="preconnect" href="https://files.catbox.moe" crossorigin>
-    <link rel="dns-prefetch" href="https://files.catbox.moe">
-
-    <!-- Preload: foto profil (above-the-fold, eager) -->
-    <link rel="preload" as="image" href="https://files.catbox.moe/vc5vb3.webp" fetchpriority="high">
-
-    <!-- Preload: CSS utama (critical, reduce render-blocking) -->
-    <link rel="preload" as="style" href="style.css">
-
-    <!-- Tailwind CSS: build statis (di-generate oleh `npm run build`) -->
-    <!-- Font Awesome: media=print lalu onload=all → non-blocking -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"></noscript>
-
-    <!-- Google Fonts: non-blocking -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
-
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Iqbal Rakha — Portfolio | D4 Teknik Informatika & Game Developer</title>
+<meta name="description" content="Portofolio Muhammad Iqbal Rakha, mahasiswa D4 Teknik Informatika Politeknik Negeri Jember PSDKU Nganjuk. Game developer Godot, web developer, Juara 3 KMIPN VII.">
+<link rel="icon" href="https://avatars.githubusercontent.com/u/167759806?v=4&s=64">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  *{font-family:'Inter',sans-serif}
+  .mono{font-family:'JetBrains Mono',monospace}
+  body{background:#0a0c16;color:#e8eaf2}
+  .card{background:linear-gradient(160deg,#141828,#10131f);border:1px solid #232842;border-radius:1.25rem;padding:1.5rem;transition:transform .25s ease,border-color .25s ease}
+  .card:hover{transform:translateY(-3px);border-color:#e8b34b66}
+  .gold{color:#e8b34b}.cyan{color:#37e0d8}
+  .tag{display:inline-block;padding:.2rem .6rem;border-radius:999px;background:#1c2138;border:1px solid #2c3358;font-size:.72rem;color:#c6cbdf}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.65rem 1.2rem;border-radius:.8rem;font-weight:600;font-size:.9rem;transition:.2s}
+  .btn-gold{background:#e8b34b;color:#14100a}.btn-gold:hover{background:#f2c464}
+  .btn-ghost{border:1px solid #2c3358;color:#e8eaf2}.btn-ghost:hover{border-color:#37e0d8;color:#37e0d8}
+  .cursor{display:inline-block;width:9px;height:1.05em;background:#37e0d8;vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .fade{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  .fade.show{opacity:1;transform:none}
+  .proj img{width:100%;height:150px;object-fit:cover;border-radius:.8rem}
+</style>
 </head>
-<body class="antialiased bg-transparent" data-theme="dark">
+<body>
+<div class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
 
-    <!-- Accessibility: skip-to-content link (visible saat keyboard focus) -->
-    <a href="#home" class="skip-link">Lompat ke konten</a>
-
-    <!-- Scroll progress bar (di atas navbar) -->
-    <div id="scroll-progress" aria-hidden="true"></div>
-
-    <div id="particles-js"></div>
-    <div class="bg-ambient">
-        <div class="ambient-light light-1"></div>
-        <div class="ambient-light light-2"></div>
+  <!-- NAV -->
+  <nav class="flex items-center justify-between mb-8">
+    <div class="mono font-semibold text-lg">iqbal<span class="gold">.</span>rakha</div>
+    <div class="hidden sm:flex gap-6 text-sm text-slate-300">
+      <a href="#proyek" class="hover:text-white">Proyek</a>
+      <a href="#skill" class="hover:text-white">Skill</a>
+      <a href="#prestasi" class="hover:text-white">Prestasi</a>
+      <a href="#kontak" class="hover:text-white">Kontak</a>
     </div>
-    <div id="mouse-glow"></div>
+    <span class="tag"><span class="inline-block w-2 h-2 rounded-full bg-emerald-400 mr-1"></span>Available for Opportunities</span>
+  </nav>
 
-    <nav class="fixed w-full z-50 transition-all duration-300 border-b border-white/5 bg-[#080c16]/80 backdrop-blur-xl shadow-[0_4px_30px_rgba(0,0,0,0.3)]" id="navbar">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
-                <div class="flex-shrink-0 flex items-center">
-                    <span class="text-xl sm:text-2xl font-bold gradient-text tracking-tight">M. IQBAL RAKHA</span>
-                </div>
-                <div class="hidden md:block">
-                    <div class="ml-10 flex items-baseline space-x-2 lg:space-x-4">
-                        <a href="#home"         class="hover:text-secondary hover:bg-white/5 transition-all px-3 py-2 rounded-lg text-sm font-medium">Beranda</a>
-                        <a href="#about"        class="hover:text-secondary hover:bg-white/5 transition-all px-3 py-2 rounded-lg text-sm font-medium">Tentang</a>
-                        <a href="#projects"     class="hover:text-secondary hover:bg-white/5 transition-all px-3 py-2 rounded-lg text-sm font-medium">Proyek</a>
-                        <a href="#certificates" class="hover:text-secondary hover:bg-white/5 transition-all px-3 py-2 rounded-lg text-sm font-medium">Sertifikasi</a>
-                        <a href="#skills"       class="hover:text-secondary hover:bg-white/5 transition-all px-3 py-2 rounded-lg text-sm font-medium">Keahlian</a>
-                        <a href="#writing"      class="hover:text-secondary hover:bg-white/5 transition-all px-3 py-2 rounded-lg text-sm font-medium">Tulisan</a>
-                        <a href="#contact"      class="bg-secondary/90 hover:bg-secondary text-white px-5 py-2 rounded-full text-sm font-semibold transition-all shadow-lg shadow-secondary/30 ml-3">Kontak</a>
-                        <a href="https://drive.google.com/file/d/18nbAgZPNiHOpb_ZOdJw3y66PuVECv2AI/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 bg-gradient-to-r from-accent/80 to-cyan-500/80 hover:from-accent hover:to-cyan-500 text-white px-5 py-2 rounded-full text-sm font-semibold transition-all shadow-lg shadow-accent/20 ml-1"><i class="fas fa-download text-xs"></i> Download CV</a>
-                    </div>
-                </div>
-                <div class="flex items-center md:hidden lg:flex">
-                    <button id="theme-toggle" onclick="toggleTheme()" aria-label="Ganti tema" class="theme-toggle text-gray-300 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded-lg p-2 ml-1 order-1 md:order-2">
-                        <i class="fas fa-moon text-base"></i>
-                    </button>
-                </div>
-                <div class="md:hidden">
-                    <button onclick="toggleMenu()" class="text-gray-300 hover:text-white focus:outline-none p-2" aria-label="Toggle menu">
-                        <i class="fas fa-bars text-xl sm:text-2xl" id="menu-icon"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-        <div id="mobile-menu" class="hidden md:hidden border-t border-white/5 bg-[#080c16]/95 backdrop-blur-2xl">
-            <div class="px-4 py-3 space-y-1">
-                <a href="#home" onclick="closeMenu()" class="block px-4 py-3 rounded-lg text-base font-medium hover:text-secondary hover:bg-white/5 transition-all">Beranda</a>
-                <a href="#about" onclick="closeMenu()" class="block px-4 py-3 rounded-lg text-base font-medium hover:text-secondary hover:bg-white/5 transition-all">Tentang</a>
-                <a href="#projects" onclick="closeMenu()" class="block px-4 py-3 rounded-lg text-base font-medium hover:text-secondary hover:bg-white/5 transition-all">Proyek</a>
-                <a href="#certificates" onclick="closeMenu()" class="block px-4 py-3 rounded-lg text-base font-medium hover:text-secondary hover:bg-white/5 transition-all">Sertifikasi</a>
-                <a href="#skills" onclick="closeMenu()" class="block px-4 py-3 rounded-lg text-base font-medium hover:text-secondary hover:bg-white/5 transition-all">Keahlian</a>
-                <a href="#writing" onclick="closeMenu()" class="block px-4 py-3 rounded-lg text-base font-medium hover:text-secondary hover:bg-white/5 transition-all">Tulisan</a>
-                <a href="#contact" onclick="closeMenu()" class="block px-4 py-3 rounded-lg text-base font-semibold text-secondary hover:bg-secondary/10 transition-all">Kontak</a>
-                <a href="https://drive.google.com/file/d/18nbAgZPNiHOpb_ZOdJw3y66PuVECv2AI/view?usp=sharing" target="_blank" rel="noopener noreferrer" onclick="closeMenu()" class="flex items-center gap-2 px-4 py-3 rounded-lg text-base font-semibold text-cyan-400 hover:bg-accent/10 transition-all"><i class="fas fa-download text-sm"></i> Download CV</a>
-            </div>
-        </div>
-    </nav>
+  <!-- BENTO HERO -->
+  <section class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+    <div class="card md:col-span-2 fade">
+      <p class="mono text-sm cyan mb-2">$ whoami</p>
+      <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight">Muhammad Iqbal Rakha</h1>
+      <p class="mono text-base sm:text-lg mt-3 text-slate-300">&gt; <span id="typing"></span><span class="cursor"></span></p>
+      <p class="mt-4 text-slate-300 leading-relaxed">Mahasiswa D4 Teknik Informatika di Politeknik Negeri Jember PSDKU Nganjuk. Saya membangun game fighting 22 karakter dengan Godot, aplikasi web untuk UMKM dan masyarakat, dan game edukasi yang juara di tingkat nasional. <span class="gold font-semibold">Terbuka untuk magang game/web development.</span></p>
+      <div class="flex flex-wrap gap-3 mt-6">
+        <a href="#proyek" class="btn btn-gold">Lihat Proyek</a>
+        <a href="https://drive.google.com/file/d/13PU1NstEb7ArBGBZRajmT7fag8Sx1ULo/view" target="_blank" class="btn btn-ghost">Download CV</a>
+      </div>
+    </div>
+    <div class="card fade flex flex-col items-center justify-center text-center">
+      <img src="https://avatars.githubusercontent.com/u/167759806?v=4&s=200" alt="Muhammad Iqbal Rakha" class="w-28 h-28 rounded-full border-2 border-[#e8b34b] mb-4">
+      <p class="font-bold">Nganjuk, Jawa Timur</p>
+      <p class="text-sm text-slate-400 mt-1">D4 Teknik Informatika<br>2024 – 2028</p>
+      <div class="flex gap-4 mt-4 text-sm">
+        <a class="cyan hover:underline" href="https://github.com/iqblrka" target="_blank">GitHub</a>
+        <a class="cyan hover:underline" href="https://linkedin.com/in/muhammad-iqbal-rakha" target="_blank">LinkedIn</a>
+        <a class="cyan hover:underline" href="https://instagram.com/iqblrka" target="_blank">Instagram</a>
+      </div>
+    </div>
+    <div class="card fade text-center">
+      <p class="text-4xl font-extrabold gold">22</p>
+      <p class="text-sm text-slate-400 mt-1">karakter game fighting<br>4 chapter mode cerita</p>
+    </div>
+    <div class="card fade text-center">
+      <p class="text-4xl font-extrabold cyan">Juara 3</p>
+      <p class="text-sm text-slate-400 mt-1">KMIPN VII 2025 — Pengembangan<br>Aplikasi Permainan</p>
+    </div>
+    <div class="card fade text-center">
+      <p class="text-4xl font-extrabold">5+</p>
+      <p class="text-sm text-slate-400 mt-1">proyek nyata: game, web,<br>aplikasi UMKM & masyarakat</p>
+    </div>
+  </section>
 
-    <section id="home" class="min-h-screen flex items-center justify-center relative pt-20 pb-12 sm:pb-0 overflow-hidden">
-        <div class="glow-orb absolute w-96 h-96 bg-purple-600/10 rounded-full blur-[100px] -top-10 -right-10 animate-pulse-slow"></div>
-        <div class="glow-orb absolute w-96 h-96 bg-blue-600/10 rounded-full blur-[100px] top-[300px] -left-10 animate-pulse-slow" style="animation-delay: 2s"></div>
+  <!-- PROJECTS -->
+  <h2 id="proyek" class="text-2xl sm:text-3xl font-extrabold mt-10 mb-4">Proyek Unggulan</h2>
+  <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <article class="card proj fade md:col-span-2">
+      <div class="flex flex-wrap items-center gap-2 mb-2">
+        <h3 class="text-xl font-bold">Rogue Fighters Arena</h3>
+        <span class="tag">2025 – sekarang</span><span class="tag">Godot 4.7</span><span class="tag">Android & PC</span>
+      </div>
+      <p class="text-slate-300 leading-relaxed">Game fighting 2D dengan 22 petarung, 4 chapter mode cerita, Free Battle, kontrol sentuh 8 tombol untuk Android, AI musuh dengan tingkat kesulitan, dan 181 sprite sheet animasi. Dibangun bertiga; kontribusi saya di gameplay, sprite, audio, dan build Android.</p>
+      <p class="text-sm text-slate-400 mt-3"><span class="gold font-semibold">Keputusan teknis tersulit:</span> satu core fighter untuk 22 karakter dengan data stat per karakter, supaya balancing dan animasi konsisten di PC maupun HP.</p>
+      <div class="flex gap-3 mt-4">
+        <a class="btn btn-ghost !py-2" href="https://github.com/iqblrka" target="_blank">GitHub</a>
+        <a class="btn btn-ghost !py-2" href="https://iqblrka.itch.io/rogue-fighters-arena" target="_blank">itch.io</a>
+      </div>
+    </article>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-                <div class="order-1 lg:order-1 lg:col-span-7 text-center lg:text-left px-2 sm:px-0">
-                    <div class="inline-block px-4 py-2 rounded-full bg-secondary/10 border border-secondary/30 text-blue-300 text-xs sm:text-sm font-semibold mb-4 backdrop-blur-md shadow-lg shadow-secondary/10">
-                        <i class="fas fa-circle text-[8px] sm:text-xs mr-2 animate-pulse text-green-400"></i>
-                        Available for Opportunities
-                    </div>
-                    <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold mb-4 leading-tight tracking-tighter">
-                        Hai, Saya <span class="gradient-text drop-shadow-[0_0_15px_rgba(59,130,246,0.3)]">Muhammad Iqbal Rakha</span>
-                    </h1>
-                    <p class="text-gray-400 text-base lg:text-lg mb-6 max-w-2xl mx-auto lg:mx-0 px-2 sm:px-0 leading-relaxed font-light">
-                        Mahasiswa D4 Teknik Informatika di Politeknik Negeri Jember PSDKU Nganjuk dengan ketertarikan kuat pada pengembangan perangkat lunak (<span class="text-secondary">Software Engineering</span>).
-                    </p>
-                    <div class="cta-row flex flex-col sm:flex-row flex-wrap gap-3 justify-center lg:justify-start px-4 sm:px-0">
-                        <a href="#projects" class="bg-gradient-to-r from-secondary to-blue-600 hover:from-blue-600 hover:to-secondary text-white px-6 py-3.5 rounded-full font-semibold transition-all transform hover:scale-105 shadow-[0_10px_30px_rgba(59,130,246,0.4)] text-sm sm:text-base text-center w-full sm:w-auto"> Lihat Proyek Saya </a>
-                        <a href="#contact" class="glass-effect hover:bg-white/10 text-white px-6 py-3.5 rounded-full font-semibold transition-all border border-white/10 text-sm sm:text-base text-center hover:shadow-[0_0_30px_rgba(255,255,255,0.1)] w-full sm:w-auto"> Hubungi Saya </a>
-                        <a href="https://drive.google.com/file/d/18nbAgZPNiHOpb_ZOdJw3y66PuVECv2AI/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 bg-gradient-to-r from-accent to-cyan-500 hover:from-cyan-500 hover:to-accent text-white px-6 py-3.5 rounded-full font-semibold transition-all transform hover:scale-105 shadow-[0_8px_25px_rgba(6,182,212,0.35)] text-sm sm:text-base w-full sm:w-auto"> <i class="fas fa-download text-xs"></i> Download CV </a>
-                    </div>
-                    <div class="mt-10 flex justify-center lg:justify-start space-x-3 sm:space-x-4">
-                        <a href="https://linkedin.com/in/muhammad-iqbal-rakha" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Muhammad Iqbal Rakha" class="w-11 h-11 flex items-center justify-center rounded-full glass-effect text-gray-400 hover:text-white hover:border-secondary/50 hover:bg-secondary/10 hover:-translate-y-1 transition-all shadow-md"> <i class="fab fa-linkedin-in text-lg"></i> </a>
-                        <a href="https://github.com/iqblrka" target="_blank" rel="noopener noreferrer" aria-label="GitHub Muhammad Iqbal Rakha" class="w-11 h-11 flex items-center justify-center rounded-full glass-effect text-gray-400 hover:text-white hover:border-white/50 hover:bg-white/5 hover:-translate-y-1 transition-all shadow-md"> <i class="fab fa-github text-lg"></i> </a>
-                        <a href="https://instagram.com/iqblrka" target="_blank" rel="noopener noreferrer" aria-label="Instagram Muhammad Iqbal Rakha" class="w-11 h-11 flex items-center justify-center rounded-full glass-effect text-gray-400 hover:text-white hover:border-pink-500/50 hover:bg-pink-500/10 hover:-translate-y-1 transition-all shadow-md"> <i class="fab fa-instagram text-lg"></i> </a>
-                        <a href="mailto:muhammad.iqbal.rakha@gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Email Muhammad Iqbal Rakha" class="w-11 h-11 flex items-center justify-center rounded-full glass-effect text-gray-400 hover:text-white hover:border-red-400/50 hover:bg-red-400/10 hover:-translate-y-1 transition-all shadow-md"> <i class="fas fa-envelope text-lg"></i> </a>
-                    </div>
-                </div>
-                <div class="order-2 lg:order-2 lg:col-span-5 flex justify-center relative">
-                    <div class="absolute w-[120%] h-[120%] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-secondary/5 rounded-full blur-2xl animate-spin-slow"></div>
-                    <div class="relative tilt-card p-2 rounded-full border-2 border-dashed border-secondary/20 shadow-[0_0_60px_rgba(59,130,246,0.2)]">
-                        <div class="w-56 h-56 sm:w-72 sm:h-72 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-secondary/40 animate-float mx-auto relative z-10 shadow-inner">
-                            <img src="https://files.catbox.moe/vc5vb3.webp" srcset="https://files.catbox.moe/vc5vb3.webp 400w" sizes="(max-width: 640px) 224px, (max-width: 768px) 288px, 320px" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22400%22 viewBox=%220 0 400 400%22%3E%3Ccircle cx=%22200%22 cy=%22200%22 r=%22200%22 fill=%22%233b82f6%22/%3E%3Ctext x=%22200%22 y=%22230%22 font-family=%22Inter, Arial%22 font-size=%22100%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22%3EMIR%3C/text%3E%3C/svg%3E'" alt="Foto profil Muhammad Iqbal Rakha" class="w-full h-full object-cover object-top rounded-full" loading="eager" fetchpriority="high" width="400" height="400">
-                        </div>
-                        <div class="absolute -bottom-2 -right-2 sm:-bottom-4 sm:-right-4 bg-gradient-to-br from-secondary to-blue-600 text-white p-3 sm:p-5 rounded-full shadow-[0_0_30px_rgba(59,130,246,0.6)] z-20 animate-bounce" style="animation-duration: 3s;"> <i class="fas fa-code text-xl sm:text-2xl"></i> </div>
-                        <div class="absolute -top-2 -left-2 sm:-top-4 sm:-left-4 bg-gradient-to-br from-accent to-cyan-500 text-white p-3 sm:p-4 rounded-full shadow-[0_0_30px_rgba(6,182,212,0.6)] z-20 animate-bounce" style="animation-duration: 4s; animation-delay: 1s;"> <i class="fas fa-graduation-cap text-lg sm:text-xl"></i> </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 animate-bounce hidden sm:block opacity-70 hover:opacity-100 transition-opacity cursor-pointer z-10">
-            <a href="#about"><i class="fas fa-chevron-down text-2xl text-secondary drop-shadow-[0_0_8px_rgba(59,130,246,0.5)]"></i></a>
-        </div>
-    </section>
+    <article class="card proj fade">
+      <h3 class="text-lg font-bold">FarmCode <span class="tag ml-1">Juara 3 KMIPN VII</span></h3>
+      <p class="text-slate-300 mt-2 leading-relaxed">Game edukasi pertanian untuk anak usia 9–12 tahun. Narasi dan mekanik permainannya menjadi penentu kemenangan kategori Narration & Storytelling di KMIPN VII 2025, Politeknik Negeri Padang.</p>
+      <div class="flex flex-wrap gap-2 mt-3"><span class="tag">Game Edukasi</span><span class="tag">Narration & Storytelling</span></div>
+    </article>
 
-    <section id="about" class="py-16 sm:py-24 relative overflow-hidden bg-darkCard/30">
-        <div class="absolute -bottom-20 -left-20 w-80 h-80 bg-cyan-600/5 rounded-full blur-[100px]"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="scroll-reveal">
-                <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-center mb-4 tracking-tight">Tentang Saya</h2>
-                <div class="w-20 sm:w-28 h-1.5 bg-gradient-to-r from-secondary to-accent mx-auto rounded-full mb-12 sm:mb-16 shadow-[0_0_15px_rgba(59,130,246,0.6)]"></div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 lg:gap-14 items-center">
-                    <div class="space-y-6">
-                        <div class="glass-effect p-6 rounded-2xl tilt-card shadow-lg hover:shadow-2xl">
-                            <div class="inner-glow"></div>
-                            <div class="flex items-center mb-4 relative z-10">
-                                <div class="w-12 h-12 sm:w-14 sm:h-14 bg-secondary/10 rounded-full flex items-center justify-center mr-4 flex-shrink-0 shadow-lg shadow-secondary/5 border border-secondary/20"> <i class="fas fa-university text-secondary text-xl sm:text-2xl"></i> </div>
-                                <div>
-                                    <h3 class="font-bold text-lg sm:text-xl tracking-tight">Pendidikan</h3>
-                                    <p class="text-gray-400 text-sm">Politeknik Negeri Jember</p>
-                                </div>
-                            </div>
-                            <p class="text-gray-200 text-base relative z-10 font-medium">D4 Teknik Informatika (2024 - 2028)</p>
-                            <p class="text-xs sm:text-sm text-gray-400 mt-1 relative z-10">PSDKU Nganjuk, Jawa Timur</p>
-                        </div>
-                        <div class="glass-effect p-6 rounded-2xl tilt-card shadow-lg hover:shadow-2xl">
-                            <div class="inner-glow" style="background: radial-gradient(circle, rgba(167,139,246,0.1) 0%, transparent 70%);"></div>
-                            <div class="flex items-center mb-4 relative z-10">
-                                <div class="w-12 h-12 sm:w-14 sm:h-14 bg-purple-600/10 rounded-full flex items-center justify-center mr-4 flex-shrink-0 shadow-lg shadow-purple-600/5 border border-purple-600/20"> <i class="fas fa-school text-purple-400 text-xl sm:text-2xl"></i> </div>
-                                <div>
-                                    <h3 class="font-bold text-lg sm:text-xl tracking-tight">SMA</h3>
-                                    <p class="text-gray-400 text-sm">SMAN 1 REJOSO</p>
-                                </div>
-                            </div>
-                            <p class="text-gray-200 text-base relative z-10 font-medium">Jurusan MIPA (2021 - 2024)</p>
-                            <p class="text-xs sm:text-sm text-gray-400 mt-1 relative z-10">Rejoso, Nganjuk, Jawa Timur</p>
-                        </div>
-                        <div class="glass-effect p-6 rounded-2xl tilt-card shadow-lg hover:shadow-2xl">
-                            <div class="inner-glow" style="background: radial-gradient(circle, rgba(245,158,11,0.12) 0%, transparent 70%);"></div>
-                            <div class="flex items-center mb-4 relative z-10">
-                                <div class="w-12 h-12 sm:w-14 sm:h-14 bg-yellow-500/10 rounded-full flex items-center justify-center mr-4 flex-shrink-0 shadow-lg shadow-yellow-500/5 border border-yellow-500/20"> <i class="fas fa-trophy text-yellow-400 text-xl sm:text-2xl"></i> </div>
-                                <div>
-                                    <h3 class="font-bold text-lg sm:text-xl tracking-tight">Prestasi</h3>
-                                    <p class="text-gray-400 text-sm">KMIPN VII 2025 — Politeknik Negeri Padang</p>
-                                </div>
-                            </div>
-                            <p class="text-gray-200 text-base relative z-10 font-medium">Juara 3 — Pengembangan Aplikasi Permainan (Narration &amp; Storytelling)</p>
-                            <p class="text-xs sm:text-sm text-gray-400 mt-1 relative z-10">Karya: FarmCode — game edukasi pertanian untuk anak 9-12 tahun</p>
-                        </div>
-                    </div>
-                    <div class="space-y-6">
-                        <div class="border-l-4 border-secondary/50 pl-6 py-2 space-y-4">
-                            <p class="text-gray-300 leading-relaxed text-base lg:text-lg font-light"> Saya adalah mahasiswa yang aktif mengeksplorasi berbagai teknologi pengembangan aplikasi, mulai dari basis <span class="text-white font-medium">Web</span>, <span class="text-white font-medium">Desktop</span>, hingga <span class="text-white font-medium">Mobile (Android)</span>. </p>
-                            <p class="text-gray-300 leading-relaxed text-base lg:text-lg font-light"> Selama masa studi, saya telah mengembangkan berbagai proyek aplikasi yang berfokus pada solusi nyata untuk masyarakat, termasuk sistem pelaporan sampah ilegal dan aplikasi kasir untuk UMKM. </p>
-                        </div>
-                        <div class="grid grid-cols-3 gap-4 mt-8">
-                            <div class="text-center p-5 glass-effect rounded-xl tilt-card hover:bg-darkCard/80 border border-white/5 shadow-md">
-                                <div class="inner-glow" style="top: auto; bottom: -50px; left: -50px; right: auto;"></div>
-                                <div class="text-3xl sm:text-4xl font-extrabold gradient-text mb-1 drop-shadow-md">4</div>
-                                <div class="text-xs sm:text-sm text-gray-400 font-medium tracking-wide">Proyek Utama</div>
-                            </div>
-                            <div class="text-center p-5 glass-effect rounded-xl tilt-card hover:bg-darkCard/80 border border-white/5 shadow-md">
-                                <div class="inner-glow" style="top: auto; bottom: -50px; left: -50px; right: auto;"></div>
-                                <div class="text-3xl sm:text-4xl font-extrabold gradient-text mb-1 drop-shadow-md">6</div>
-                                <div class="text-xs sm:text-sm text-gray-400 font-medium tracking-wide">Sertifikasi</div>
-                            </div>
-                            <div class="text-center p-5 glass-effect rounded-xl tilt-card hover:bg-darkCard/80 border border-white/5 shadow-md">
-                                <div class="inner-glow" style="top: auto; bottom: -50px; left: -50px; right: auto;"></div>
-                                <div class="text-3xl sm:text-4xl font-extrabold gradient-text mb-1 drop-shadow-md">1</div>
-                                <div class="text-xs sm:text-sm text-gray-400 font-medium tracking-wide">Penghargaan</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    <article class="card proj fade">
+      <h3 class="text-lg font-bold">SimpelSi</h3>
+      <p class="text-slate-300 mt-2 leading-relaxed">Sistem pelaporan sampah ilegal yang mempermudah masyarakat Nganjuk melaporkan sampah yang tidak pada tempatnya. Dipamerkan di Pameran JTI Polije.</p>
+      <div class="flex flex-wrap gap-2 mt-3"><span class="tag">Web</span><span class="tag">Layanan Masyarakat</span></div>
+      <a class="cyan text-sm hover:underline inline-block mt-3" href="https://pameran-jti.polije.ac.id/product/418/simpelsi-sistem-pelaporan-sampah-ilegal" target="_blank">Lihat di Pameran JTI →</a>
+    </article>
 
-    <section id="projects" class="py-16 sm:py-24 bg-darkCard/50 relative overflow-hidden">
-        <div class="absolute w-full h-full top-0 left-0 bg-gradient-radial from-secondary/5 to-transparent blur-3xl opacity-50 pointer-events-none"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="scroll-reveal">
-                <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-center mb-4 tracking-tight">Proyek Saya</h2>
-                <div class="w-20 sm:w-28 h-1.5 bg-gradient-to-r from-secondary to-accent mx-auto rounded-full mb-12 sm:mb-16 shadow-[0_0_15px_rgba(59,130,246,0.6)]"></div>
+    <article class="card proj fade">
+      <h3 class="text-lg font-bold">Go-Book</h3>
+      <p class="text-slate-300 mt-2 leading-relaxed">Aplikasi desktop kasir untuk UMKM toko kelontong dengan manajemen keuangan lengkap — pencatatan transaksi lebih rapi, kesalahan perhitungan berkurang.</p>
+      <div class="flex flex-wrap gap-2 mt-3"><span class="tag">Desktop</span><span class="tag">UMKM</span></div>
+      <a class="cyan text-sm hover:underline inline-block mt-3" href="https://pameran-jti.polije.ac.id/product/232/go-book" target="_blank">Lihat di Pameran JTI →</a>
+    </article>
 
-                <!-- Filter proyek per kategori -->
-                <div id="project-filter" class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8 sm:mb-10" role="tablist" aria-label="Filter kategori proyek">
-                    <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Semua</button>
-                    <button class="filter-btn" data-filter="web" role="tab" aria-selected="false">Web</button>
-                    <button class="filter-btn" data-filter="desktop" role="tab" aria-selected="false">Desktop</button>
-                    <button class="filter-btn" data-filter="mobile" role="tab" aria-selected="false">Mobile</button>
-                    <button class="filter-btn" data-filter="game" role="tab" aria-selected="false">Game</button>
-                </div>
+    <article class="card proj fade">
+      <h3 class="text-lg font-bold">Cuci Dosa</h3>
+      <p class="text-slate-300 mt-2 leading-relaxed">Platform untuk pelaku usaha UMKM cuci mobil mengelola keuangan dan mencatat transaksi harian.</p>
+      <div class="flex flex-wrap gap-2 mt-3"><span class="tag">Web</span><span class="tag">UMKM</span></div>
+      <a class="cyan text-sm hover:underline inline-block mt-3" href="https://pameran-jti.polije.ac.id/product/99/cuci-dosa" target="_blank">Lihat di Pameran JTI →</a>
+    </article>
+  </section>
 
-                <div id="project-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-8">
+  <!-- SKILLS + PRESTASI -->
+  <section class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-10">
+    <div class="card fade" id="skill">
+      <h2 class="text-xl font-extrabold mb-4">Keahlian Teknis</h2>
+      <p class="text-sm text-slate-400 mb-2">Game Development</p>
+      <div class="flex flex-wrap gap-2 mb-4"><span class="tag">Godot 4</span><span class="tag">GDScript</span><span class="tag">Sprite Animation</span><span class="tag">Android Export</span></div>
+      <p class="text-sm text-slate-400 mb-2">Web Development</p>
+      <div class="flex flex-wrap gap-2 mb-4"><span class="tag">HTML/CSS/JS</span><span class="tag">Tailwind CSS</span><span class="tag">PHP</span><span class="tag">MySQL</span></div>
+      <p class="text-sm text-slate-400 mb-2">Bahasa & Tools</p>
+      <div class="flex flex-wrap gap-2"><span class="tag">Java</span><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Git & GitHub</span><span class="tag">VS Code</span></div>
+    </div>
+    <div class="card fade" id="prestasi">
+      <h2 class="text-xl font-extrabold mb-4">Prestasi & Sertifikasi</h2>
+      <ul class="space-y-3 text-slate-300 text-sm leading-relaxed">
+        <li><span class="gold font-semibold">Juara 3</span> Pengembangan Aplikasi Permainan (Narration & Storytelling) — KMIPN VII 2025, Politeknik Negeri Padang, karya FarmCode.</li>
+        <li>Dicoding — Belajar Dasar AI</li>
+        <li>Dicoding — Data Analytics: SQL</li>
+        <li>Dicoding — Belajar Prinsip SOLID</li>
+        <li>Dicoding — Memulai Pemrograman Java</li>
+        <li>Remote Job with Gemini AI</li>
+      </ul>
+    </div>
+  </section>
 
-                    <a href="https://pameran-jti.polije.ac.id/product/418/simpelsi-sistem-pelaporan-sampah-ilegal" target="_blank" rel="noopener noreferrer" data-category="web mobile" class="project-card-link glass-effect rounded-2xl tilt-card shadow-lg hover:shadow-2xl border border-white/5 group">
-                        <div class="card-hint">↗ Klik untuk buka</div>
-                        <div class="project-card-inner">
-                        <div class="h-56 sm:h-64 bg-darkCard flex items-center justify-center relative overflow-hidden rounded-t-2xl group-hover:brightness-110 transition-all duration-500">
-                            <img src="https://files.catbox.moe/1ryc78.webp" srcset="https://files.catbox.moe/ku6wkc.webp 400w, https://files.catbox.moe/1ryc78.webp 1200w" sizes="(max-width: 767px) 400px, 1200px" alt="Screenshot aplikasi SimpelSi — sistem pelaporan sampah ilegal" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22%3E%3Crect fill=%22%23101725%22 width=%22600%22 height=%22400%22/%3E%3Ctext x=%22300%22 y=%22200%22 font-family=%22Inter%22 font-size=%2224%22 fill=%22%233b82f6%22 text-anchor=%22middle%22%3EProject Preview%3C/text%3E%3C/svg%3E'" loading="lazy" class="project-img absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" width="1000" height="478">
-                        </div>
-                        <div class="p-6 flex flex-col flex-grow bg-darkCard/60 backdrop-blur-md relative z-10 border-t border-white/5">
-                            <div class="flex justify-between items-center mb-2">
-                                <h3 class="text-lg sm:text-xl font-bold tracking-tight">SimpelSi</h3>
-                                <span class="text-[10px] sm:text-xs bg-green-500/20 border border-green-500/30 text-green-300 px-3 py-1 rounded-full font-medium">Web & Mobile</span>
-                            </div>
-                            <p class="text-gray-400 text-xs sm:text-sm mb-3">Sep 2025 - Des 2025</p>
-                            <p class="text-gray-300 mb-5 text-sm leading-relaxed line-clamp-3 font-light"> Sistem pelaporan sampah ilegal yang mempermudah masyarakat Nganjuk untuk melaporkan sampah yang tidak pada tempatnya. </p>
-                            <div class="flex flex-wrap gap-2 mb-6 mt-auto">
-                                <span class="text-[10px] sm:text-xs bg-secondary/20 border border-secondary/30 text-blue-200 px-3 py-1 rounded">PHP</span>
-                                <span class="text-[10px] sm:text-xs bg-secondary/20 border border-secondary/30 text-blue-200 px-3 py-1 rounded">MySQL</span>
-                                <span class="text-[10px] sm:text-xs bg-accent/20 border border-accent/30 text-cyan-200 px-3 py-1 rounded">Android Studio</span>
-                            </div>
-                            <div class="lihat-detail-btn block w-full py-3 border border-secondary/50 text-secondary rounded-xl text-sm font-semibold text-center"> Lihat Detail <i class="fas fa-external-link-alt ml-1.5 text-xs"></i> </div>
-                        </div>
-                        </div>
-                    </a>
+  <!-- EXPERIENCE & EDUCATION -->
+  <section class="card fade mt-4">
+    <h2 class="text-xl font-extrabold mb-4">Pengalaman & Pendidikan</h2>
+    <ul class="space-y-3 text-slate-300 text-sm leading-relaxed">
+      <li><span class="mono cyan">2025</span> — <span class="font-semibold text-white">Juara 3 KMIPN VII</span>, Politeknik Negeri Padang. Kategori Pengembangan Aplikasi Permainan (Narration & Storytelling), karya FarmCode.</li>
+      <li><span class="mono cyan">2025 – sekarang</span> — <span class="font-semibold text-white">Game Developer, Rogue Fighters Arena</span> (proyek tim). Gameplay, sprite, audio, build Android.</li>
+      <li><span class="mono cyan">2024 – 2028</span> — <span class="font-semibold text-white">D4 Teknik Informatika</span>, Politeknik Negeri Jember PSDKU Nganjuk.</li>
+      <li><span class="mono cyan">2021 – 2024</span> — SMA, Jurusan MIPA, Rejoso, Nganjuk.</li>
+    </ul>
+  </section>
 
-                    <a href="https://youtu.be/SLkD5RecxyY?si=8lu3BBRksG1kRjOG" target="_blank" rel="noopener noreferrer" data-category="game" class="project-card-link glass-effect rounded-2xl tilt-card shadow-lg hover:shadow-2xl border border-white/5 group">
-                        <div class="card-hint">↗ Klik untuk buka</div>
-                        <div class="project-card-inner">
-                        <div class="h-56 sm:h-64 bg-darkCard flex items-center justify-center relative overflow-hidden rounded-t-2xl group-hover:brightness-110 transition-all duration-500">
-                             <img src="https://files.catbox.moe/kwsdyz.webp" srcset="https://files.catbox.moe/qty3u3.webp 400w, https://files.catbox.moe/kwsdyz.webp 1200w" sizes="(max-width: 767px) 400px, 1200px" alt="Game edukasi pertanian FarmCode di Unity" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'600\' height=\'400\'%3E%3Crect fill=\'%23101725\' width=\'600\' height=\'400\'/%3E%3Ctext fill=\'%233b82f6\' font-family=\'sans-serif\' font-size=\'24\' x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' dy=\'0.3em\'%3EFarmCode Simulator%3C/text%3E%3C/svg%3E'" loading="lazy" class="project-img absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105">
-                        </div>
-                        <div class="p-6 flex flex-col flex-grow bg-darkCard/60 backdrop-blur-md relative z-10 border-t border-white/5">
-                            <div class="flex justify-between items-center mb-2">
-                                <h3 class="text-lg sm:text-xl font-bold tracking-tight">FarmCode</h3>
-                                <span class="text-[10px] sm:text-xs bg-yellow-500/20 border border-yellow-500/30 text-yellow-300 px-3 py-1 rounded-full font-medium">Edu Game</span>
-                            </div>
-                            <p class="text-gray-400 text-xs sm:text-sm mb-3">Jul 2025 - Sep 2025</p>
-                            <p class="text-gray-300 mb-5 text-sm leading-relaxed line-clamp-3 font-light"> Permainan edukasi pertanian untuk anak-anak usia 9-12 tahun.</p>
-                            <div class="flex flex-wrap gap-2 mb-6 mt-auto">
-                                <span class="text-[10px] sm:text-xs bg-secondary/20 border border-secondary/30 text-blue-200 px-3 py-1 rounded">Unity</span>
-                                <span class="text-[10px] sm:text-xs bg-secondary/20 border border-secondary/30 text-blue-200 px-3 py-1 rounded">C#</span>
-                                <span class="text-[10px] sm:text-xs bg-purple-600/20 border border-purple-600/30 text-purple-200 px-3 py-1 rounded">Game Design</span>
-                            </div>
-                            <div class="lihat-detail-btn block w-full py-3 border border-secondary/50 text-secondary rounded-xl text-sm font-semibold text-center"> Lihat Detail <i class="fas fa-external-link-alt ml-1.5 text-xs"></i> </div>
-                        </div>
-                        </div>
-                    </a>
+  <!-- ABOUT + CONTACT -->
+  <section class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+    <div class="card fade md:col-span-2">
+      <h2 class="text-xl font-extrabold mb-3">Tentang Saya</h2>
+      <p class="text-slate-300 leading-relaxed">Saya mahasiswa yang aktif mengeksplorasi berbagai teknologi pengembangan aplikasi, dari basis data sampai game engine. Selama masa studi saya mengembangkan proyek yang berfokus pada solusi nyata untuk masyarakat — sistem pelaporan sampah ilegal, aplikasi kasir UMKM — dan game yang dimainkan orang beneran.</p>
+      <p class="text-slate-300 leading-relaxed mt-3"><span class="cyan font-semibold">Sedang dipelajari:</span> pengembangan web modern (Web & UI/UX) dan AI untuk game.</p>
+    </div>
+    <div class="card fade" id="kontak">
+      <h2 class="text-xl font-extrabold mb-3">Hubungi Saya</h2>
+      <p class="text-sm text-slate-300 leading-relaxed">Terbuka untuk magang, proyek freelance, dan kolaborasi.</p>
+      <a href="mailto:muhammad.iqbal.rakha@gmail.com" class="btn btn-gold w-full justify-center mt-4">Kirim Email</a>
+      <p class="mono text-xs text-slate-400 mt-3 break-all">muhammad.iqbal.rakha@gmail.com</p>
+    </div>
+  </section>
 
-                    <a href="https://pameran-jti.polije.ac.id/product/232/go-book" target="_blank" rel="noopener noreferrer" data-category="desktop" class="project-card-link glass-effect rounded-2xl tilt-card shadow-lg hover:shadow-2xl border border-white/5 group">
-                        <div class="card-hint">↗ Klik untuk buka</div>
-                        <div class="project-card-inner">
-                        <div class="h-56 sm:h-64 bg-darkCard flex items-center justify-center relative overflow-hidden rounded-t-2xl group-hover:brightness-110 transition-all duration-500">
-                             <img src="https://files.catbox.moe/vna5py.webp" srcset="https://files.catbox.moe/pvwo7t.webp 400w, https://files.catbox.moe/vna5py.webp 1200w" sizes="(max-width: 767px) 400px, 1200px" alt="Aplikasi kasir Go-Book untuk UMKM toko kelontong" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'600\' height=\'400\'%3E%3Crect fill=\'%23101725\' width=\'600\' height=\'400\'/%3E%3Ctext fill=\'%233b82f6\' font-family=\'sans-serif\' font-size=\'24\' x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' dy=\'0.3em\'%3EGo-Book App%3C/text%3E%3C/svg%3E'" loading="lazy" class="project-img absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105">
-                        </div>
-                        <div class="p-6 flex flex-col flex-grow bg-darkCard/60 backdrop-blur-md relative z-10 border-t border-white/5">
-                            <div class="flex justify-between items-center mb-2">
-                                <h3 class="text-lg sm:text-xl font-bold tracking-tight">Go-Book</h3>
-                                <span class="text-[10px] sm:text-xs bg-blue-500/20 border border-blue-500/30 text-blue-300 px-3 py-1 rounded-full font-medium">Desktop App</span>
-                            </div>
-                            <p class="text-gray-400 text-xs sm:text-sm mb-3">Feb 2025 - Jul 2025</p>
-                            <p class="text-gray-300 mb-5 text-sm leading-relaxed line-clamp-3 font-light"> Aplikasi desktop kasir untuk pengelolaan UMKM toko kelontong dengan fitur manajemen keuangan lengkap. </p>
-                            <div class="flex flex-wrap gap-2 mb-6 mt-auto">
-                                <span class="text-[10px] sm:text-xs bg-secondary/20 border border-secondary/30 text-blue-200 px-3 py-1 rounded">Java</span>
-                                <span class="text-[10px] sm:text-xs bg-red-500/20 border border-red-500/30 text-red-200 px-3 py-1 rounded">NetBeans</span>
-                                <span class="text-[10px] sm:text-xs bg-orange-500/20 border border-orange-500/30 text-orange-200 px-3 py-1 rounded">MySQL</span>
-                            </div>
-                            <div class="lihat-detail-btn block w-full py-3 border border-secondary/50 text-secondary rounded-xl text-sm font-semibold text-center"> Lihat Detail <i class="fas fa-external-link-alt ml-1.5 text-xs"></i> </div>
-                        </div>
-                        </div>
-                    </a>
+  <footer class="text-center text-sm text-slate-500 mt-10 pb-4">© 2026 Muhammad Iqbal Rakha. Dibangun dengan HTML + Tailwind, deploy di Vercel.</footer>
+</div>
 
-                    <a href="https://pameran-jti.polije.ac.id/product/99/cuci-dosa" target="_blank" rel="noopener noreferrer" data-category="desktop" class="project-card-link glass-effect rounded-2xl tilt-card shadow-lg hover:shadow-2xl border border-white/5 group">
-                        <div class="card-hint">↗ Klik untuk buka</div>
-                        <div class="project-card-inner">
-                        <div class="h-56 sm:h-64 bg-darkCard flex items-center justify-center relative overflow-hidden rounded-t-2xl group-hover:brightness-110 transition-all duration-500">
-                            <img src="https://files.catbox.moe/c3w170.webp" srcset="https://files.catbox.moe/ytmc9x.webp 400w, https://files.catbox.moe/c3w170.webp 1200w" sizes="(max-width: 767px) 400px, 1200px" alt="Screenshot aplikasi Cuci Dosa — kasir UMKM cucii mobil" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22%3E%3Crect fill=%22%23101725%22 width=%22600%22 height=%22400%22/%3E%3Ctext x=%22300%22 y=%22200%22 font-family=%22Inter%22 font-size=%2224%22 fill=%22%233b82f6%22 text-anchor=%22middle%22%3EProject Preview%3C/text%3E%3C/svg%3E'" loading="lazy" class="project-img absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105">
-                        </div>
-                        <div class="p-6 flex flex-col flex-grow bg-darkCard/60 backdrop-blur-md relative z-10 border-t border-white/5">
-                            <div class="flex justify-between items-center mb-2">
-                                <h3 class="text-lg sm:text-xl font-bold tracking-tight">Cuci Dosa</h3>
-                                <span class="text-[10px] sm:text-xs bg-blue-500/20 border border-blue-500/30 text-blue-300 px-3 py-1 rounded-full font-medium">Desktop App</span>
-                            </div>
-                            <p class="text-gray-400 text-xs sm:text-sm mb-3">Jul 2024 - Des 2024</p>
-                            <p class="text-gray-300 mb-5 text-sm leading-relaxed line-clamp-3 font-light"> Platform untuk membantu pelaku usaha UMKM Cuci Mobil mengelola keuangan dan mencatat transaksi. </p>
-                            <div class="flex flex-wrap gap-2 mb-6 mt-auto">
-                                <span class="text-[10px] sm:text-xs bg-secondary/20 border border-secondary/30 text-blue-200 px-3 py-1 rounded">Java</span>
-                                <span class="text-[10px] sm:text-xs bg-red-500/20 border border-red-500/30 text-red-200 px-3 py-1 rounded">NetBeans</span>
-                            </div>
-                            <div class="lihat-detail-btn block w-full py-3 border border-secondary/50 text-secondary rounded-xl text-sm font-semibold text-center"> Lihat Detail <i class="fas fa-external-link-alt ml-1.5 text-xs"></i> </div>
-                        </div>
-                        </div>
-                    </a>
-
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="certificates" class="py-16 sm:py-24 relative overflow-hidden bg-darkCard/30">
-        <div class="absolute w-96 h-96 bg-secondary/5 blur-[100px] -bottom-10 -right-10 rounded-full"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="scroll-reveal">
-                <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-center mb-4 tracking-tight">Sertifikasi</h2>
-                <div class="w-20 sm:w-28 h-1.5 bg-gradient-to-r from-secondary to-accent mx-auto rounded-full mb-12 sm:mb-16 shadow-[0_0_15px_rgba(59,130,246,0.6)]"></div>
-                
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-8">
-
-                    <a href="https://drive.google.com/file/d/1lCGePYnelA8qiqav0h-w6ziCy4Og93DD/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="glass-effect rounded-2xl tilt-card shadow-lg hover:shadow-2xl border border-white/5 flex flex-col group transition-all duration-300">
-                        <div class="h-48 sm:h-56 bg-white/5 flex items-center justify-center relative overflow-hidden rounded-t-2xl group-hover:brightness-110 transition-all duration-500 p-4">
-                            <img src="https://files.catbox.moe/r132lr.webp" srcset="https://files.catbox.moe/uc3fgp.webp 400w, https://files.catbox.moe/r132lr.webp 1200w" sizes="(max-width: 767px) 400px, 1200px" alt="Sertifikat Data Analytics: SQL — Ioda Academy" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22%3E%3Crect fill=%22%23101725%22 width=%22600%22 height=%22400%22/%3E%3Ctext x=%22300%22 y=%22200%22 font-family=%22Inter%22 font-size=%2224%22 fill=%22%233b82f6%22 text-anchor=%22middle%22%3ECertificate%3C/text%3E%3C/svg%3E'" loading="lazy" class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105" width="1200" height="855">
-                        </div>
-                        <div class="p-5 flex flex-col flex-grow bg-darkCard/60 backdrop-blur-md relative z-10 border-t border-white/5">
-                            <h3 class="font-bold text-lg mb-1 truncate group-hover:text-secondary transition-colors tracking-tight">Data Analytics: SQL</h3>
-                            <p class="text-secondary text-sm mb-3 font-medium">Ioda Academy</p>
-                            <div class="flex justify-between items-center mt-auto pt-2">
-                                <div>
-                                    <p class="text-gray-400 text-xs font-light">Desember 2025</p>
-                                </div>
-                                <div class="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-white transition-all"> <i class="fas fa-external-link-alt text-[10px]"></i> </div>
-                            </div>
-                        </div>
-                    </a>
-
-                    <a href="https://drive.google.com/file/d/1stgUhKoY1ZzKdLBQ6IjsHfr7XSqkum7R/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="glass-effect rounded-2xl tilt-card shadow-lg hover:shadow-2xl border border-white/5 flex flex-col group transition-all duration-300">
-                        <div class="h-48 sm:h-56 bg-white/5 flex items-center justify-center relative overflow-hidden rounded-t-2xl group-hover:brightness-110 transition-all duration-500 p-4">
-                            <img src="https://files.catbox.moe/nmfjkz.webp" srcset="https://files.catbox.moe/uh2jwq.webp 400w, https://files.catbox.moe/nmfjkz.webp 1200w" sizes="(max-width: 767px) 400px, 1200px" alt="Sertifikat Remote Job with Gemini AI — Ioda Academy" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22%3E%3Crect fill=%22%23101725%22 width=%22600%22 height=%22400%22/%3E%3Ctext x=%22300%22 y=%22200%22 font-family=%22Inter%22 font-size=%2224%22 fill=%22%233b82f6%22 text-anchor=%22middle%22%3ECertificate%3C/text%3E%3C/svg%3E'" loading="lazy" class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105">
-                        </div>
-                        <div class="p-5 flex flex-col flex-grow bg-darkCard/60 backdrop-blur-md relative z-10 border-t border-white/5">
-                            <h3 class="font-bold text-lg mb-1 truncate group-hover:text-secondary transition-colors tracking-tight">Remote Job with Gemini AI</h3>
-                            <p class="text-secondary text-sm mb-3 font-medium">Ioda Academy</p>
-                            <div class="flex justify-between items-center mt-auto pt-2">
-                                <div>
-                                    <p class="text-gray-400 text-xs font-light">Desember 2025</p>
-                                </div>
-                                <div class="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-white transition-all"> <i class="fas fa-external-link-alt text-[10px]"></i> </div>
-                            </div>
-                        </div>
-                    </a>
-
-                    <a href="https://www.dicoding.com/dicodingassets/coursecertificate/bfa6ec62815a8674d9cd9a5bf83251b8d9b180b0/view" target="_blank" rel="noopener noreferrer" class="glass-effect rounded-2xl tilt-card shadow-lg hover:shadow-2xl border border-white/5 flex flex-col group transition-all duration-300">
-                        <div class="h-48 sm:h-56 bg-white/5 flex items-center justify-center relative overflow-hidden rounded-t-2xl group-hover:brightness-110 transition-all duration-500 p-4">
-                            <img src="https://files.catbox.moe/45byw1.webp" srcset="https://files.catbox.moe/6aygwj.webp 400w, https://files.catbox.moe/45byw1.webp 1200w" sizes="(max-width: 767px) 400px, 1200px" alt="Sertifikat Belajar Dasar AI — Dicoding" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22%3E%3Crect fill=%22%23101725%22 width=%22600%22 height=%22400%22/%3E%3Ctext x=%22300%22 y=%22200%22 font-family=%22Inter%22 font-size=%2224%22 fill=%22%233b82f6%22 text-anchor=%22middle%22%3ECertificate%3C/text%3E%3C/svg%3E'" loading="lazy" class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105">
-                        </div>
-                        <div class="p-5 flex flex-col flex-grow bg-darkCard/60 backdrop-blur-md relative z-10 border-t border-white/5">
-                            <h3 class="font-bold text-lg mb-1 truncate group-hover:text-secondary transition-colors tracking-tight">Belajar Dasar AI</h3>
-                            <p class="text-secondary text-sm mb-3 font-medium">Dicoding Indonesia</p>
-                            <div class="flex justify-between items-center mt-auto pt-2">
-                                <div>
-                                    <p class="text-gray-400 text-xs font-light">Des 2025</p>
-                                </div>
-                                <div class="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-white transition-all"> <i class="fas fa-external-link-alt text-[10px]"></i> </div>
-                            </div>
-                        </div>
-                    </a>
-
-                    <a href="https://www.dicoding.com/dicodingassets/coursecertificate/118972a70715eab99b8b7248830e1f5cb25f6fb3/view" target="_blank" rel="noopener noreferrer" class="glass-effect rounded-2xl tilt-card shadow-lg hover:shadow-2xl border border-white/5 flex flex-col group transition-all duration-300">
-                        <div class="h-48 sm:h-56 bg-white/5 flex items-center justify-center relative overflow-hidden rounded-t-2xl group-hover:brightness-110 transition-all duration-500 p-4">
-                            <img src="https://files.catbox.moe/kmen0e.webp" srcset="https://files.catbox.moe/znorpv.webp 400w, https://files.catbox.moe/kmen0e.webp 1200w" sizes="(max-width: 767px) 400px, 1200px" alt="Sertifikat Belajar Prinsip SOLID — Dicoding" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22%3E%3Crect fill=%22%23101725%22 width=%22600%22 height=%22400%22/%3E%3Ctext x=%22300%22 y=%22200%22 font-family=%22Inter%22 font-size=%2224%22 fill=%22%233b82f6%22 text-anchor=%22middle%22%3ECertificate%3C/text%3E%3C/svg%3E'" loading="lazy" class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105">
-                        </div>
-                        <div class="p-5 flex flex-col flex-grow bg-darkCard/60 backdrop-blur-md relative z-10 border-t border-white/5">
-                            <h3 class="font-bold text-lg mb-1 truncate group-hover:text-secondary transition-colors tracking-tight">Belajar Prinsip SOLID</h3>
-                            <p class="text-secondary text-sm mb-3 font-medium">Dicoding Indonesia</p>
-                            <div class="flex justify-between items-center mt-auto pt-2">
-                                <div>
-                                    <p class="text-gray-400 text-xs font-light">Desember 2025</p>
-                                </div>
-                                <div class="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-white transition-all"> <i class="fas fa-external-link-alt text-[10px]"></i> </div>
-                            </div>
-                        </div>
-                    </a>
-
-                    <a href="https://www.dicoding.com/dicodingassets/coursecertificate/2d58f23243762289eaccfdd2f23fb5d1d8f4b5cc/view" target="_blank" rel="noopener noreferrer" class="glass-effect rounded-2xl tilt-card shadow-lg hover:shadow-2xl border border-white/5 flex flex-col group transition-all duration-300">
-                        <div class="h-48 sm:h-56 bg-white/5 flex items-center justify-center relative overflow-hidden rounded-t-2xl group-hover:brightness-110 transition-all duration-500 p-4">
-                            <img src="https://files.catbox.moe/5mbydd.webp" srcset="https://files.catbox.moe/1el2m1.webp 400w, https://files.catbox.moe/5mbydd.webp 1200w" sizes="(max-width: 767px) 400px, 1200px" alt="Sertifikat Memulai Pemrograman Java — Dicoding" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22%3E%3Crect fill=%22%23101725%22 width=%22600%22 height=%22400%22/%3E%3Ctext x=%22300%22 y=%22200%22 font-family=%22Inter%22 font-size=%2224%22 fill=%22%233b82f6%22 text-anchor=%22middle%22%3ECertificate%3C/text%3E%3C/svg%3E'" loading="lazy" class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105">
-                        </div>
-                        <div class="p-5 flex flex-col flex-grow bg-darkCard/60 backdrop-blur-md relative z-10 border-t border-white/5">
-                            <h3 class="font-bold text-lg mb-1 truncate group-hover:text-secondary transition-colors tracking-tight">Memulai Pemrograman Java</h3>
-                            <p class="text-secondary text-sm mb-3 font-medium">Dicoding Indonesia</p>
-                            <div class="flex justify-between items-center mt-auto pt-2">
-                                <div>
-                                    <p class="text-gray-400 text-xs font-light">Oktober 2024</p>
-                                </div>
-                                <div class="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-white transition-all"> <i class="fas fa-external-link-alt text-[10px]"></i> </div>
-                            </div>
-                        </div>
-                    </a>
-
-                    <a href="https://drive.google.com/file/d/13PU1NstEb7ArBGBZRajmT7fag8Sx1ULo/view" target="_blank" rel="noopener noreferrer" class="glass-effect rounded-2xl tilt-card shadow-lg hover:shadow-2xl border border-yellow-500/30 flex flex-col group transition-all duration-300 bg-yellow-500/5">
-                        <div class="h-48 sm:h-56 bg-yellow-500/10 flex items-center justify-center relative overflow-hidden rounded-t-2xl group-hover:brightness-110 transition-all duration-500 p-4">
-                            <img src="https://files.catbox.moe/yo16cz.webp" srcset="https://files.catbox.moe/7xx64b.webp 400w, https://files.catbox.moe/yo16cz.webp 1200w" sizes="(max-width: 767px) 400px, 1200px" alt="Sertifikat Juara 3 KMIPN VII 2025" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22%3E%3Crect fill=%22%23101725%22 width=%22600%22 height=%22400%22/%3E%3Ctext x=%22300%22 y=%22200%22 font-family=%22Inter%22 font-size=%2224%22 fill=%22%233b82f6%22 text-anchor=%22middle%22%3ECertificate%3C/text%3E%3C/svg%3E'" loading="lazy" class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105">
-                        </div>
-                        <div class="p-5 flex flex-col flex-grow bg-darkCard/60 backdrop-blur-md relative z-10 border-t border-white/5">
-                            <h3 class="font-bold text-sm mb-2 leading-snug text-yellow-300 tracking-tight break-words whitespace-normal">Juara 3 Pengembangan Aplikasi Permainan<span class="block font-normal text-yellow-200/80 text-xs mt-0.5">Narration &amp; Storytelling</span></h3>
-                            <p class="text-yellow-100 text-sm mb-3 font-medium">KMIPN VII - Politeknik Negeri Padang</p>
-                            <div class="flex justify-between items-center mt-auto pt-2">
-                                <div>
-                                    <p class="text-gray-300 text-xs font-light">Oktober 2025</p>
-                                </div>
-                                <div class="w-8 h-8 rounded-full bg-yellow-500/20 flex items-center justify-center text-yellow-400 group-hover:bg-yellow-500 group-hover:text-black transition-all"> <i class="fas fa-medal text-[10px]"></i> </div>
-                            </div>
-                        </div>
-                    </a>
-
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="skills" class="py-16 sm:py-24 bg-darkCard/50 relative overflow-hidden">
-        <div class="absolute w-full h-full top-0 left-0 bg-gradient-radial from-accent/5 to-transparent blur-3xl opacity-40 pointer-events-none"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="scroll-reveal">
-                <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-center mb-4 tracking-tight">Keahlian Teknis</h2>
-                <div class="w-20 sm:w-28 h-1.5 bg-gradient-to-r from-secondary to-accent mx-auto rounded-full mb-12 sm:mb-16 shadow-[0_0_15px_rgba(59,130,246,0.6)]"></div>
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
-                    <div class="glass-effect p-8 rounded-2xl border border-white/5 shadow-xl hover:shadow-secondary/5 transition-shadow">
-                        <h3 class="text-xl sm:text-2xl font-extrabold mb-7 flex items-center tracking-tight"> <i class="fas fa-laptop-code mr-3 text-secondary drop-shadow-md"></i> Programming & Development </h3>
-                        <div class="space-y-5">
-                            <div class="skill-item">
-                                <div class="flex justify-between mb-1.5 relative z-10"> <span class="font-semibold text-sm sm:text-base text-gray-100">Java</span> <span class="text-secondary text-sm sm:text-base font-extrabold">85%</span> </div>
-                                <div class="w-full bg-darkCard/50 rounded-full h-2.5 overflow-hidden border border-white/10 relative z-10">
-                                    <div class="skill-bar h-2.5 rounded-full bg-gradient-to-r from-blue-600 via-blue-400 to-cyan-400 shadow-[0_0_12px_rgba(59,130,246,0.7)]" style="--width: 85%"></div>
-                                </div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="flex justify-between mb-1.5"> <span class="font-semibold text-sm sm:text-base text-gray-100">PHP</span> <span class="text-secondary text-sm sm:text-base font-extrabold">80%</span> </div>
-                                <div class="w-full bg-darkCard/50 rounded-full h-2.5 overflow-hidden border border-white/10">
-                                    <div class="skill-bar h-2.5 rounded-full bg-gradient-to-r from-blue-600 via-blue-400 to-cyan-400 shadow-[0_0_12px_rgba(59,130,246,0.7)]" style="--width: 80%"></div>
-                                </div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="flex justify-between mb-1.5"> <span class="font-semibold text-sm sm:text-base text-gray-100">SQL & Database</span> <span class="text-secondary text-sm sm:text-base font-extrabold">80%</span> </div>
-                                <div class="w-full bg-darkCard/50 rounded-full h-2.5 overflow-hidden border border-white/10">
-                                    <div class="skill-bar h-2.5 rounded-full bg-gradient-to-r from-blue-600 via-blue-400 to-cyan-400 shadow-[0_0_12px_rgba(59,130,246,0.7)]" style="--width: 80%"></div>
-                                </div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="flex justify-between mb-1.5"> <span class="font-semibold text-sm sm:text-base text-gray-100">Web Development (HTML/CSS/JS)</span> <span class="text-secondary text-sm sm:text-base font-extrabold">85%</span> </div>
-                                <div class="w-full bg-darkCard/50 rounded-full h-2.5 overflow-hidden border border-white/10">
-                                    <div class="skill-bar h-2.5 rounded-full bg-gradient-to-r from-blue-600 via-blue-400 to-cyan-400 shadow-[0_0_12px_rgba(59,130,246,0.7)]" style="--width: 85%"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div>
-                        <h3 class="text-xl sm:text-2xl font-extrabold mb-7 flex items-center tracking-tight"> <i class="fas fa-tools mr-3 text-accent drop-shadow-md"></i> Tools & Technologies </h3>
-                        <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-                            <div class="glass-effect p-4 rounded-xl flex items-center space-x-3 tilt-card hover:bg-white/5 border border-white/5 shadow-md"> <i class="fab fa-java text-xl sm:text-2xl text-red-400 flex-shrink-0"></i> <div class="min-w-0"> <div class="font-semibold text-sm sm:text-base truncate tracking-tight">NetBeans</div> <div class="text-[10px] text-gray-400">IDE</div> </div> </div>
-                            <div class="glass-effect p-4 rounded-xl flex items-center space-x-3 tilt-card hover:bg-white/5 border border-white/5 shadow-md"> <i class="fas fa-code text-xl sm:text-2xl text-blue-400 flex-shrink-0"></i> <div class="min-w-0"> <div class="font-semibold text-sm sm:text-base truncate tracking-tight">VS Code</div> <div class="text-[10px] text-gray-400">Editor</div> </div> </div>
-                            <div class="glass-effect p-4 rounded-xl flex items-center space-x-3 tilt-card hover:bg-white/5 border border-white/5 shadow-md"> <i class="fas fa-database text-xl sm:text-2xl text-orange-400 flex-shrink-0"></i> <div class="min-w-0"> <div class="font-semibold text-sm sm:text-base truncate tracking-tight">MySQL</div> <div class="text-[10px] text-gray-400">Database</div> </div> </div>
-                            <div class="glass-effect p-4 rounded-xl flex items-center space-x-3 tilt-card hover:bg-white/5 border border-white/5 shadow-md"> <i class="fas fa-cube text-xl sm:text-2xl text-gray-300 flex-shrink-0"></i> <div class="min-w-0"> <div class="font-semibold text-sm sm:text-base truncate tracking-tight">Unity</div> <div class="text-[10px] text-gray-400">Game Engine</div> </div> </div>
-                            <div class="glass-effect p-4 rounded-xl flex items-center space-x-3 tilt-card hover:bg-white/5 border border-white/5 shadow-md"> <i class="fab fa-android text-xl sm:text-2xl text-green-400 flex-shrink-0"></i> <div class="min-w-0"> <div class="font-semibold text-sm sm:text-base truncate tracking-tight">Android Studio</div> <div class="text-[10px] text-gray-400">Mobile Dev</div> </div> </div>
-                            <div class="glass-effect p-4 rounded-xl flex items-center space-x-3 tilt-card hover:bg-white/5 border border-white/5 shadow-md"> <i class="fab fa-github text-xl sm:text-2xl text-gray-400 flex-shrink-0"></i> <div class="min-w-0"> <div class="font-semibold text-sm sm:text-base truncate tracking-tight">GitHub</div> <div class="text-[10px] text-gray-400">VCS / Code</div> </div> </div>
-                        </div>
-                        <h3 class="text-xl sm:text-2xl font-extrabold mt-10 mb-5 flex items-center tracking-tight"> <i class="fas fa-paint-brush mr-3 text-pink-500 drop-shadow-md"></i> Soft Skills </h3>
-                        <div class="flex flex-wrap gap-2.5 relative z-10"> 
-                            <span class="px-4 py-2 glass-effect border border-white/5 rounded-full text-xs sm:text-sm shadow-md hover:border-pink-500/50 hover:bg-pink-500/5 transition-all cursor-default font-medium text-gray-100">Problem Solving</span> 
-                            <span class="px-4 py-2 glass-effect border border-white/5 rounded-full text-xs sm:text-sm shadow-md hover:border-pink-500/50 hover:bg-pink-500/5 transition-all cursor-default font-medium text-gray-100">Team Collaboration</span> 
-                            <span class="px-4 py-2 glass-effect border border-white/5 rounded-full text-xs sm:text-sm shadow-md hover:border-pink-500/50 hover:bg-pink-500/5 transition-all cursor-default font-medium text-gray-100">Adaptability</span> 
-                            <span class="px-4 py-2 glass-effect border border-white/5 rounded-full text-xs sm:text-sm shadow-md hover:border-pink-500/50 hover:bg-pink-500/5 transition-all cursor-default font-medium text-gray-100">Continuous Learning</span> 
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="testimonials" class="py-16 sm:py-24 relative overflow-hidden bg-darkCard/30">
-        <div class="absolute w-96 h-96 bg-secondary/5 blur-[100px] -top-10 -right-10 rounded-full"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="scroll-reveal">
-                <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-center mb-4 tracking-tight">Testimoni</h2>
-                <div class="w-20 sm:w-28 h-1.5 bg-gradient-to-r from-secondary to-accent mx-auto rounded-full mb-12 sm:mb-16 shadow-[0_0_15px_rgba(59,130,246,0.6)]"></div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-8">
-                    <figure class="glass-effect rounded-2xl tilt-card shadow-lg hover:shadow-2xl border border-white/5 p-6 flex flex-col">
-                        <i class="fas fa-quote-left text-secondary/40 text-2xl mb-4"></i>
-                        <blockquote class="text-gray-300 text-sm leading-relaxed flex-1">Iqbal sangat konsisten dan cepat belajar. Saat mengerjakan SimpelSi, ia tidak hanya menyelesaikan kode, tapi juga aktif memberi saran desain fitur yang akhirnya membuat aplikasi lebih ramah pengguna.</blockquote>
-                        <figcaption class="flex items-center gap-3 mt-5 pt-4 border-t border-white/5">
-                            <div class="w-11 h-11 rounded-full bg-gradient-to-br from-secondary to-blue-600 flex items-center justify-center font-bold text-white flex-shrink-0">DM</div>
-                            <div>
-                                <div class="text-sm font-semibold text-gray-100">Tim Pembimbing Dosen</div>
-                                <div class="text-xs text-gray-400">Politeknik Negeri Jember — PSDKU Nganjuk</div>
-                            </div>
-                        </figcaption>
-                    </figure>
-
-                    <figure class="glass-effect rounded-2xl tilt-card shadow-lg hover:shadow-2xl border border-white/5 p-6 flex flex-col">
-                        <i class="fas fa-quote-left text-secondary/40 text-2xl mb-4"></i>
-                        <blockquote class="text-gray-300 text-sm leading-relaxed flex-1">Kami percaya FarmCode layak dipresentasikan di kancah nasional. Kreativitas narasi dan mekanik permainan Iqbal menjadi penentu kemenangan kategori Narration &amp; Storytelling di KMIPN VII.</blockquote>
-                        <figcaption class="flex items-center gap-3 mt-5 pt-4 border-t border-white/5">
-                            <div class="w-11 h-11 rounded-full bg-gradient-to-br from-yellow-500 to-orange-500 flex items-center justify-center font-bold text-white flex-shrink-0">KP</div>
-                            <div>
-                                <div class="text-sm font-semibold text-gray-100">Panitia KMIPN VII</div>
-                                <div class="text-xs text-gray-400">Politeknik Negeri Padang — 2025</div>
-                            </div>
-                        </figcaption>
-                    </figure>
-
-                    <figure class="glass-effect rounded-2xl tilt-card shadow-lg hover:shadow-2xl border border-white/5 p-6 flex flex-col">
-                        <i class="fas fa-quote-left text-secondary/40 text-2xl mb-4"></i>
-                        <blockquote class="text-gray-300 text-sm leading-relaxed flex-1">Sistem yang dibangun Iqbal memang membantu kami mencatat transaksi secara lebih rapi dan mengurangi kesalahan perhitungan. Ia komunikatif dan paham kebutuhan UMKM di lapangan.</blockquote>
-                        <figcaption class="flex items-center gap-3 mt-5 pt-4 border-t border-white/5">
-                            <div class="w-11 h-11 rounded-full bg-gradient-to-br from-accent to-cyan-600 flex items-center justify-center font-bold text-white flex-shrink-0">PU</div>
-                            <div>
-                                <div class="text-sm font-semibold text-gray-100">Pemilik UMKM</div>
-                                <div class="text-xs text-gray-400">Pemanfaatan Go-Book &amp; Cuci Dosa</div>
-                            </div>
-                        </figcaption>
-                    </figure>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="writing" class="py-16 sm:py-24 relative overflow-hidden bg-darkCard/50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="scroll-reveal">
-                <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-center mb-4 tracking-tight">Tulisan &amp; Catatan</h2>
-                <div class="w-20 sm:w-28 h-1.5 bg-gradient-to-r from-secondary to-accent mx-auto rounded-full mb-12 sm:mb-16 shadow-[0_0_15px_rgba(59,130,246,0.6)]"></div>
-
-                <!-- Container blog, di-render oleh script.js (blog-data.js) -->
-                <div id="blog-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 lg:gap-8">
-                    <!-- Placeholder loading -->
-                    <div class="text-center text-gray-500 text-sm sm:col-span-2 py-10">Memuat tulisan...</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="contact" class="py-16 sm:py-24 relative overflow-hidden">
-        <div class="absolute w-96 h-96 bg-purple-600/5 rounded-full blur-[100px] -top-10 -left-10"></div>
-        <div class="absolute w-96 h-96 bg-blue-600/5 rounded-full blur-[100px] -bottom-10 -right-10"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="scroll-reveal">
-                <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-center mb-4 tracking-tight">Hubungi Saya</h2>
-                <div class="w-20 sm:w-28 h-1.5 bg-gradient-to-r from-secondary to-accent mx-auto rounded-full mb-12 sm:mb-16 shadow-[0_0_15px_rgba(59,130,246,0.6)]"></div>
-                <div class="max-w-5xl mx-auto">
-                    <div class="glass-effect border border-white/10 rounded-3xl p-8 sm:p-10 md:p-14 shadow-[0_20px_60px_rgba(0,0,0,0.4)] backdrop-blur-2xl">
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14">
-                            <div class="space-y-6">
-                                <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight drop-shadow-md">Mari Berkolaborasi!</h3>
-                                <p class="text-gray-400 text-base leading-relaxed font-light"> Saya terbuka untuk peluang kerja sama, proyek freelance, atau diskusi tentang teknologi. Jangan ragu untuk menghubungi saya melalui formulir atau kontak di bawah ini. </p>
-                                <div class="space-y-4 pt-4 relative z-10">
-                                    <div class="flex items-center space-x-4 p-4 glass-effect rounded-2xl hover:-translate-y-1 transition-transform border border-white/5">
-                                        <div class="w-12 h-12 bg-secondary/15 rounded-full flex items-center justify-center flex-shrink-0 border border-secondary/20 shadow-md"> <i class="fas fa-envelope text-secondary text-base"></i> </div>
-                                        <div class="min-w-0 flex-1 flex items-center gap-2"> <div class="min-w-0"> <div class="text-xs text-gray-400 font-medium tracking-wide">Email</div> <a href="mailto:muhammad.iqbal.rakha@gmail.com" class="font-semibold text-sm sm:text-base text-gray-100 truncate hover:text-secondary transition-colors block">muhammad.iqbal.rakha@gmail.com</a> </div> <button onclick="copyEmail(this)" aria-label="Salin alamat email" class="copy-btn flex-shrink-0 w-8 h-8 rounded-lg glass-effect border border-white/10 flex items-center justify-center text-gray-400 hover:text-secondary hover:border-secondary/40 transition-all" title="Salin email"><i class="fas fa-copy text-xs"></i> </button> </div>
-                                    </div>
-                                    <div class="flex items-center space-x-4 p-4 glass-effect rounded-2xl hover:-translate-y-1 transition-transform border border-white/5">
-                                        <div class="w-12 h-12 bg-accent/15 rounded-full flex items-center justify-center flex-shrink-0 border border-accent/20 shadow-md"> <i class="fas fa-map-marker-alt text-accent text-base"></i> </div>
-                                        <div class="min-w-0"> <div class="text-xs text-gray-400 font-medium tracking-wide">Lokasi</div> <div class="font-semibold text-sm sm:text-base text-gray-100 tracking-tight">Nganjuk, Jawa Timur, Indonesia</div> </div>
-                                    </div>
-                                    <div class="flex items-center space-x-4 p-4 glass-effect rounded-2xl hover:-translate-y-1 transition-transform border border-white/5">
-                                        <div class="w-12 h-12 bg-purple-500/15 rounded-full flex items-center justify-center flex-shrink-0 border border-purple-500/20 shadow-md"> <i class="fas fa-graduation-cap text-purple-400 text-base"></i> </div>
-                                        <div class="min-w-0"> <div class="text-xs text-gray-400 font-medium tracking-wide">Status</div> <div class="font-semibold text-sm sm:text-base text-gray-100 tracking-tight">Mahasiswa Aktif</div> </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <form id="contactForm" class="space-y-4 relative z-10">
-                                <div class="relative group"> <input type="text" id="nama" name="nama" required class="w-full px-5 py-3.5 bg-darkCard/50 border border-white/10 rounded-xl focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary/30 transition-all text-sm sm:text-base text-white placeholder-gray-500" placeholder="Nama Lengkap Anda"> <i class="fas fa-user absolute right-4 top-1/2 -translate-y-1/2 text-gray-600 group-focus-within:text-secondary transition-colors pointer-events-none"></i> </div>
-                                <div class="relative group"> <input type="email" id="email" name="email" required class="w-full px-5 py-3.5 bg-darkCard/50 border border-white/10 rounded-xl focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary/30 transition-all text-sm sm:text-base text-white placeholder-gray-500" placeholder="alamat.email@anda.com"> <i class="fas fa-at absolute right-4 top-1/2 -translate-y-1/2 text-gray-600 group-focus-within:text-secondary transition-colors pointer-events-none"></i> </div>
-                                <div class="relative group"> <textarea id="pesan" name="pesan" rows="4" required class="w-full px-5 py-4 bg-darkCard/50 border border-white/10 rounded-xl focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary/30 transition-all text-sm sm:text-base text-white placeholder-gray-500 resize-none" placeholder="Tulis pesan Anda di sini..."></textarea> <i class="fas fa-comment-alt absolute right-4 top-5 text-gray-600 group-focus-within:text-secondary transition-colors pointer-events-none"></i> </div>
-                                <button type="submit" class="w-full bg-gradient-to-r from-secondary to-blue-600 hover:from-blue-600 hover:to-secondary text-white font-semibold py-3.5 rounded-xl transition-all transform hover:scale-[1.01] hover:shadow-[0_8px_25px_rgba(59,130,246,0.5)] shadow-lg shadow-secondary/20 text-sm sm:text-base flex items-center justify-center gap-2.5"> Kirim Pesan Melalui Gmail <i class="fas fa-paper-plane text-xs"></i> </button>
-                                <p class="text-[10px] text-gray-600 text-center font-light pt-1">*Menekan tombol ini akan membuka Gmail dengan draf pesan siap kirim.</p>
-                            </form>
-                            <div class="mt-8 pt-6 border-t border-white/10 relative z-10">
-                                <p class="text-center text-xs text-gray-400 mb-4 font-light">Atau temukan saya di:</p>
-                                <div class="flex justify-center space-x-3 sm:space-x-4">
-                                    <a href="https://linkedin.com/in/muhammad-iqbal-rakha" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Muhammad Iqbal Rakha" class="w-10 h-10 flex items-center justify-center rounded-full glass-effect text-gray-400 hover:text-white hover:border-secondary/50 hover:bg-secondary/10 hover:-translate-y-1 transition-all shadow-md"> <i class="fab fa-linkedin-in text-base"></i> </a>
-                                    <a href="https://github.com/iqblrka" target="_blank" rel="noopener noreferrer" aria-label="GitHub Muhammad Iqbal Rakha" class="w-10 h-10 flex items-center justify-center rounded-full glass-effect text-gray-400 hover:text-white hover:border-white/50 hover:bg-white/5 hover:-translate-y-1 transition-all shadow-md"> <i class="fab fa-github text-base"></i> </a>
-                                    <a href="https://instagram.com/iqblrka" target="_blank" rel="noopener noreferrer" aria-label="Instagram Muhammad Iqbal Rakha" class="w-10 h-10 flex items-center justify-center rounded-full glass-effect text-gray-400 hover:text-white hover:border-pink-500/50 hover:bg-pink-500/10 hover:-translate-y-1 transition-all shadow-md"> <i class="fab fa-instagram text-base"></i> </a>
-                                    <a href="mailto:muhammad.iqbal.rakha@gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Email Muhammad Iqbal Rakha" class="w-10 h-10 flex items-center justify-center rounded-full glass-effect text-gray-400 hover:text-white hover:border-red-400/50 hover:bg-red-400/10 hover:-translate-y-1 transition-all shadow-md"> <i class="fas fa-envelope text-base"></i> </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer class="py-8 border-t border-white/5 bg-[#080c16] relative z-20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-5">
-                <div class="text-center sm:text-left">
-                    <span class="text-xl font-bold gradient-text tracking-tight drop-shadow-[0_0_8px_rgba(59,130,246,0.2)]">M. IQBAL RAKHA</span>
-                    <p class="text-gray-400 text-xs sm:text-sm mt-1 font-light">© 2026 Muhammad Iqbal Rakha. All rights reserved.</p>
-                </div>
-                <div class="flex flex-wrap justify-center sm:justify-end gap-2 relative z-10 mt-2 sm:mt-0">
-                    <a href="https://linkedin.com/in/muhammad-iqbal-rakha" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 glass-effect text-gray-400 hover:text-white hover:border-secondary/30 text-xs font-medium rounded-lg transition-colors">LinkedIn</a>
-                    <a href="https://github.com/iqblrka" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 glass-effect text-gray-400 hover:text-white hover:border-white/30 text-xs font-medium rounded-lg transition-colors">GitHub</a>
-                    <a href="https://instagram.com/iqblrka" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 glass-effect text-gray-400 hover:text-white hover:border-pink-500/30 text-xs font-medium rounded-lg transition-colors">Instagram</a>
-                    <a href="mailto:muhammad.iqbal.rakha@gmail.com" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 glass-effect text-gray-400 hover:text-white hover:border-red-400/30 text-xs font-medium rounded-lg transition-colors">Email</a>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Script dimuat di akhir + defer agar tidak blokir render halaman -->
-    <script defer src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js"></script>
-    <script defer src="blog-data.js"></script>
-    <script defer src="script.js"></script>
-    <!-- Back to top button -->
-    <button id="back-to-top" aria-label="Kembali ke atas" class="btn-back-top fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full glass-effect border border-white/10 shadow-lg shadow-secondary/20 flex items-center justify-center text-secondary hover:text-white hover:border-secondary/50 hover:bg-secondary/20 hover:scale-110 hover:shadow-[0_0_25px_rgba(59,130,246,0.5)] transition-all duration-300 opacity-0 pointer-events-none translate-y-4" type="button">
-        <i class="fas fa-arrow-up text-lg"></i>
-    </button>
-
+<script>
+const roles=["Game Developer — Godot","Web Developer","Mahasiswa D4 Teknik Informatika","Juara 3 KMIPN VII 2025"];
+let ri=0,ci=0,del=false;const el=document.getElementById('typing');
+function tick(){const w=roles[ri];el.textContent=w.slice(0,ci);
+  if(!del){ci++;if(ci>w.length){del=true;return setTimeout(tick,1600)}}
+  else{ci--;if(ci===0){del=false;ri=(ri+1)%roles.length}}
+  setTimeout(tick,del?35:65)}
+tick();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.08});
+document.querySelectorAll('.fade').forEach(e=>io.observe(e));
+</script>
 </body>
 </html>
