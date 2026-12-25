@@ -66,6 +66,11 @@ const PROJECT_SKILLS = {
   java: text("Java", "Java"),
   python: brand("Python", "python-mono.svg"),
   git: text("Git", "git"),
+  unity: text("Unity", "Unity"),
+  csharp: text("C#", "C#"),
+  gameDesign: text("Game Design", "GD"),
+  androidStudio: text("Android Studio", "AS"),
+  netbeans: text("NetBeans", "NB"),
 };
 
 export type Project = {
@@ -120,15 +125,15 @@ const projects: Project[] = [
   },
   {
     id: "farmcode",
-    category: "Game Edukasi · Juara 3 KMIPN VII",
+    category: "Edu Game · Jul 2025 – Sep 2025 · Juara 3 KMIPN VII",
     title: "FarmCode",
-    src: `${BASE_PATH}/farmcode/landing.svg`,
+    src: "https://files.catbox.moe/kwsdyz.webp",
     screenshots: ["landing.svg"],
     skills: {
-      frontend: [PROJECT_SKILLS.godot, PROJECT_SKILLS.gdscript],
-      backend: [PROJECT_SKILLS.git],
+      frontend: [PROJECT_SKILLS.unity, PROJECT_SKILLS.csharp, PROJECT_SKILLS.gameDesign],
+      backend: [],
     },
-    live: "#",
+    live: "https://youtu.be/SLkD5RecxyY?si=8lu3BBRksG1kRjOG",
     get content() {
       return (
         <div>
@@ -136,24 +141,25 @@ const projects: Project[] = [
             Juara 3 KMIPN VII 2025 — Politeknik Negeri Padang.
           </TypographyP>
           <TypographyP className="font-mono">
-            Game edukasi pertanian untuk anak usia 9–12 tahun. Narasi dan mekanik
-            permainannya menjadi penentu kemenangan kategori Pengembangan Aplikasi
-            Permainan (Narration &amp; Storytelling) di KMIPN VII 2025, Politeknik
-            Negeri Padang.
+            Permainan edukasi pertanian untuk anak-anak usia 9–12 tahun, dibuat
+            dengan Unity dan C# (Jul–Sep 2025). Narasi dan mekanik permainannya
+            menjadi penentu kemenangan kategori Pengembangan Aplikasi Permainan
+            (Narration &amp; Storytelling) di KMIPN VII 2025, Politeknik Negeri Padang.
           </TypographyP>
-          <SlideShow images={[`${BASE_PATH}/farmcode/landing.svg`]} />
+          <ProjectsLinks live={this.live} liveLabel="Tonton Demo di YouTube" />
+          <SlideShow images={["https://files.catbox.moe/kwsdyz.webp"]} />
         </div>
       );
     },
   },
   {
     id: "simpelsi",
-    category: "Web · Layanan Masyarakat",
+    category: "Web & Mobile · Sep 2025 – Des 2025",
     title: "SimpelSi",
-    src: `${BASE_PATH}/simpelsi/landing.svg`,
+    src: "https://files.catbox.moe/1ryc78.webp",
     screenshots: ["landing.svg"],
     skills: {
-      frontend: [PROJECT_SKILLS.html, PROJECT_SKILLS.css, PROJECT_SKILLS.js, PROJECT_SKILLS.tailwind],
+      frontend: [PROJECT_SKILLS.androidStudio],
       backend: [PROJECT_SKILLS.php, PROJECT_SKILLS.mysql],
     },
     live: "https://pameran-jti.polije.ac.id/product/418/simpelsi-sistem-pelaporan-sampah-ilegal",
@@ -168,19 +174,19 @@ const projects: Project[] = [
             melaporkan sampah yang tidak pada tempatnya. Dipamerkan di Pameran JTI Polije.
           </TypographyP>
           <ProjectsLinks live={this.live} liveLabel="Lihat di Pameran JTI" />
-          <SlideShow images={[`${BASE_PATH}/simpelsi/landing.svg`]} />
+          <SlideShow images={["https://files.catbox.moe/1ryc78.webp"]} />
         </div>
       );
     },
   },
   {
     id: "go-book",
-    category: "Desktop · UMKM",
+    category: "Desktop App · Feb 2025 – Jul 2025",
     title: "Go-Book",
-    src: `${BASE_PATH}/go-book/landing.svg`,
+    src: "https://files.catbox.moe/vna5py.webp",
     screenshots: ["landing.svg"],
     skills: {
-      frontend: [PROJECT_SKILLS.java],
+      frontend: [PROJECT_SKILLS.java, PROJECT_SKILLS.netbeans],
       backend: [PROJECT_SKILLS.mysql],
     },
     live: "https://pameran-jti.polije.ac.id/product/232/go-book",
@@ -191,39 +197,40 @@ const projects: Project[] = [
             Aplikasi kasir desktop untuk UMKM toko kelontong.
           </TypographyP>
           <TypographyP className="font-mono">
-            Aplikasi desktop kasir untuk UMKM toko kelontong dengan manajemen keuangan
-            lengkap — pencatatan transaksi lebih rapi, kesalahan perhitungan berkurang.
+            Aplikasi desktop kasir untuk pengelolaan UMKM toko kelontong dengan fitur
+            manajemen keuangan lengkap — pencatatan transaksi lebih rapi, kesalahan
+            perhitungan berkurang.
             Dipamerkan di Pameran JTI Polije.
           </TypographyP>
           <ProjectsLinks live={this.live} liveLabel="Lihat di Pameran JTI" />
-          <SlideShow images={[`${BASE_PATH}/go-book/landing.svg`]} />
+          <SlideShow images={["https://files.catbox.moe/vna5py.webp"]} />
         </div>
       );
     },
   },
   {
     id: "cuci-dosa",
-    category: "Web · UMKM",
+    category: "Desktop App · Jul 2024 – Des 2024",
     title: "Cuci Dosa",
-    src: `${BASE_PATH}/cuci-dosa/landing.svg`,
+    src: "https://files.catbox.moe/c3w170.webp",
     screenshots: ["landing.svg"],
     skills: {
-      frontend: [PROJECT_SKILLS.html, PROJECT_SKILLS.css, PROJECT_SKILLS.js, PROJECT_SKILLS.tailwind],
-      backend: [PROJECT_SKILLS.php, PROJECT_SKILLS.mysql],
+      frontend: [PROJECT_SKILLS.java, PROJECT_SKILLS.netbeans],
+      backend: [],
     },
     live: "https://pameran-jti.polije.ac.id/product/99/cuci-dosa",
     get content() {
       return (
         <div>
           <TypographyP className="font-mono text-2xl text-center">
-            Platform keuangan UMKM cuci mobil.
+            Aplikasi kasir & keuangan UMKM cuci mobil.
           </TypographyP>
           <TypographyP className="font-mono">
-            Platform untuk pelaku usaha UMKM cuci mobil mengelola keuangan dan
-            mencatat transaksi harian. Dipamerkan di Pameran JTI Polije.
+            Platform untuk membantu pelaku usaha UMKM Cuci Mobil mengelola keuangan
+            dan mencatat transaksi. Dipamerkan di Pameran JTI Polije.
           </TypographyP>
           <ProjectsLinks live={this.live} liveLabel="Lihat di Pameran JTI" />
-          <SlideShow images={[`${BASE_PATH}/cuci-dosa/landing.svg`]} />
+          <SlideShow images={["https://files.catbox.moe/c3w170.webp"]} />
         </div>
       );
     },

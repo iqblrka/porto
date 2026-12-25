@@ -1,7 +1,7 @@
 const config = {
   title: "Muhammad Iqbal Rakha' | Game Developer — Godot & Web Developer",
   description: {
-    long: "Muhammad Iqbal Rakha', mahasiswa D4 Teknik Informatika Politeknik Negeri Jember PSDKU Nganjuk. Game Developer Godot (Rogue Fighters Arena, FarmCode Juara 3 KMIPN VII 2025) dan Web Developer.",
+    long: "Muhammad Iqbal Rakha', mahasiswa D4 Teknik Informatika Politeknik Negeri Jember PSDKU Nganjuk. Game Developer Godot (Rogue Fighters Arena), FarmCode (Unity) Juara 3 KMIPN VII 2025, dan Web Developer dengan ketertarikan kuat pada Software Engineering.",
     short:
       "Portofolio Muhammad Iqbal Rakha' — Game Developer Godot & Web Developer dari Nganjuk, Jawa Timur.",
   },
@@ -17,8 +17,9 @@ const config = {
   location: "Nganjuk, Jawa Timur",
   email: "muhammad.iqbal.rakha@gmail.com",
   site: "https://iqball.vercel.app",
-  cv: "https://drive.google.com/file/d/13PU1NstEb7ArBGBZRajmT7fag8Sx1ULo/view",
-  avatar: "https://avatars.githubusercontent.com/u/167759806?v=4&s=400",
+  cv: "https://drive.google.com/file/d/18nbAgZPNiHOpb_ZOdJw3y66PuVECv2AI/view?usp=sharing",
+  avatar: "https://files.catbox.moe/vc5vb3.webp",
+  campus: "https://psdku-nganjuk.polije.ac.id/",
   githubUsername: "iqblrka",
   githubRepo: "porto",
   get ogImg() { return this.avatar; },

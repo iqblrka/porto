@@ -1,4 +1,4 @@
-import { CERTIFICATIONS, STATS } from "@/data/constants";
+import { CERTIFICATIONS, STATS, TESTIMONIALS, WRITINGS } from "@/data/constants";
 import { config } from "@/data/config";
 import { SectionHeader } from "./section-header";
 import SectionWrapper from "../ui/section-wrapper";
@@ -10,7 +10,7 @@ const AboutSection = () => {
       <SectionHeader
         id="about"
         title="Tentang Saya"
-        desc="Mahasiswa D4 Teknik Informatika + game developer."
+        desc="Mahasiswa D4 Teknik Informatika dengan ketertarikan kuat pada pengembangan perangkat lunak (Software Engineering) + game developer."
         className="mb-12 mt-0"
       />
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
@@ -47,18 +47,21 @@ const AboutSection = () => {
           </CardHeader>
           <CardContent className="space-y-3 text-muted-foreground leading-relaxed">
             <p>
-              Mahasiswa D4 Teknik Informatika di Politeknik Negeri Jember PSDKU
-              Nganjuk (2024–2028), sebelumnya SMA jurusan MIPA di Rejoso, Nganjuk
-              (2021–2024). Saya membangun game fighting 22 karakter dengan Godot,
-              aplikasi web untuk UMKM dan masyarakat, dan game edukasi yang juara
-              di tingkat nasional.
+              Mahasiswa D4 Teknik Informatika di{" "}
+              <a href={config.campus} target="_blank" rel="noopener" className="underline">
+                Politeknik Negeri Jember PSDKU Nganjuk
+              </a>{" "}
+              (2024–2028), sebelumnya Jurusan MIPA di SMAN 1 Rejoso, Rejoso,
+              Nganjuk, Jawa Timur (2021–2024). Saya membangun game fighting 22
+              karakter dengan Godot, aplikasi untuk UMKM dan masyarakat, dan game
+              edukasi yang juara di tingkat nasional.
             </p>
             <p>
-              Saya mahasiswa yang aktif mengeksplorasi berbagai teknologi
-              pengembangan aplikasi, dari basis data sampai game engine. Selama masa
-              studi saya mengembangkan proyek yang berfokus pada solusi nyata untuk
-              masyarakat — sistem pelaporan sampah ilegal, aplikasi kasir UMKM — dan
-              game yang dimainkan orang beneran.
+              Saya adalah mahasiswa yang aktif mengeksplorasi berbagai teknologi
+              pengembangan aplikasi, mulai dari basis Web, Desktop, hingga Mobile
+              (Android). Selama masa studi, saya telah mengembangkan berbagai proyek
+              aplikasi yang berfokus pada solusi nyata untuk masyarakat, termasuk
+              sistem pelaporan sampah ilegal dan aplikasi kasir untuk UMKM.
             </p>
             <p>
               <strong className="text-foreground">Sedang dipelajari:</strong>{" "}
@@ -76,14 +79,64 @@ const AboutSection = () => {
               Aplikasi Permainan (Narration &amp; Storytelling) — KMIPN VII 2025,
               Politeknik Negeri Padang, karya FarmCode.
             </p>
-            <ul className="list-disc list-outside ml-4 space-y-1.5">
+            <div className="grid grid-cols-2 gap-3">
               {CERTIFICATIONS.map((cert) => (
-                <li key={cert}>{cert}</li>
+                <a
+                  key={cert.title}
+                  href={cert.href}
+                  target="_blank"
+                  rel="noopener"
+                  className="group block"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={cert.image}
+                    alt={`Sertifikat ${cert.title} — ${cert.issuer}`}
+                    loading="lazy"
+                    className="w-full aspect-[4/3] object-cover rounded-md border border-border group-hover:opacity-90 transition"
+                  />
+                  <p className="mt-1.5 text-sm font-medium text-foreground leading-snug">
+                    {cert.title}
+                  </p>
+                  <p className="text-xs">
+                    {cert.issuer} · {cert.date}
+                  </p>
+                </a>
               ))}
-            </ul>
+            </div>
           </CardContent>
         </Card>
       </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+        {TESTIMONIALS.map((t) => (
+          <Card key={t.name} className="bg-card/70 backdrop-blur-sm">
+            <CardContent className="pt-6 space-y-3">
+              <p className="text-muted-foreground leading-relaxed">“{t.quote}”</p>
+              <div>
+                <p className="font-medium">{t.name}</p>
+                <p className="text-sm text-muted-foreground">{t.role}</p>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+      <Card className="bg-card/70 backdrop-blur-sm mt-4">
+        <CardHeader>
+          <CardTitle>Tulisan &amp; Catatan</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          {WRITINGS.map((w) => (
+            <a key={w.title} href={w.href} target="_blank" rel="noopener" className="block group">
+              <p className="font-medium group-hover:underline">{w.title}</p>
+              <p className="text-sm text-muted-foreground leading-relaxed">{w.excerpt}</p>
+              <p className="text-xs text-muted-foreground mt-1">
+                {w.date} · {w.readTime} menit baca · {w.tags.join(" · ")}
+              </p>
+            </a>
+          ))}
+        </CardContent>
+      </Card>
     </SectionWrapper>
   );
 };

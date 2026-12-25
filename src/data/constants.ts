@@ -29,7 +29,7 @@ const devicon = (p: string) =>
 export const SKILLS: Record<SkillNames, Skill> = {
   [SkillNames.GODOT]: {
     id: 1, name: "godot", label: "Godot 4",
-    shortDescription: "Engine utama Rogue Fighters Arena & FarmCode 🎮",
+    shortDescription: "Engine utama Rogue Fighters Arena 🎮",
     color: "#478cbf", icon: devicon("godot/godot-original.svg"),
     keyboardColor: "#2c5f7c",
   },
@@ -131,10 +131,10 @@ export const EXPERIENCE: Experience[] = [
     title: "Juara 3 KMIPN VII 2025 — FarmCode",
     company: "Politeknik Negeri Padang · Kategori Pengembangan Aplikasi Permainan (Narration & Storytelling)",
     description: [
-      "FarmCode: game edukasi pertanian untuk anak usia 9–12 tahun.",
+      "FarmCode: permainan edukasi pertanian untuk anak-anak usia 9–12 tahun, dibuat dengan Unity dan C# (Jul–Sep 2025).",
       "Narasi dan mekanik permainannya menjadi penentu kemenangan kategori Narration & Storytelling di KMIPN VII 2025.",
     ],
-    skills: [SkillNames.GODOT, SkillNames.GDSCRIPT],
+    skills: [],
   },
   {
     id: 3,
@@ -152,8 +152,8 @@ export const EXPERIENCE: Experience[] = [
     id: 4,
     periods: [{ start: "2021", end: "2024" }],
     title: "SMA — Jurusan MIPA",
-    company: "Rejoso, Nganjuk",
-    description: ["Pendidikan menengah atas jurusan MIPA di Rejoso, Nganjuk."],
+    company: "SMAN 1 Rejoso, Nganjuk, Jawa Timur",
+    description: ["Jurusan MIPA (2021–2024) di SMAN 1 Rejoso, Rejoso, Nganjuk, Jawa Timur."],
     skills: [SkillNames.PYTHON],
   },
 ];
@@ -165,11 +165,99 @@ export const STATS = [
 ];
 
 export const CERTIFICATIONS = [
-  "Dicoding — Data Analytics: SQL",
-  "Dicoding — Belajar Dasar AI",
-  "Dicoding — Belajar Prinsip SOLID",
-  "Dicoding — Memulai Pemrograman Java",
-  "Remote Job with Gemini AI",
+  {
+    title: "Data Analytics: SQL",
+    issuer: "Ioda Academy",
+    date: "Desember 2025",
+    image: "https://files.catbox.moe/r132lr.webp",
+    href: "https://drive.google.com/file/d/1lCGePYnelA8qiqav0h-w6ziCy4Og93DD/view?usp=drive_link",
+  },
+  {
+    title: "Remote Job with Gemini AI",
+    issuer: "Ioda Academy",
+    date: "Desember 2025",
+    image: "https://files.catbox.moe/nmfjkz.webp",
+    href: "https://drive.google.com/file/d/1stgUhKoY1ZzKdLBQ6IjsHfr7XSqkum7R/view?usp=sharing",
+  },
+  {
+    title: "Belajar Dasar AI",
+    issuer: "Dicoding Indonesia",
+    date: "Des 2025",
+    image: "https://files.catbox.moe/45byw1.webp",
+    href: "https://www.dicoding.com/dicodingassets/coursecertificate/bfa6ec62815a8674d9cd9a5bf83251b8d9b180b0/view",
+  },
+  {
+    title: "Belajar Prinsip SOLID",
+    issuer: "Dicoding Indonesia",
+    date: "Desember 2025",
+    image: "https://files.catbox.moe/kmen0e.webp",
+    href: "https://www.dicoding.com/dicodingassets/coursecertificate/118972a70715eab99b8b7248830e1f5cb25f6fb3/view",
+  },
+  {
+    title: "Memulai Pemrograman Java",
+    issuer: "Dicoding Indonesia",
+    date: "Oktober 2024",
+    image: "https://files.catbox.moe/5mbydd.webp",
+    href: "https://www.dicoding.com/dicodingassets/coursecertificate/2d58f23243762289eaccfdd2f23fb5d1d8f4b5cc/view",
+  },
+  {
+    title: "Juara 3 Pengembangan Aplikasi Permainan (Narration & Storytelling)",
+    issuer: "KMIPN VII — Politeknik Negeri Padang",
+    date: "Oktober 2025",
+    image: "https://files.catbox.moe/yo16cz.webp",
+    href: "https://drive.google.com/file/d/13PU1NstEb7ArBGBZRajmT7fag8Sx1ULo/view",
+  },
+];
+
+export const TESTIMONIALS = [
+  {
+    quote:
+      "Iqbal sangat konsisten dan cepat belajar. Saat mengerjakan SimpelSi, ia tidak hanya menyelesaikan kode, tapi juga aktif memberi saran desain fitur yang akhirnya membuat aplikasi lebih ramah pengguna.",
+    name: "Tim Pembimbing Dosen",
+    role: "Politeknik Negeri Jember — PSDKU Nganjuk",
+  },
+  {
+    quote:
+      "Kami percaya FarmCode layak dipresentasikan di kancah nasional. Kreativitas narasi dan mekanik permainan Iqbal menjadi penentu kemenangan kategori Narration & Storytelling di KMIPN VII.",
+    name: "Panitia KMIPN VII",
+    role: "Politeknik Negeri Padang — 2025",
+  },
+  {
+    quote:
+      "Sistem yang dibangun Iqbal memang membantu kami mencatat transaksi secara lebih rapi dan mengurangi kesalahan perhitungan. Ia komunikatif dan paham kebutuhan UMKM di lapangan.",
+    name: "Pemilik UMKM",
+    role: "Pemanfaatan Go-Book & Cuci Dosa",
+  },
+];
+
+export const WRITINGS = [
+  {
+    title: "Membangun SimpelSi: Arsitektur Web + Mobile untuk Pelaporan Sampah Ilegal",
+    excerpt:
+      "Bagaimana saya merancang alur pelaporan, memvalidasi laporan dengan koordinat peta, dan menyinkronkan data antar admin kecamatan di sistem SimpelSi.",
+    tags: ["PHP", "MySQL", "Android", "MVC"],
+    date: "2026-01-15",
+    readTime: 6,
+    href: "https://pameran-jti.polije.ac.id/product/418/simpelsi-sistem-pelaporan-sampah-ilegal",
+  },
+  {
+    title: "Belajar Game Design dari FarmCode: Edukasi Pertanian untuk Anak 9-12",
+    excerpt:
+      "Catatan merancang mekanik permainan edukasi di Unity: bagaimana narasi, umpan balik, dan progresi level dipakai agar anak belajar tanpa merasa belajar.",
+    tags: ["Unity", "C#", "Game Design"],
+    date: "2026-01-02",
+    readTime: 5,
+    href: "https://youtu.be/SLkD5RecxyY",
+  },
+  {
+    title: "Java + MySQL untuk Aplikasi Kasir UMKM: Pelajaran dari Go-Book",
+    excerpt:
+      "Dibalik aplikasi kasir toko kelontong, ada masalah nyata: konsistensi data, manajemen keuangan, dan UX yang ramah untuk pengguna non-teknis. Ini yang saya pelajari.",
+    tags: ["Java", "MySQL", "Desktop", "SOLID"],
+    date: "2025-12-20",
+    readTime: 7,
+    href: "https://pameran-jti.polije.ac.id/product/232/go-book",
+  },
 ];
 
 export const themeDisclaimers = {
