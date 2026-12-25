@@ -1,7 +1,0 @@
-/* Input CSS — diproses oleh Tailwind CLI (PostCSS).
-   custom.css berisi CSS custom (glass-effect, tilt-card, scroll-reveal, keyframes, tema light, a11y, dll). */
-@import url("./custom.css");
-
-@tailwind base;
-@tailwind components;
-@tailwind utilities;

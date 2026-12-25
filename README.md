@@ -1,158 +1,209 @@
-# 🚀 Muhammad Iqbal Rakha - Portfolio Website
+<div align="center">
 
-&lt;div align="center"&gt;
+# 🚀 3D Portfolio
 
-[![Vercel](https://img.shields.io/badge/Vercel-Deployed-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://iqball.vercel.app/)
-[![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/iqblrka)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/muhammad-iqbal-rakha)
+**A developer portfolio you can actually play with.** Press keys on a 3D keyboard, watch other visitors' cursors fly by, and chat with whoever's online.
 
-![Portfolio Preview](https://img.shields.io/badge/Status-Online-brightgreen?style=for-the-badge)
-![Responsive](https://img.shields.io/badge/Responsive-Yes-blue?style=for-the-badge)
+### [✨ Live Demo → nareshkhatri.dev](https://nareshkhatri.dev)
 
-&lt;&gt;
+[![GitHub stars](https://img.shields.io/github/stars/Naresh-Khatri/3d-portfolio?style=flat&logo=github)](https://github.com/Naresh-Khatri/3d-portfolio/stargazers)
+[![Forks](https://img.shields.io/github/forks/Naresh-Khatri/3d-portfolio?style=flat&logo=github)](https://github.com/Naresh-Khatri/3d-portfolio/network/members)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Next.js 16](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org)
 
-## 🌐 Live Demo
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/Naresh-Khatri/3d-portfolio)
 
-**🔗 [https://iqball.vercel.app/](https://iqball.vercel.app/)**
+<!-- swap for demo video: drag an .mp4 into the GitHub web editor, paste the user-attachments URL on its own line here -->
+![Portfolio Preview](https://github.com/Naresh-Khatri/3d-portfolio/blob/main/public/assets/projects-screenshots/portfolio/landing.png?raw=true)
 
----
+</div>
 
-## 👨‍💻 About Me
+> **Free to use!** This portfolio is open source. If you use it, a credit/link back would be really appreciated 🙏
 
-&gt; Undergraduate Informatics Engineering Student | Junior Developer | Tech Enthusiast
+## ✨ Features
 
-Saya adalah mahasiswa D4 Teknik Informatika di **Politeknik Negeri Jember PSDKU Nganjuk** dengan ketertarikan kuat pada pengembangan perangkat lunak (Software Engineering). Selama masa studi, saya aktif mengeksplorasi berbagai teknologi pengembangan aplikasi, mulai dari basis Web, Desktop, hingga Mobile (Android).
-
-### 🏆 Achievements
-- **Juara 3** Kompetisi Mahasiswa Informatika Politeknik Nasional (KMIPN) VII 2025
-- Kategori: Pengembangan Aplikasi Permainan (PAP) Narration & Storytelling
-
----
+- **Interactive 3D Keyboard** — Programmatically generated Chibi keyboard where each keycap represents a skill, revealing titles and descriptions on hover/press. Try colors, logos, and layouts in the [Chibi keycap customizer](https://chibi.nareshkhatri.dev/demo/keycaps).
+- **Live Multiplayer** — See other visitors' cursors in realtime, who's online, and chat with them ([details](#-realtime-features-optional))
+- **Buttery Animations** — GSAP + Framer Motion powered scroll, hover, and reveal animations
+- **Space Theme** — Floating particles on a dark canvas for a cosmic vibe
+- **Easter Eggs** — Open DevTools and follow the clues 🐱
+- **Light & Dark Mode** — Full theme support with cheeky disclaimer toasts
+- **Responsive** — Works across all screen sizes
+- **Contact Form** — Email delivery via Resend
+- **Analytics** _(optional)_ — Umami analytics integration
 
 ## 🛠️ Tech Stack
 
-### Languages & Frameworks
-![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=java&logoColor=white)
-![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white)
-![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white)
-![C#](https://img.shields.io/badge/C%23-239120?style=flat-square&logo=c-sharp&logoColor=white)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-
-### Tools & Technologies
-![NetBeans](https://img.shields.io/badge/NetBeans-1B6AC6?style=flat-square&logo=apache-netbeans-ide&logoColor=white)
-![VS Code](https://img.shields.io/badge/VS%20Code-007ACC?style=flat-square&logo=visual-studio-code&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
-![Unity](https://img.shields.io/badge/Unity-000000?style=flat-square&logo=unity&logoColor=white)
-![Android Studio](https://img.shields.io/badge/Android%20Studio-3DDC84?style=flat-square&logo=android-studio&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
+| Layer | Technologies |
+|---|---|
+| **Framework** | Next.js 16.2.2, React 19.2.4, TypeScript |
+| **Styling** | Tailwind CSS, Shadcn UI, Aceternity UI |
+| **Animation** | GSAP, Framer Motion |
+| **3D** | @chibi3d/runtime, Three.js, React Three Fiber |
+| **Email** | Resend |
+| **Misc** | Lenis (smooth scroll), Zod, next-themes |
 
 ---
 
-## 📂 Featured Projects
+## 🚀 Getting Started
 
-### 1. 🗑️ SimpelSi - Sistem Pelaporan Sampah Ilegal
-**Web & Mobile Application** | `Sep 2025 - Des 2025`
+### Prerequisites
 
-Aplikasi pelaporan sampah liar yang mempermudah masyarakat Nganjuk untuk melaporkan sampah yang tidak pada tempatnya.
+- Node.js 20.9+ for Next.js 16; use a current LTS release with pnpm 11
+- pnpm 11.20.0
 
-**Tech:** PHP, MySQL, Android Studio, Web Development
+### Installation
 
----
+1. **Clone the repository:**
 
-### 2. 🎮 FarmCode Simulator
-**Educational Game** | `Jul 2025 - Sep 2025`
+    ```bash
+    git clone https://github.com/Naresh-Khatri/3d-portfolio.git
+    cd 3d-portfolio
+    ```
 
-Permainan edukasi pertanian untuk anak-anak usia 9-12 tahun. **Juara 3 KMIPN VII 2025**.
+2. **Install dependencies:**
 
-**Tech:** Unity, C#, Game Design
+    ```bash
+    pnpm install
+    ```
 
----
+3. **Set up environment variables:**
 
-### 3. 📚 Go-Book - Aplikasi Kasir UMKM
-**Desktop Application** | `Feb 2025 - Jul 2025`
+    Copy `.env.example` to `.env.local` and fill in the values:
 
-Aplikasi desktop kasir untuk pengelolaan UMKM toko kelontong dengan fitur manajemen keuangan lengkap.
+    ```bash
+    cp .env.example .env.local
+    ```
 
-**Tech:** Java, NetBeans, MySQL
+    | Variable | Required | Description |
+    |---|---|---|
+    | `RESEND_API_KEY` | Yes | API key from [Resend](https://resend.com) for the contact form |
+    | `NEXT_PUBLIC_WS_URL` | No | WebSocket server URL for realtime features (cursors, chat, presence) |
+    | `UMAMI_DOMAIN` | No | Umami analytics script URL |
+    | `UMAMI_SITE_ID` | No | Umami website ID |
 
----
+4. **Run the development server:**
 
-### 4. 🚗 Cuci Dosa - Aplikasi Kasir Cuci Mobil
-**Desktop Application** | `Jul 2024 - Des 2024`
+    ```bash
+    pnpm dev
+    ```
 
-Platform untuk membantu pelaku usaha UMKM Cuci Mobil mengelola keuangan dan mencatat transaksi.
-
-**Tech:** Java, NetBeans
-
----
-
-## 📜 Certifications
-
-| Certification | Issuer | Date |
-|-------------|--------|------|
-| Data Analytics: SQL | Ioda Academy | Des 2025 |
-| Remote Job Search Strategies with Gemini AI | Ioda Academy | Des 2025 |
-| Belajar Dasar AI | Dicoding Indonesia | Des 2025 |
-| Belajar Prinsip Pemrograman SOLID | Dicoding Indonesia | Des 2025 |
-| Memulai Pemrograman Dengan Java | Dicoding Indonesia | Okt 2024 |
-| **Juara 3 KMIPN VII** | Politeknik Negeri Padang | Okt 2025 |
+5. Open [http://localhost:3000](http://localhost:3000) and see the magic ✨
 
 ---
 
-## 🎯 Skills
+## Code checks
 
-### Technical Skills
-- **Backend:** PHP, Java, SQL
-- **Frontend:** HTML, CSS, JavaScript
-- **Mobile:** Android Development
-- **Game Dev:** Unity, C#
-- **Database:** MySQL, Database Design
+Run these before opening a pull request:
 
-### Soft Skills
-- Problem Solving
-- Team Collaboration
-- Time Management
-- Adaptability
-- Continuous Learning
+```bash
+pnpm lint
+pnpm typecheck
+```
 
----
+Next.js 16 no longer runs lint during builds. The ESLint CLI uses `eslint.config.mjs`. New React Compiler diagnostics for refs, immutability, effect state updates, and manual memoization report warnings while existing animation and realtime components are migrated. Hook ordering violations remain errors.
 
-## 📊 GitHub Stats
+Blog frontmatter requires a title, summary, and `publishedAt` date in `YYYY-MM-DD` format. Optional fields are `image`, `author`, and a list of `tags`. Invalid frontmatter raises a content error; unknown blog slugs return a 404.
 
-&lt;div align="center"&gt;
-
-![GitHub Stats](https://github-readme-stats.vercel.app/api?username=iqblrka&show_icons=true&theme=tokyonight&hide_border=true)
-
-![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=iqblrka&layout=compact&theme=tokyonight&hide_border=true)
-
-&lt;/div&gt;
+Files under `public/assets` can be replaced at the same URL and cache for one hour before revalidation. Next.js content-hashed static assets retain immutable caching.
 
 ---
 
-## 📞 Contact Me
+## 🎨 Make It Your Own
 
-&lt;div align="center"&gt;
+All personal info is centralized in [`src/data/config.ts`](src/data/config.ts). Edit this single file to rebrand the portfolio:
 
-[![Email](https://img.shields.io/badge/Email-muhammad.iqbal.rakha%40gmail.com-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:muhammad.iqbal.rakha@gmail.com)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Muhammad%20Iqbal%20Rakha-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/muhammad-iqbal-rakha)
-[![Instagram](https://img.shields.io/badge/Instagram-%40iqbalrakha-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/iqbalrakha)
+```ts
+const config = {
+  title: "Your Name | Your Title",
+  description: {
+    long: "Your long description for SEO...",
+    short: "Your short description...",
+  },
+  keywords: ["your", "keywords"],
+  author: "Your Name",
+  email: "you@example.com",
+  site: "https://yoursite.com",
 
-&lt;/div&gt;
+  // GitHub stars button in the header
+  githubUsername: "your-github-username",
+  githubRepo: "your-repo-name",
+
+  social: {
+    twitter: "https://x.com/you",
+    linkedin: "https://linkedin.com/in/you",
+    instagram: "https://instagram.com/you",
+    facebook: "https://facebook.com/you",
+    github: "https://github.com/you",
+  },
+};
+```
+
+Other files you'll want to customize:
+
+| File | What to change |
+|---|---|
+| `src/data/projects.tsx` | Your projects, screenshots, descriptions, and tech stacks |
+| `src/data/constants.ts` | Skills list (name, description, icon) and work experience |
+| `public/assets/` | Your images, OG image, and project screenshots |
+
+---
+
+## ⌨️ Customize the 3D keyboard
+
+Try colors, logos, and layouts in the [Chibi keycap customizer](https://chibi.nareshkhatri.dev/demo/keycaps), then apply your choices to `SKILLS` in [`src/data/constants.ts`](src/data/constants.ts):
+
+- `keyboardColor`: keycap color, such as `"#ff9408"`.
+- `keyboardIcon`: copy an SVG URL from [thesvg.org](https://thesvg.org) and paste it here. You can also use a local file under `public/assets/keyboard/logos/`.
+- `label` and `shortDescription`: text shown when interacting with a key.
+- `shortcut`: optional physical key code, such as `"KeyQ"`. Keep shortcuts unique; defaults follow QWERTY letter order.
+
+The demo accepts logo names too, but `keyboardIcon` needs an image URL or local asset path. Without keyboard overrides, keys use the skill's `color` and `icon`.
+
+Keys follow the order of `SKILLS`. To change the default six columns, pass a second argument to `createKeyboardScene` in [`keyboard-scene.tsx`](src/components/keyboard/keyboard-scene.tsx). Rows adjust automatically to the skill count.
+
+---
+
+## 🔌 Realtime Features (Optional)
+
+The portfolio supports optional realtime features powered by a **separate backend API**:
+
+- 🖱️ **Live cursors** — See other visitors' cursors in realtime
+- 👥 **Online presence** — Shows who's currently on the site
+- 💬 **Chat** — Live chat between visitors
+- **Zombie Survival** with multiplayer and leaderboards on the live site.
+
+These features activate automatically when the `NEXT_PUBLIC_WS_URL` environment variable is set. Without it, the portfolio works perfectly fine as a static site — no realtime features, no backend dependency.
+
+> [!NOTE]
+> The backend API is **not open source**. This is intentional! Too many people have cloned the portfolio and claimed they built it from scratch. The realtime server stays private to keep the live experience unique and make it stand out.
+
 
 ---
 
 ## 🚀 Deployment
 
-This portfolio is deployed on **Vercel** with continuous deployment from GitHub.
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/Naresh-Khatri/3d-portfolio)
 
-```bash
-# Clone repository
-git clone https://github.com/username/portfolio-iqbal.git
+This site is deployed on **Vercel**. To deploy your own:
 
-# Navigate to directory
-cd portfolio-iqbal
+1. Push your code to a GitHub repository
+2. Connect the repository to [Vercel](https://vercel.com)
+3. Add your environment variables in the Vercel dashboard
+4. Vercel handles the rest — automatic deployments on every push
 
-# Open in browser (or use live server)
-open index.html
+---
+
+## 🤝 Contributing
+
+If you'd like to contribute or suggest improvements, feel free to open an issue or submit a pull request. All contributions are welcome!
+
+---
+
+## 📄 License
+
+This project is open source and available under the [MIT License](LICENSE).
+
+If you use this portfolio, a credit or link back to the [original repo](https://github.com/Naresh-Khatri/3d-portfolio) would be much appreciated ❤️
+
+Note on analytics: a deployed copy reports its own hostname once per browser (nothing else — no visitor, page, or referrer data) so I can see where the template gets used.
