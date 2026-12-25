@@ -202,15 +202,8 @@
 </div>
 
 <script>
-const roles=["Game Developer — Godot","Web Developer","Mahasiswa D4 Teknik Informatika","Juara 3 KMIPN VII 2025"];
-let ri=0,ci=0,del=false;const el=document.getElementById('typing');
-function tick(){const w=roles[ri];el.textContent=w.slice(0,ci);
-  if(!del){ci++;if(ci>w.length){del=true;return setTimeout(tick,1600)}}
-  else{ci--;if(ci===0){del=false;ri=(ri+1)%roles.length}}
-  setTimeout(tick,del?35:65)}
-tick();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.08});
-document.querySelectorAll('.fade').forEach(e=>io.observe(e));
+document.querySelectorAll('.fade').forEach(e=>io.observe(e));setTimeout(()=>document.querySelectorAll('.fade').forEach(e=>e.classList.add('show')),1200);
 const glow=document.getElementById('glow');
 addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'});
 document.querySelectorAll('.card').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');c.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')})});
