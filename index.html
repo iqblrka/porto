@@ -33,10 +33,25 @@
   .fade{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
   .fade.show{opacity:1;transform:none}
   .proj img{width:100%;height:150px;object-fit:cover;border-radius:.8rem}
-@media (prefers-reduced-motion: reduce){.fade{transition:none;opacity:1;transform:none}.cursor{animation:none}}
+
+  body{background:#0a0c16;background-image:radial-gradient(600px 300px at 15% -5%,#e8b34b22,transparent 60%),radial-gradient(700px 350px at 90% 0%,#37e0d81c,transparent 60%),linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:auto,auto,44px 44px,44px 44px}
+  #glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#e8b34b26,transparent 65%);transform:translate(-50%,-50%);z-index:0;transition:opacity .3s}
+  .card{position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),#e8b34b1f,transparent 65%);opacity:0;transition:opacity .3s;pointer-events:none}
+  .card:hover::before{opacity:1}
+  .grad-text{background:linear-gradient(90deg,#e8b34b,#f5d78e,#37e0d8,#e8b34b);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+  @keyframes shine{to{background-position:300% 0}}
+  .marquee{overflow:hidden;white-space:nowrap;border-block:1px solid #232842;padding:.6rem 0}
+  .marquee div{display:inline-block;animation:scroll 22s linear infinite}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+  .float{animation:float 3.2s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  @media (prefers-reduced-motion: reduce){.marquee div,.float,.grad-text{animation:none}}
+  @media (prefers-reduced-motion: reduce){.fade{transition:none;opacity:1;transform:none}.cursor{animation:none}}
 </style>
 </head>
 <body>
+<div id="glow"></div>
 <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
 
   <!-- NAV -->
@@ -55,7 +70,7 @@
   <section class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
     <div class="card md:col-span-2 fade">
       <p class="mono text-sm gold mb-2">$ whoami</p>
-      <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight">Muhammad Iqbal Rakha</h1>
+      <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight">Muhammad <span class="grad-text">Iqbal Rakha</span></h1>
       <p class="mono text-base sm:text-lg mt-3"><span class="gold font-semibold">Game Developer — Godot</span> <span class="text-slate-400">&amp; Web Developer</span></p>
       <p class="mt-4 text-slate-300 leading-relaxed">Mahasiswa D4 Teknik Informatika di Politeknik Negeri Jember PSDKU Nganjuk. Saya membangun game fighting 22 karakter dengan Godot, aplikasi web untuk UMKM dan masyarakat, dan game edukasi yang juara di tingkat nasional. <span class="gold font-semibold">Terbuka untuk magang game/web development.</span></p>
       <div class="flex flex-wrap gap-3 mt-6">
@@ -64,7 +79,7 @@
       </div>
     </div>
     <div class="card fade flex flex-col items-center justify-center text-center">
-      <img src="https://avatars.githubusercontent.com/u/167759806?v=4&s=200" alt="Muhammad Iqbal Rakha" width="112" height="112" class="w-28 h-28 rounded-full border-2 border-[#e8b34b] mb-4">
+      <img src="https://avatars.githubusercontent.com/u/167759806?v=4&s=200" alt="Muhammad Iqbal Rakha" width="112" height="112" class="w-28 h-28 rounded-full float border-2 border-[#e8b34b] mb-4">
       <p class="font-bold">Nganjuk, Jawa Timur</p>
       <p class="text-sm text-slate-400 mt-1">D4 Teknik Informatika<br>2024 – 2028</p>
       <div class="flex gap-4 mt-4 text-sm">
@@ -87,6 +102,8 @@
     </div>
   </section>
 
+  <div class="marquee mono text-sm text-slate-400 mt-4"><div>GODOT 4 &nbsp;•&nbsp; GDSCRIPT &nbsp;•&nbsp; HTML/CSS/JS &nbsp;•&nbsp; TAILWIND &nbsp;•&nbsp; PHP &nbsp;•&nbsp; MYSQL &nbsp;•&nbsp; JAVA &nbsp;•&nbsp; PYTHON &nbsp;•&nbsp; GIT &nbsp;•&nbsp; ANDROID &nbsp;•&nbsp; GODOT 4 &nbsp;•&nbsp; GDSCRIPT &nbsp;•&nbsp; HTML/CSS/JS &nbsp;•&nbsp; TAILWIND &nbsp;•&nbsp; PHP &nbsp;•&nbsp; MYSQL &nbsp;•&nbsp; JAVA &nbsp;•&nbsp; PYTHON &nbsp;•&nbsp; GIT &nbsp;•&nbsp; ANDROID &nbsp;•&nbsp; </div></div>
+
   <!-- PROJECTS -->
   <h2 id="proyek" class="text-2xl sm:text-3xl font-extrabold mt-10 mb-4">Proyek Unggulan</h2>
   <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -98,8 +115,8 @@
       <p class="text-slate-300 leading-relaxed">Game fighting 2D dengan 22 petarung, 4 chapter mode cerita, Free Battle, kontrol sentuh 8 tombol untuk Android, AI musuh dengan tingkat kesulitan, dan 181 sprite sheet animasi. Dibangun bertiga; kontribusi saya di gameplay, sprite, audio, dan build Android.</p>
       <p class="text-sm text-slate-400 mt-3"><span class="gold font-semibold">Keputusan teknis tersulit:</span> satu core fighter untuk 22 karakter dengan data stat per karakter, supaya balancing dan animasi konsisten di PC maupun HP.</p>
       <div class="flex gap-3 mt-4">
-        <a class="btn btn-ghost !py-2" href="https://github.com/iqblrka" target="_blank">GitHub</a>
-        <a class="btn btn-ghost !py-2" href="https://iqblrka.itch.io/rogue-fighters-arena" target="_blank">itch.io</a>
+        <a class="btn btn-ghost !py-2" href="https://github.com/IbnuSR/RogueFightersArena" target="_blank">Repo GitHub</a>
+        <span class="btn btn-ghost !py-2 opacity-70">Segera rilis di itch.io</span>
       </div>
     </article>
 
@@ -194,6 +211,10 @@ function tick(){const w=roles[ri];el.textContent=w.slice(0,ci);
 tick();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.08});
 document.querySelectorAll('.fade').forEach(e=>io.observe(e));
+const glow=document.getElementById('glow');
+addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'});
+document.querySelectorAll('.card').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');c.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')})});
+
 </script>
 </body>
 </html>
