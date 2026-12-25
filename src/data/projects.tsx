@@ -90,7 +90,7 @@ const projects: Project[] = [
     id: "rogue-fighters-arena",
     category: "Game Fighting · 2025–sekarang",
     title: "Rogue Fighters Arena",
-    src: `${BASE_PATH}/rogue-fighters-arena/landing.svg`,
+    src: `${BASE_PATH}/rogue-fighters-arena/poster.webp`,
     screenshots: ["landing.svg"],
     skills: {
       frontend: [PROJECT_SKILLS.godot, PROJECT_SKILLS.gdscript, PROJECT_SKILLS.android],
@@ -118,7 +118,7 @@ const projects: Project[] = [
             balancing dan animasi konsisten di PC maupun HP.
           </p>
           <p className="font-mono mb-2">Segera rilis di itch.io.</p>
-          <SlideShow images={[`${BASE_PATH}/rogue-fighters-arena/landing.svg`]} />
+          <SlideShow images={[`${BASE_PATH}/rogue-fighters-arena/poster.webp`]} />
         </div>
       );
     },
