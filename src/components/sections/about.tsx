@@ -77,7 +77,7 @@ const AboutSection = () => {
               Aplikasi Permainan (Narration &amp; Storytelling) — KMIPN VII 2025,
               Politeknik Negeri Padang, karya FarmCode.
             </p>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3">
               {CERTIFICATIONS.map((cert) => {
                 const inner = (
                   <>

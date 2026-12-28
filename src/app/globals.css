@@ -250,3 +250,28 @@ html[data-motion="off"] *::after {
     scroll-behavior: auto !important;
   }
 }
+
+/* ===== Responsive hardening (semua ukuran device, terutama HP) ===== */
+html, body { max-width: 100%; overflow-x: clip; }
+body { -webkit-text-size-adjust: 100%; }
+img, video, canvas, svg { max-width: 100%; }
+img, video { height: auto; }
+p, h1, h2, h3, h4, li, a, span { overflow-wrap: break-word; }
+pre, code { max-width: 100%; overflow-x: auto; }
+input, textarea, select { max-width: 100%; font-size: 16px; } /* cegah auto-zoom iOS */
+
+@media (max-width: 767px) {
+  /* target sentuh nyaman */
+  button, a[role="button"], [role="button"] { min-height: 44px; }
+  .portfolio-slider .splide__arrow { width: 2.75rem; height: 2.75rem; }
+  .portfolio-slider .splide__pagination__page { min-height: 0; }
+  /* kartu/dialog tidak meluber */
+  [role="dialog"], [data-radix-dialog-content] { max-width: calc(100vw - 1.5rem); }
+}
+@media (max-width: 480px) {
+  .portfolio-slider .splide__arrow--prev { left: 0.35rem; }
+  .portfolio-slider .splide__arrow--next { right: 0.35rem; }
+}
+@media (hover: none) and (pointer: coarse) {
+  button, a { -webkit-tap-highlight-color: transparent; }
+}

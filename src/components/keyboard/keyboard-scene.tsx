@@ -18,7 +18,7 @@ const SceneCanvas = memo(ChibiScene);
 const SCENE_STYLE: CSSProperties = {
   position: "fixed",
   inset: 0,
-  width: "100vw",
+  width: "100%",
   height: "100dvh",
 };
 

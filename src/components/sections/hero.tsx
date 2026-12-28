@@ -47,7 +47,7 @@ const HeroSection = () => {
                 <p
                   className={cn(
                     "md:self-start mt-4 font-medium text-md text-slate-500 dark:text-zinc-400",
-                    "cursor-default sm:text-xl md:text-xl whitespace-nowrap bg-clip-text "
+                    "cursor-default sm:text-xl md:text-xl whitespace-normal sm:whitespace-nowrap bg-clip-text px-4 md:px-0 text-center md:text-left "
                   )}
                 >
                   Halo, saya
@@ -61,7 +61,7 @@ const HeroSection = () => {
                     <h1
                       className={cn(
                         "-ml-[6px] leading-none text-transparent text-slate-800 text-left",
-                        "font-bold text-7xl md:text-7xl lg:text-8xl xl:text-9xl",
+                        "font-bold text-[clamp(2.6rem,13vw,4.5rem)] md:text-7xl lg:text-8xl xl:text-9xl",
                         "cursor-default text-edge-outline font-display "
                       )}
                     >
@@ -83,7 +83,7 @@ const HeroSection = () => {
                 <p
                   className={cn(
                     "md:self-start md:mt-4 font-medium text-md text-slate-500 dark:text-zinc-400",
-                    "cursor-default sm:text-xl md:text-xl whitespace-nowrap bg-clip-text "
+                    "cursor-default sm:text-xl md:text-xl whitespace-normal sm:whitespace-nowrap bg-clip-text px-4 md:px-0 text-center md:text-left "
                   )}
                 >
                   {config.tagline}

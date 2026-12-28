@@ -21,14 +21,14 @@ const ContactSection = () => {
           SAYA
         </>} desc="Terbuka untuk magang, proyek freelance, dan kolaborasi." />
       <div className="grid grid-cols-1 md:grid-cols-2 z-[9999] mx-4">
-        <Card className="min-w-7xl bg-white/70 dark:bg-black/70 backdrop-blur-sm rounded-xl mt-10 md:mt-20">
+        <Card className="w-full min-w-0 bg-white/70 dark:bg-black/70 backdrop-blur-sm rounded-xl mt-10 md:mt-20">
           <CardHeader>
-            <CardTitle className="text-4xl">Kirim Pesan</CardTitle>
+            <CardTitle className="text-3xl sm:text-4xl">Kirim Pesan</CardTitle>
             <CardDescription>
               Terbuka untuk magang game/web development. Hubungi saya langsung di{" "}
               <a
                 href={`mailto:${config.email}`}
-                className="text-gray-200 cursor-can-hover rounded-lg underline"
+                className="text-gray-200 cursor-can-hover rounded-lg underline break-all"
               >
                 {config.email}
               </a>{" "}
