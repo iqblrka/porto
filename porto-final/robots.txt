@@ -1,0 +1,10 @@
+# robots.txt — Muhammad Iqbal Rakha Portfolio
+User-agent: *
+Allow: /
+
+# Blokir crawl ke file non-publik
+Disallow: /_fix
+Disallow: /_run_fix
+
+# Sitemap (optional, tambahkan saat ada)
+Sitemap: https://iqball.vercel.app/sitemap.xml
