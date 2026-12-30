@@ -294,7 +294,9 @@
     window.addEventListener('pointermove', function (e) {
       mouse.tx = (e.clientX / window.innerWidth) * 2 - 1;
       mouse.ty = (e.clientY / window.innerHeight) * 2 - 1;
-      if (e.pointerType !== 'mouse') return;
+      mouse.px = e.clientX; mouse.py = e.clientY; mouse.seen = true;
+      /* mouse hover & geser jari sama-sama menekan keycap (template:
+         hover mouse = press; sentuhan diperluas untuk HP) */
       raycaster.setFromCamera(new THREE.Vector2(mouse.tx, -mouse.ty), camera);
       var hit = raycaster.intersectObjects(keys.map(function (k) { return k.cap; }))[0];
       var k = hit ? hit.object.userData.key : null;
@@ -304,6 +306,53 @@
         if (hoverKey) setPressed(hoverKey, true);
       }
     }, { passive: true });
+    ['pointerup','pointercancel'].forEach(function (ev) {
+      window.addEventListener(ev, function (e) {
+        if (e.pointerType === 'mouse') return;
+        if (hoverKey && !Object.values(held).includes(hoverKey)) setPressed(hoverKey, false);
+        hoverKey = null;
+      }, { passive: true });
+    });
+
+    /* ---- ElasticCursor template (ringan): blob 50px mengikuti kursor,
+       memampat searah kecepatan gerak (getScale min(dist/735,0.35),
+       getAngle atan2), membungkus link/tombol yang dihover, target
+       tertarik magnetis maks 12px. pointer-events none, tidak
+       mengganggu klik; mati di HP & reduced-motion. ---- */
+    var blob = null, blobState = null;
+    if (!reduced && window.matchMedia('(pointer:fine)').matches) {
+      blob = document.createElement('div');
+      blob.setAttribute('aria-hidden','true');
+      blob.style.cssText = 'position:fixed;left:0;top:0;width:50px;height:50px;' +
+        'border:1.5px solid rgba(103,232,249,.55);border-radius:50%;' +
+        'background:radial-gradient(circle,rgba(103,232,249,.14),rgba(103,232,249,0) 70%);' +
+        'pointer-events:none;z-index:9999;opacity:0;will-change:transform,width,height;';
+      document.body.appendChild(blob);
+      blobState = { x: innerWidth/2, y: innerHeight/2, w: 50, h: 50, r: 25, wrap: null };
+      document.addEventListener('mouseover', function (e) {
+        var t = e.target.closest && e.target.closest('a,button,[role=button]');
+        blobState.wrap = t || null;
+      }, { passive: true });
+    }
+    function updateBlob() {
+      if (!blob || !mouse.seen) return;
+      var st = blobState, tx = mouse.px, ty = mouse.py, tw = 50, th = 50, tr = 25;
+      if (st.wrap && document.contains(st.wrap)) {
+        var r = st.wrap.getBoundingClientRect();
+        tx = r.left + r.width/2; ty = r.top + r.height/2;
+        tw = r.width + 16; th = r.height + 16; tr = 12;
+      }
+      var dx = tx - st.x, dy = ty - st.y;
+      st.x += dx * 0.2; st.y += dy * 0.2;
+      st.w += (tw - st.w) * 0.2; st.h += (th - st.h) * 0.2; st.r += (tr - st.r) * 0.2;
+      var squeeze = st.wrap ? 0 : Math.min(Math.hypot(dx, dy) / 735, 0.35);
+      var ang = Math.atan2(dy, dx);
+      blob.style.opacity = '1';
+      blob.style.width = st.w + 'px'; blob.style.height = st.h + 'px';
+      blob.style.borderRadius = st.r + 'px';
+      blob.style.transform = 'translate(' + (st.x - st.w/2) + 'px,' + (st.y - st.h/2) +
+        'px) rotate(' + ang + 'rad) scale(' + (1 + squeeze) + ',' + (1 - squeeze) + ')';
+    }
 
     /* ---- pose per section scroll (motion.ts), disesuaikan untuk background ---- */
     var POSES = {
@@ -376,12 +425,19 @@
          untuk background: yoyo 10s back.inOut, amplitudo kecil) */
       var floatY = reduced ? 0 : Math.sin(t * 0.8) * 0.09;
       var sway = reduced ? 0 : Ease.backInOut((t % 20) / 20 < 0.5 ? (t % 20) / 10 : 2 - (t % 20) / 10) * 0.16 - 0.08;
-      mouse.x += (mouse.tx - mouse.x) * 0.045;
-      mouse.y += (mouse.ty - mouse.y) * 0.045;
-      board.position.set(pose.x + mouse.x * 0.35, pose.y + floatY - mouse.y * 0.2, 0);
+      /* parallax mouse: papan bergeser + berputar mengikuti kursor,
+         lerp lembut; reduced-motion = diam */
+      if (reduced) { mouse.x = 0; mouse.y = 0; }
+      else {
+        mouse.x += (mouse.tx - mouse.x) * 0.06;
+        mouse.y += (mouse.ty - mouse.y) * 0.06;
+      }
+      board.position.set(pose.x + mouse.x * 0.55, pose.y + floatY - mouse.y * 0.32, 0);
       board.scale.setScalar(pose.s * fitScale);
-      spin.rotation.y = -Math.PI / 12 + pose.yaw + sway + mouse.x * 0.10;
-      spin.rotation.x = 0.119863065 - mouse.y * 0.05;
+      spin.rotation.y = -Math.PI / 12 + pose.yaw + sway + mouse.x * 0.22;
+      spin.rotation.x = 0.119863065 - mouse.y * 0.12;
+      spin.rotation.z = mouse.x * -0.03;
+      updateBlob();
 
       keys.forEach(function (k) {
         if (!reduced) {
