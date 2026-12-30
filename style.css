@@ -4,3 +4,16 @@
 /* CLS: ikon FontAwesome dimuat async; kunci lebarnya sejak awal supaya
    teks di sampingnya tidak bergeser saat font ikon tiba */
 .fas,.fab,.far{display:inline-block;width:1.25em;text-align:center}
+
+/* FAILSAFE REVEAL: konten section tidak boleh hilang permanen bila JS
+   reveal gagal/terlambat. Animasi ini memaksa .scroll-reveal tampil
+   setelah 4 detik apa pun yang terjadi (JS normal mengaktifkannya
+   jauh lebih dulu lewat kelas .active saat section masuk viewport). */
+@keyframes scroll-reveal-failsafe{to{opacity:1;transform:translateY(0)}}
+.scroll-reveal{animation:scroll-reveal-failsafe .6s ease 4s forwards}
+@keyframes skill-bar-failsafe{to{width:var(--width)}}
+.skill-bar{animation:skill-bar-failsafe 1s ease 4.2s forwards}
+@media (prefers-reduced-motion:reduce){
+  .scroll-reveal{opacity:1!important;transform:none!important;transition:none;animation:none}
+  .skill-bar{width:var(--width);transition:none;animation:none}
+}

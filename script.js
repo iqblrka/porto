@@ -143,19 +143,61 @@ function initEscapeKey() {
 /* ============================
    SCROLL REVEAL + SKILL BARS
    ============================ */
+let scrollRevealStarted = false;
 function initScrollReveal() {
+    if (scrollRevealStarted) return;
+    scrollRevealStarted = true;
+    const els = Array.from(document.querySelectorAll('.scroll-reveal'));
+    if (!els.length) return;
+
+    const reveal = (el) => {
+        el.classList.add('active');
+        el.querySelectorAll('.skill-bar').forEach(bar => bar.classList.add('active'));
+    };
+    const revealAll = () => els.forEach(reveal);
+
+    // Tanpa IntersectionObserver / reduced-motion: langsung tampil semua.
+    if (!('IntersectionObserver' in window) ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        revealAll();
+        return;
+    }
+
+    // threshold 0 (BUKAN 0.1): .scroll-reveal membungkus satu section utuh
+    // yang jauh lebih tinggi dari viewport, jadi rasio terlihatnya bisa
+    // tidak pernah mencapai 10% dan section tidak pernah ter-reveal.
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                entry.target.classList.add('active');
-                entry.target.querySelectorAll('.skill-bar').forEach(bar => {
-                    bar.classList.add('active');
-                });
+                reveal(entry.target);
+                observer.unobserve(entry.target);
             }
         });
-    }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+    }, { threshold: 0, rootMargin: "0px 0px -5% 0px" });
+    els.forEach(el => observer.observe(el));
 
-    document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+    // Cadangan manual: cek posisi saat init + scroll/resize (rAF-throttled),
+    // untuk berjaga bila observer tidak menembak (mis. lompat anchor).
+    let ticking = false;
+    const checkVisible = () => {
+        ticking = false;
+        const limit = window.innerHeight * 0.95;
+        els.forEach(el => {
+            if (el.classList.contains('active')) return;
+            const r = el.getBoundingClientRect();
+            if (r.top < limit && r.bottom > 0) reveal(el);
+        });
+    };
+    const queueCheck = () => {
+        if (!ticking) { ticking = true; requestAnimationFrame(checkVisible); }
+    };
+    window.addEventListener('scroll', queueCheck, { passive: true });
+    window.addEventListener('resize', queueCheck, { passive: true });
+    checkVisible();
+
+    // Failsafe terakhir: apa pun yang terjadi, konten tidak boleh hilang
+    // permanen — 4 detik setelah init semua section dipaksa tampil.
+    setTimeout(revealAll, 4000);
 }
 
 /* ============================
@@ -361,6 +403,10 @@ function initBlog() {
 /* ============================
    INIT — Tunggu DOM siap
    ============================ */
+// Reveal itu ringan dan menentukan konten terlihat/tidak, jadi jalan
+// SEGERA (script ini defer: DOM sudah ter-parse) — tidak menunggu
+// DOMContentLoaded apalagi init efek berat yang ditunda.
+initScrollReveal();
 document.addEventListener('DOMContentLoaded', () => {
     initTheme();
     initNavbarScroll();
