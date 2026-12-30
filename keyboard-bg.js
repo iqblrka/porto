@@ -538,15 +538,24 @@
     var lastNow = 0;
     function applyFrame(now, instant) {
       var t = (now - start) / 1000;
-      var dt = lastNow ? Math.min((now - lastNow) / 1000, 0.05) : 1 / 60;
+      var fdt = lastNow ? Math.min((now - lastNow) / 1000, 0.05) : 1 / 60;
       lastNow = now;
       /* spring dorongan papan (kaku sedang, redaman ringan = memantul) */
       if (!reduced && !instant) {
         var pk = 90, pc = 7.5;
-        push.vx += (-pk * push.x - pc * push.vx) * dt; push.x += push.vx * dt;
-        push.vy += (-pk * push.y - pc * push.vy) * dt; push.y += push.vy * dt;
-        push.vrz += (-pk * push.rz - pc * push.vrz) * dt; push.rz += push.vrz * dt;
-        push.vrx += (-pk * push.rx - pc * push.vrx) * dt; push.rx += push.vrx * dt;
+        push.vx += (-pk * push.x - pc * push.vx) * fdt; push.x += push.vx * fdt;
+        push.vy += (-pk * push.y - pc * push.vy) * fdt; push.y += push.vy * fdt;
+        push.vrz += (-pk * push.rz - pc * push.vrz) * fdt; push.rz += push.vrz * fdt;
+        push.vrx += (-pk * push.rx - pc * push.vrx) * fdt; push.rx += push.vrx * fdt;
+        /* clamp dorongan papan: tidak pernah terlempar jauh / NaN */
+        ['x','y','rz','rx'].forEach(function (f) {
+          if (!isFinite(push[f])) push[f] = 0;
+          push[f] = Math.max(-0.9, Math.min(0.9, push[f]));
+        });
+        ['vx','vy','vrz','vrx'].forEach(function (f) {
+          if (!isFinite(push[f])) push[f] = 0;
+          push[f] = Math.max(-6, Math.min(6, push[f]));
+        });
       }
       /* reveal scale */
       var rs = reduced ? 1 : Ease.elasticOut(1, 0.6)(Math.min(t / 1.5, 1));
@@ -580,11 +589,14 @@
       spin.rotation.z = mouse.x * -0.03 + push.rz;
       updateBlob(now);
 
+      /* reveal tidak boleh meninggalkan keycap tersembunyi: bila user
+         langsung scroll keluar hero, reveal dianggap selesai */
+      var revealT = section === 'hero' ? t : Math.max(t, 3);
       keys.forEach(function (k) {
         if (!reduced) {
-          k.motion.visible = t >= k.visibleAt;
-          var dt = (t - k.dropAt) / 0.5;
-          k.revealY = dt <= 0 ? 0.506 : dt >= 1 ? 0 : 0.506 * (1 - Ease.bounceOut(dt));
+          k.motion.visible = revealT >= k.visibleAt;
+          var rt = (revealT - k.dropAt) / 0.5;
+          k.revealY = rt <= 0 ? 0.506 : rt >= 1 ? 0 : 0.506 * (1 - Ease.bounceOut(rt));
         }
         /* tekan spring: travel -keyHeight*0.6 + emissive brand 0.7
            (template 0.1s easeInOut); spring membuat keycap memantul
@@ -592,16 +604,34 @@
            tetangga = spring terpisah yang meluruh. */
         if (reduced) { k.pressAmt = k.pressTarget; k.waveAmt = 0; }
         else if (!instant) {
-          var kk = 420, cc = 26; /* cepat menekan, overshoot kecil */
-          k.pressVel += (kk * (k.pressTarget - k.pressAmt) - cc * k.pressVel) * dt;
-          k.pressAmt += k.pressVel * dt;
-          var wk = 300, wc = 13;
-          k.waveVel += (-wk * k.waveAmt - wc * k.waveVel) * dt;
-          k.waveAmt += k.waveVel * dt;
+          /* substep <=1/120 dtk: spring selalu stabil, tidak meledak.
+             (Bug lama: dt reveal yang terus membesar dipakai spring
+             -> pressAmt/waveAmt NaN -> posisi NaN -> keycap hilang.) */
+          var steps = Math.max(1, Math.ceil(fdt / (1 / 120)));
+          var h = fdt / steps;
+          for (var si = 0; si < steps; si++) {
+            k.pressVel += (420 * (k.pressTarget - k.pressAmt) - 26 * k.pressVel) * h;
+            k.pressAmt += k.pressVel * h;
+            k.waveVel += (-300 * k.waveAmt - 13 * k.waveVel) * h;
+            k.waveAmt += k.waveVel * h;
+          }
+          /* clamp + pulihkan bila NaN: selalu kembali ke posisi diam */
+          if (!isFinite(k.pressAmt) || !isFinite(k.pressVel)) { k.pressAmt = k.pressTarget; k.pressVel = 0; }
+          if (!isFinite(k.waveAmt) || !isFinite(k.waveVel)) { k.waveAmt = 0; k.waveVel = 0; }
+          k.pressAmt = Math.max(-0.35, Math.min(1.2, k.pressAmt));
+          k.pressVel = Math.max(-30, Math.min(30, k.pressVel));
+          k.waveAmt = Math.max(-0.25, Math.min(0.55, k.waveAmt));
+          k.waveVel = Math.max(-30, Math.min(30, k.waveVel));
+          /* diam persis: sisa getaran kecil dipadamkan */
+          if (!k.pressTarget && Math.abs(k.pressAmt) < 0.001 && Math.abs(k.pressVel) < 0.01) { k.pressAmt = 0; k.pressVel = 0; }
+          if (Math.abs(k.waveAmt) < 0.001 && Math.abs(k.waveVel) < 0.01) { k.waveAmt = 0; k.waveVel = 0; }
         }
         var e = Math.max(-0.3, Math.min(1.15, k.pressAmt));
-        k.motion.position.y = k.revealY - e * KEY_H * 0.6 -
+        var yOff = k.revealY - e * KEY_H * 0.6 -
           Math.max(-0.2, Math.min(0.5, k.waveAmt)) * KEY_H * 0.22;
+        /* lantai keras: keycap tidak pernah tenggelam melewati plate,
+           langit-langit: tidak terlempar ke atas */
+        k.motion.position.y = Math.max(-0.55, Math.min(0.72, yOff));
         k.mat.emissiveIntensity = Math.max(0, Math.min(1, k.pressAmt)) * 0.7;
       });
       renderer.render(scene, camera);
