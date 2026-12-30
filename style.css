@@ -17,3 +17,22 @@
   .scroll-reveal{opacity:1!important;transform:none!important;transition:none;animation:none}
   .skill-bar{width:var(--width);transition:none;animation:none}
 }
+
+/* KONTRAS JUDUL/TEKS: tema terang (data-theme=light, aktif otomatis bila
+   sistem prefers-color-scheme:light) mengubah judul h1-h3 dan teks gray
+   jadi gelap (#0f172a/#334155), tapi latar section tetap gelap
+   (bg-darkCard transparan di atas html #080c16) sehingga judul Tentang
+   Saya/Sertifikasi/Hubungi Saya hampir tak terbaca, bio pudar, dan nama
+   tools putih di kartu glass terang jadi pucat. Perbaikan: tema gelap
+   judul dipaksa terang; tema terang latar section dibuat terang sekalian
+   dan teks di kartu glass digelapkan supaya kontras di kedua tema. */
+body:not([data-theme="light"]) section h2{color:#f8fafc}
+body:not([data-theme="light"]) #about .text-gray-300{color:#cbd5e1}
+body:not([data-theme="light"]) #skills .glass-effect .font-semibold{color:#f1f5f9}
+body[data-theme="light"]{background-color:#f1f5f9;color:#0f172a}
+body[data-theme="light"] section{background-color:#f1f5f9!important}
+body[data-theme="light"] section h2{color:#0f172a}
+body[data-theme="light"] #about .text-gray-300{color:#1e293b}
+body[data-theme="light"] .glass-effect{color:#0f172a}
+body[data-theme="light"] #skills .glass-effect .font-semibold{color:#0f172a}
+body[data-theme="light"] #skills .glass-effect .text-gray-400{color:#475569}
