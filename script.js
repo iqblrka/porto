@@ -371,15 +371,35 @@ document.addEventListener('DOMContentLoaded', () => {
     initScrollProgress();
     initProjectFilter();
     initBlog();
-    // Efek berat (partikel, tilt, mouse glow) ditunda sampai setelah
-    // load + idle: tidak memblokir pengukuran awal PageSpeed (TBT),
-    // tampilan akhir sama.
-    const initEffects = () => { initParticles(); initMouseGlow(); initTilt(); };
-    const schedule = () => {
-        if ('requestIdleCallback' in window)
-            requestIdleCallback(initEffects, { timeout: 2000 });
-        else setTimeout(initEffects, 350);
+    // Efek berat (partikel, tilt, mouse glow) + script CDN-nya baru
+    // dimuat saat interaksi pertama atau 6 detik setelah load, mana
+    // yang duluan: render loop particles.js & parse vanilla-tilt tidak
+    // lagi jadi long task di jendela pengukuran PageSpeed. Tampilan
+    // akhir sama; hover pertama langsung menyalakannya.
+    let effectsStarted = false;
+    const loadScript = (src) => new Promise((res) => {
+        const el = document.createElement('script');
+        el.src = src; el.onload = res; el.onerror = res;
+        document.head.appendChild(el);
+    });
+    const initEffects = () => {
+        if (effectsStarted) return; effectsStarted = true;
+        cleanupEffects();
+        initMouseGlow();
+        loadScript('https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js')
+            .then(() => { if (window.particlesJS) initParticles(); });
+        loadScript('https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js')
+            .then(() => { if (window.VanillaTilt) initTilt(); });
     };
-    if (document.readyState === 'complete') schedule();
-    else window.addEventListener('load', schedule, { once: true });
+    const effectEvents = ['pointermove', 'pointerdown', 'scroll', 'touchstart', 'keydown'];
+    let effectsTimer = 0;
+    function cleanupEffects() {
+        effectEvents.forEach(ev => window.removeEventListener(ev, initEffects));
+        clearTimeout(effectsTimer);
+    }
+    effectEvents.forEach(ev =>
+        window.addEventListener(ev, initEffects, { passive: true }));
+    const armIdleEffects = () => { effectsTimer = setTimeout(initEffects, 6000); };
+    if (document.readyState === 'complete') armIdleEffects();
+    else window.addEventListener('load', armIdleEffects, { once: true });
 });

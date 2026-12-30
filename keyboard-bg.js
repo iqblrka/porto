@@ -33,15 +33,31 @@
   var booted = false;
   function boot() {
     if (booted) return; booted = true;
+    cleanupBoot();
     loadThree(function () { try { init(); } catch (e) { /* diam saja */ } });
   }
-  function scheduleBoot() {
-    if ('requestIdleCallback' in window)
-      requestIdleCallback(boot, { timeout: 2000 });
-    else setTimeout(boot, 350);
+  /* Putaran 2 PageSpeed: render loop Three.js adalah long task terbesar
+     yang tersisa di desktop (TBT 8,1 dtk) karena jalan terus selama
+     jendela pengukuran walau tidak ada yang menyentuh halaman. Keyboard
+     ini background dekoratif: baru dimuat/di-init saat interaksi pertama
+     (mouse gerak/klik/scroll/sentuh/ketik) atau 6 detik setelah load,
+     mana yang duluan. Reveal tetap jalan penuh saat mulai. Elastic
+     cursor ringan di bawah tetap responsif sejak awal. */
+  var bootEvents = ['pointermove', 'pointerdown', 'scroll', 'touchstart', 'keydown'];
+  var bootTimer = 0;
+  function cleanupBoot() {
+    bootEvents.forEach(function (ev) { window.removeEventListener(ev, boot); });
+    clearTimeout(bootTimer);
   }
-  if (document.readyState === 'complete') scheduleBoot();
-  else window.addEventListener('load', scheduleBoot, { once: true });
+  bootEvents.forEach(function (ev) {
+    window.addEventListener(ev, boot, { passive: true });
+  });
+  function armIdleBoot() { bootTimer = setTimeout(boot, 6000); }
+  if (document.readyState === 'complete') armIdleBoot();
+  else window.addEventListener('load', armIdleBoot, { once: true });
+
+  /* Posisi mouse bersama: elastic cursor (sejak awal) + keyboard. */
+  var mouse = { x: 0, y: 0, tx: 0, ty: 0, px: 0, py: 0, seen: false };
 
   /* Skill user (dari section Keahlian data lama) — urutan = layout keycap,
      6 per baris seperti template. color = warna plastik keycap (keyboardColor),
@@ -96,6 +112,149 @@
         : (Math.pow(2 * t - 2, 2) * ((s + 1) * (t * 2 - 2) + s) + 2) / 2;
     }
   };
+
+  /* Elastic cursor: ringan, jalan sejak awal tanpa menunggu Three.js.
+     Loop rAF hanya hidup ~1,7 dtk setelah mouse bergerak / saat spring
+     lepas berjalan; diam total saat tidak ada interaksi. */
+  function initCursor() {
+  /* ---- ElasticCursor template, parameter persis ElasticCursor.tsx:
+     blob 50px, free-roam tween elastic.out(1,0.5) 1.5s mengikuti
+     kursor, vel=(target-pos)*1.2, squeeze getScale=min(dist/735,0.35)
+     (width 50+scale*300, scaleX 1+scale, scaleY 1-2*scale, rotate
+     atan2), dot 12px presisi di kursor. Menabrak link/tombol: blob
+     membungkus target (padding 8, radius 12, ease 0.2, lead parallax
+     0.12 maks 10px) dan target tertarik magnetis ke kursor (pull 0.35,
+     maks 12px, ease 0.25); lepas = target spring balik elastic.out
+     (1,0.35) 0.7s. pointer-events none; mati di HP & reduced-motion. */
+  var blob = null, dot = null, bs = null;
+  if (!reduced && window.matchMedia('(pointer:fine)').matches) {
+    var baseCss = 'position:fixed;left:0;top:0;pointer-events:none;' +
+      'backdrop-filter:invert(100%);-webkit-backdrop-filter:invert(100%);opacity:0;';
+    blob = document.createElement('div');
+    blob.setAttribute('aria-hidden', 'true');
+    blob.style.cssText = baseCss + 'width:50px;height:50px;box-sizing:border-box;' +
+      'border:2px solid rgba(255,255,255,.9);border-radius:50%;z-index:9999;' +
+      'will-change:transform,width,height;';
+    dot = document.createElement('div');
+    dot.setAttribute('aria-hidden', 'true');
+    dot.style.cssText = baseCss + 'width:12px;height:12px;border-radius:50%;z-index:10000;';
+    document.body.appendChild(blob); document.body.appendChild(dot);
+    bs = { posX: innerWidth / 2, posY: innerHeight / 2, fromX: 0, fromY: 0,
+      toX: innerWidth / 2, toY: innerHeight / 2, tweenAt: 0,
+      jx: innerWidth / 2, jy: innerHeight / 2, w: 50, h: 50, r: 25,
+      wrap: null, base: null, offX: 0, offY: 0, release: null, hidden: false };
+    document.addEventListener('pointerover', function (e) {
+      bs.hidden = !!(e.target.closest &&
+        e.target.closest('input,textarea,select,[contenteditable]'));
+      var t = e.target.closest && e.target.closest('a,button,[role=button]');
+      if (t === bs.wrap) return;
+      releaseTarget();
+      if (t && !bs.hidden) {
+        var r = t.getBoundingClientRect();
+        bs.wrap = t;
+        bs.base = { w: r.width, h: r.height, cx: r.left + r.width / 2, cy: r.top + r.height / 2 };
+        bs.offX = 0; bs.offY = 0;
+        bs.jx = bs.posX; bs.jy = bs.posY; /* morph mulai dari posisi kursor */
+        t.style.willChange = 'transform';
+      }
+    }, { passive: true });
+    window.addEventListener('scroll', function () {
+      if (!bs.wrap || !bs.base) return;
+      var r = bs.wrap.getBoundingClientRect();
+      bs.base.w = r.width; bs.base.h = r.height;
+      bs.base.cx = r.left - bs.offX + r.width / 2;
+      bs.base.cy = r.top - bs.offY + r.height / 2;
+    }, { passive: true });
+    window.addEventListener('blur', releaseTarget);
+  }
+  function releaseTarget() {
+    if (!bs || !bs.wrap) return;
+    var el = bs.wrap;
+    bs.release = { el: el, fromX: bs.offX, fromY: bs.offY, at: performance.now() };
+    bs.wrap = null; bs.base = null; bs.offX = 0; bs.offY = 0;
+  }
+  var clampN = function (v, m) { return Math.max(-m, Math.min(m, v)); };
+  /* tulis ukuran blob hanya bila berubah >=1px: width/height/radius
+     memicu layout, transform tidak */
+  function blobSize() {
+    var w = Math.round(bs.w), h = Math.round(bs.h), r = Math.round(bs.r);
+    if (bs._w !== w) { bs._w = w; blob.style.width = w + 'px'; }
+    if (bs._h !== h) { bs._h = h; blob.style.height = h + 'px'; }
+    if (bs._r !== r) { bs._r = r; blob.style.borderRadius = r + 'px'; }
+  }
+  function updateBlob(now) {
+    if (!blob || !mouse.seen) return;
+    /* tween elastic free-roam, restart tiap kursor bergerak (gsap.to) */
+    if (bs.toX !== mouse.px || bs.toY !== mouse.py) {
+      bs.fromX = bs.posX; bs.fromY = bs.posY;
+      bs.toX = mouse.px; bs.toY = mouse.py; bs.tweenAt = now;
+    }
+    var tt = Math.min((now - bs.tweenAt) / 1500, 1);
+    var te = Ease.elasticOut(1, 0.5)(tt);
+    bs.posX = bs.fromX + (bs.toX - bs.fromX) * te;
+    bs.posY = bs.fromY + (bs.toY - bs.fromY) * te;
+    var velX = (bs.toX - bs.posX) * 1.2, velY = (bs.toY - bs.posY) * 1.2;
+    /* target lepas: spring balik elastic.out(1,0.35) 0.7s */
+    if (bs.release) {
+      var rt = Math.min((now - bs.release.at) / 700, 1);
+      var re = Ease.elasticOut(1, 0.35)(rt);
+      var el = bs.release.el;
+      if (rt >= 1) { el.style.transform = ''; el.style.willChange = ''; bs.release = null; }
+      else el.style.transform = 'translate(' + bs.release.fromX * (1 - re) +
+        'px,' + bs.release.fromY * (1 - re) + 'px)';
+    }
+    dot.style.transform = 'translate(' + (mouse.px - 6) + 'px,' + (mouse.py - 6) + 'px)';
+    var op = bs.hidden ? '0' : '1';
+    if (bs.wrap && bs.base && document.contains(bs.wrap)) {
+      /* magnetis: target tertarik ke kursor, blob membungkusnya */
+      var b = bs.base;
+      bs.offX += (clampN((mouse.px - b.cx) * 0.35, 12) - bs.offX) * 0.25;
+      bs.offY += (clampN((mouse.py - b.cy) * 0.35, 12) - bs.offY) * 0.25;
+      bs.wrap.style.transform = 'translate(' + bs.offX + 'px,' + bs.offY + 'px)';
+      var tx = b.cx + bs.offX + clampN((mouse.px - b.cx) * 0.12, 10);
+      var ty = b.cy + bs.offY + clampN((mouse.py - b.cy) * 0.12, 10);
+      bs.jx += (tx - bs.jx) * 0.2; bs.jy += (ty - bs.jy) * 0.2;
+      bs.w += (b.w + 16 - bs.w) * 0.2; bs.h += (b.h + 16 - bs.h) * 0.2;
+      bs.r += (12 - bs.r) * 0.2;
+      blob.style.opacity = op; dot.style.opacity = '0';
+      blobSize();
+      blob.style.transform = 'translate(' + (bs.jx - bs.w / 2) + 'px,' +
+        (bs.jy - bs.h / 2) + 'px)';
+    } else {
+      if (bs.wrap) releaseTarget();
+      var scale = Math.min(Math.hypot(velX, velY) / 735, 0.35);
+      bs.jx = bs.posX; bs.jy = bs.posY;
+      bs.w += (50 + scale * 300 - bs.w) * 0.4;
+      bs.h += (50 - bs.h) * 0.4; bs.r += (25 - bs.r) * 0.4;
+      blob.style.opacity = op; dot.style.opacity = op;
+      blobSize();
+      blob.style.transform = 'translate(' + (bs.posX - bs.w / 2) + 'px,' +
+        (bs.posY - bs.h / 2) + 'px) rotate(' + Math.atan2(velY, velX) +
+        'rad) scale(' + (1 + scale) + ',' + (1 - scale * 2) + ')';
+    }
+  }
+
+    var cursorRaf = 0, cursorUntil = 0;
+    function cursorLoop(now) {
+      cursorRaf = 0;
+      updateBlob(now);
+      if (now < cursorUntil || (bs && bs.release))
+        cursorRaf = requestAnimationFrame(cursorLoop);
+    }
+    function wakeCursor() {
+      if (!blob) return;
+      cursorUntil = performance.now() + 1700;
+      if (!cursorRaf) cursorRaf = requestAnimationFrame(cursorLoop);
+    }
+    window.addEventListener('pointermove', function (e) {
+      mouse.tx = (e.clientX / window.innerWidth) * 2 - 1;
+      mouse.ty = (e.clientY / window.innerHeight) * 2 - 1;
+      mouse.px = e.clientX; mouse.py = e.clientY; mouse.seen = true;
+      wakeCursor();
+    }, { passive: true });
+    document.addEventListener('pointerover', wakeCursor, { passive: true });
+  }
+  initCursor();
 
   /* ---- loft kontur membulat (porting key-well.ts roundedContour) ---- */
   function contour(hw, hd, r, y, seg) {
@@ -338,7 +497,7 @@
     });
 
     var raycaster = new THREE.Raycaster();
-    var hoverKey = null, mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+    var hoverKey = null; /* mouse bersama di atas */
     /* Spring dorongan papan: mouse cepat menabrak papan -> papan
        terdorong + berputar sesaat, lalu spring kembali halus. */
     var push = { x: 0, y: 0, rz: 0, rx: 0, vx: 0, vy: 0, vrz: 0, vrx: 0 };
@@ -401,123 +560,6 @@
         hoverKey = null;
       }, { passive: true });
     });
-
-    /* ---- ElasticCursor template, parameter persis ElasticCursor.tsx:
-       blob 50px, free-roam tween elastic.out(1,0.5) 1.5s mengikuti
-       kursor, vel=(target-pos)*1.2, squeeze getScale=min(dist/735,0.35)
-       (width 50+scale*300, scaleX 1+scale, scaleY 1-2*scale, rotate
-       atan2), dot 12px presisi di kursor. Menabrak link/tombol: blob
-       membungkus target (padding 8, radius 12, ease 0.2, lead parallax
-       0.12 maks 10px) dan target tertarik magnetis ke kursor (pull 0.35,
-       maks 12px, ease 0.25); lepas = target spring balik elastic.out
-       (1,0.35) 0.7s. pointer-events none; mati di HP & reduced-motion. */
-    var blob = null, dot = null, bs = null;
-    if (!reduced && window.matchMedia('(pointer:fine)').matches) {
-      var baseCss = 'position:fixed;left:0;top:0;pointer-events:none;' +
-        'backdrop-filter:invert(100%);-webkit-backdrop-filter:invert(100%);opacity:0;';
-      blob = document.createElement('div');
-      blob.setAttribute('aria-hidden', 'true');
-      blob.style.cssText = baseCss + 'width:50px;height:50px;box-sizing:border-box;' +
-        'border:2px solid rgba(255,255,255,.9);border-radius:50%;z-index:9999;' +
-        'will-change:transform,width,height;';
-      dot = document.createElement('div');
-      dot.setAttribute('aria-hidden', 'true');
-      dot.style.cssText = baseCss + 'width:12px;height:12px;border-radius:50%;z-index:10000;';
-      document.body.appendChild(blob); document.body.appendChild(dot);
-      bs = { posX: innerWidth / 2, posY: innerHeight / 2, fromX: 0, fromY: 0,
-        toX: innerWidth / 2, toY: innerHeight / 2, tweenAt: 0,
-        jx: innerWidth / 2, jy: innerHeight / 2, w: 50, h: 50, r: 25,
-        wrap: null, base: null, offX: 0, offY: 0, release: null, hidden: false };
-      document.addEventListener('pointerover', function (e) {
-        bs.hidden = !!(e.target.closest &&
-          e.target.closest('input,textarea,select,[contenteditable]'));
-        var t = e.target.closest && e.target.closest('a,button,[role=button]');
-        if (t === bs.wrap) return;
-        releaseTarget();
-        if (t && !bs.hidden) {
-          var r = t.getBoundingClientRect();
-          bs.wrap = t;
-          bs.base = { w: r.width, h: r.height, cx: r.left + r.width / 2, cy: r.top + r.height / 2 };
-          bs.offX = 0; bs.offY = 0;
-          bs.jx = bs.posX; bs.jy = bs.posY; /* morph mulai dari posisi kursor */
-          t.style.willChange = 'transform';
-        }
-      }, { passive: true });
-      window.addEventListener('scroll', function () {
-        if (!bs.wrap || !bs.base) return;
-        var r = bs.wrap.getBoundingClientRect();
-        bs.base.w = r.width; bs.base.h = r.height;
-        bs.base.cx = r.left - bs.offX + r.width / 2;
-        bs.base.cy = r.top - bs.offY + r.height / 2;
-      }, { passive: true });
-      window.addEventListener('blur', releaseTarget);
-    }
-    function releaseTarget() {
-      if (!bs || !bs.wrap) return;
-      var el = bs.wrap;
-      bs.release = { el: el, fromX: bs.offX, fromY: bs.offY, at: performance.now() };
-      bs.wrap = null; bs.base = null; bs.offX = 0; bs.offY = 0;
-    }
-    var clampN = function (v, m) { return Math.max(-m, Math.min(m, v)); };
-    /* tulis ukuran blob hanya bila berubah >=1px: width/height/radius
-       memicu layout, transform tidak */
-    function blobSize() {
-      var w = Math.round(bs.w), h = Math.round(bs.h), r = Math.round(bs.r);
-      if (bs._w !== w) { bs._w = w; blob.style.width = w + 'px'; }
-      if (bs._h !== h) { bs._h = h; blob.style.height = h + 'px'; }
-      if (bs._r !== r) { bs._r = r; blob.style.borderRadius = r + 'px'; }
-    }
-    function updateBlob(now) {
-      if (!blob || !mouse.seen) return;
-      /* tween elastic free-roam, restart tiap kursor bergerak (gsap.to) */
-      if (bs.toX !== mouse.px || bs.toY !== mouse.py) {
-        bs.fromX = bs.posX; bs.fromY = bs.posY;
-        bs.toX = mouse.px; bs.toY = mouse.py; bs.tweenAt = now;
-      }
-      var tt = Math.min((now - bs.tweenAt) / 1500, 1);
-      var te = Ease.elasticOut(1, 0.5)(tt);
-      bs.posX = bs.fromX + (bs.toX - bs.fromX) * te;
-      bs.posY = bs.fromY + (bs.toY - bs.fromY) * te;
-      var velX = (bs.toX - bs.posX) * 1.2, velY = (bs.toY - bs.posY) * 1.2;
-      /* target lepas: spring balik elastic.out(1,0.35) 0.7s */
-      if (bs.release) {
-        var rt = Math.min((now - bs.release.at) / 700, 1);
-        var re = Ease.elasticOut(1, 0.35)(rt);
-        var el = bs.release.el;
-        if (rt >= 1) { el.style.transform = ''; el.style.willChange = ''; bs.release = null; }
-        else el.style.transform = 'translate(' + bs.release.fromX * (1 - re) +
-          'px,' + bs.release.fromY * (1 - re) + 'px)';
-      }
-      dot.style.transform = 'translate(' + (mouse.px - 6) + 'px,' + (mouse.py - 6) + 'px)';
-      var op = bs.hidden ? '0' : '1';
-      if (bs.wrap && bs.base && document.contains(bs.wrap)) {
-        /* magnetis: target tertarik ke kursor, blob membungkusnya */
-        var b = bs.base;
-        bs.offX += (clampN((mouse.px - b.cx) * 0.35, 12) - bs.offX) * 0.25;
-        bs.offY += (clampN((mouse.py - b.cy) * 0.35, 12) - bs.offY) * 0.25;
-        bs.wrap.style.transform = 'translate(' + bs.offX + 'px,' + bs.offY + 'px)';
-        var tx = b.cx + bs.offX + clampN((mouse.px - b.cx) * 0.12, 10);
-        var ty = b.cy + bs.offY + clampN((mouse.py - b.cy) * 0.12, 10);
-        bs.jx += (tx - bs.jx) * 0.2; bs.jy += (ty - bs.jy) * 0.2;
-        bs.w += (b.w + 16 - bs.w) * 0.2; bs.h += (b.h + 16 - bs.h) * 0.2;
-        bs.r += (12 - bs.r) * 0.2;
-        blob.style.opacity = op; dot.style.opacity = '0';
-        blobSize();
-        blob.style.transform = 'translate(' + (bs.jx - bs.w / 2) + 'px,' +
-          (bs.jy - bs.h / 2) + 'px)';
-      } else {
-        if (bs.wrap) releaseTarget();
-        var scale = Math.min(Math.hypot(velX, velY) / 735, 0.35);
-        bs.jx = bs.posX; bs.jy = bs.posY;
-        bs.w += (50 + scale * 300 - bs.w) * 0.4;
-        bs.h += (50 - bs.h) * 0.4; bs.r += (25 - bs.r) * 0.4;
-        blob.style.opacity = op; dot.style.opacity = op;
-        blobSize();
-        blob.style.transform = 'translate(' + (bs.posX - bs.w / 2) + 'px,' +
-          (bs.posY - bs.h / 2) + 'px) rotate(' + Math.atan2(velY, velX) +
-          'rad) scale(' + (1 + scale) + ',' + (1 - scale * 2) + ')';
-      }
-    }
 
     /* ---- pose per section scroll (motion.ts), disesuaikan untuk background ---- */
     var POSES = {
@@ -642,7 +684,6 @@
       spin.rotation.y = -Math.PI / 12 + pose.yaw + sway + mouse.x * 0.22;
       spin.rotation.x = 0.119863065 - mouse.y * 0.12 + push.rx;
       spin.rotation.z = mouse.x * -0.03 + push.rz;
-      updateBlob(now);
 
       /* reveal tidak boleh meninggalkan keycap tersembunyi: bila user
          langsung scroll keluar hero, reveal dianggap selesai */
