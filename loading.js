@@ -66,7 +66,7 @@
     var v = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
     var shown = Math.min(95, Math.floor(v * 100 / 5) * 5);
     if (loaded && now - start >= 1200) shown = Math.max(shown, 95);
-    pct.textContent = shown + ' %';
+    if (shown !== tick.last) { tick.last = shown; pct.textContent = shown + ' %'; }
     if (loaded && now - start >= 1600) { finish(); return; }
     requestAnimationFrame(tick);
   })(start);

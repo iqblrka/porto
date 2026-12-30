@@ -10,6 +10,10 @@
   'use strict';
   var canvas = document.getElementById('keyboard-bg');
   if (!canvas) return;
+  /* Kunci ukuran tampil canvas sejak awal (fixed, 100%): renderer yang
+     datang belakangan tidak mengubah layout -> tidak menambah CLS */
+  canvas.style.width = '100%'; canvas.style.height = '100%';
+  canvas.style.display = 'block';
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function loadThree(cb) {
@@ -20,7 +24,24 @@
     s.onerror = function () { /* tanpa keyboard, halaman tetap jalan */ };
     document.head.appendChild(s);
   }
-  loadThree(function () { try { init(); } catch (e) { /* diam saja */ } });
+  /* Optimasi PageSpeed desktop (TBT): Three.js TIDAK dimuat/di-init saat
+     halaman pertama kali render. Tunggu window load, lalu idle, supaya
+     unduh+parse+init WebGL tidak jadi long task di pengukuran awal.
+     Loading screen tetap tampil/hilang normal; keyboard reveal mulai
+     setelah init (start dihitung di init), jadi efeknya tetap sama,
+     hanya mulai sesaat setelah halaman siap. */
+  var booted = false;
+  function boot() {
+    if (booted) return; booted = true;
+    loadThree(function () { try { init(); } catch (e) { /* diam saja */ } });
+  }
+  function scheduleBoot() {
+    if ('requestIdleCallback' in window)
+      requestIdleCallback(boot, { timeout: 2000 });
+    else setTimeout(boot, 350);
+  }
+  if (document.readyState === 'complete') scheduleBoot();
+  else window.addEventListener('load', scheduleBoot, { once: true });
 
   /* Skill user (dari section Keahlian data lama) — urutan = layout keycap,
      6 per baris seperti template. color = warna plastik keycap (keyboardColor),
@@ -129,10 +150,16 @@
   }
 
   function init() {
-    var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true,
+      antialias: true, powerPreference: 'low-power', stencil: false });
+    /* pixelRatio maks 1.25 (desktop PageSpeed: canvas full-screen di
+       DPR 1.5 = piksel 44% lebih banyak untuk background buram di
+       belakang konten; 1.25 tidak terlihat bedanya) */
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    /* PCF biasa + map 512: PCFSoft 1024 mahal di GPU/software render,
+       bayangan papan di background tetap terbaca sama */
+    renderer.shadowMap.type = THREE.PCFShadowMap;
     renderer.toneMapping = THREE.LinearToneMapping;   /* template: linear, exposure 0.84 */
     renderer.toneMappingExposure = 0.92;
     var scene = new THREE.Scene();
@@ -145,7 +172,7 @@
     var keyLight = new THREE.DirectionalLight(0xffffff, 2.8);
     keyLight.position.set(-6, 8, -3);
     keyLight.castShadow = true;
-    keyLight.shadow.mapSize.set(1024, 1024);
+    keyLight.shadow.mapSize.set(512, 512);
     keyLight.shadow.camera.left = -7; keyLight.shadow.camera.right = 7;
     keyLight.shadow.camera.top = 7; keyLight.shadow.camera.bottom = -7;
     scene.add(keyLight);
@@ -189,19 +216,19 @@
 
     /* Logo putih di muka keycap (template: plane 0.52 di atas cap) */
     function logoTexture(skill) {
-      var c = document.createElement('canvas'); c.width = c.height = 256;
+      var c = document.createElement('canvas'); c.width = c.height = 128;
       var x = c.getContext('2d');
       var tex = new THREE.CanvasTexture(c);
-      tex.anisotropy = 4;
+      tex.anisotropy = 2;
       function drawText() {
-        x.clearRect(0, 0, 256, 256);
+        x.clearRect(0, 0, 128, 128);
         x.fillStyle = 'rgba(255,255,255,0.95)';
         var words = skill.label.split(' ');
-        var size = words.length > 1 ? 52 : (skill.label.length > 6 ? 56 : 84);
+        var size = words.length > 1 ? 26 : (skill.label.length > 6 ? 28 : 42);
         x.font = '800 ' + size + 'px Arial, sans-serif';
         x.textAlign = 'center'; x.textBaseline = 'middle';
         words.forEach(function (w, i) {
-          x.fillText(w, 128, 128 + (i - (words.length - 1) / 2) * (size + 8));
+          x.fillText(w, 64, 64 + (i - (words.length - 1) / 2) * (size + 4));
         });
         tex.needsUpdate = true;
       }
@@ -210,13 +237,13 @@
         var img = new Image();
         img.crossOrigin = 'anonymous';
         img.onload = function () {
-          x.clearRect(0, 0, 256, 256);
-          var s = Math.min(200 / img.width, 200 / img.height);
-          x.drawImage(img, (256 - img.width * s) / 2, (256 - img.height * s) / 2,
+          x.clearRect(0, 0, 128, 128);
+          var s = Math.min(100 / img.width, 100 / img.height);
+          x.drawImage(img, (128 - img.width * s) / 2, (128 - img.height * s) / 2,
             img.width * s, img.height * s);
           x.globalCompositeOperation = 'source-in';   /* siluet putih seperti logo template */
           x.fillStyle = 'rgba(255,255,255,0.96)';
-          x.fillRect(0, 0, 256, 256);
+          x.fillRect(0, 0, 128, 128);
           x.globalCompositeOperation = 'source-over';
           tex.needsUpdate = true;
         };
@@ -227,22 +254,25 @@
     }
 
     var capGeo = keycapGeometry(1);
-    var keys = [];
+    var logoGeo = new THREE.PlaneGeometry(LOGO, LOGO); /* dipakai bersama */
+    var wideGeo = {}; /* cache geometri keycap lebar (1.4 / 3.1) */
+    var keys = [], capMeshes = [];
     function addKey(skill, cx, cz, w, col, row) {
       var slot = new THREE.Group();
       slot.position.set(cx, 1.21117 - KEY_H / 2, cz);  /* keyY template */
       var motion = new THREE.Group(); slot.add(motion); spin.add(slot);
-      var mat = new THREE.MeshPhysicalMaterial({
+      /* MeshStandard (bukan Physical/clearcoat): shader jauh lebih
+         ringan untuk 21 keycap, tampilan plastiknya nyaris sama */
+      var mat = new THREE.MeshStandardMaterial({
         color: new THREE.Color(skill.color), roughness: 0.34,
-        clearcoat: 0.12, clearcoatRoughness: 0.38,
         emissive: new THREE.Color(skill.color), emissiveIntensity: 0
       });
-      var cap = new THREE.Mesh(w ? keycapGeometry(w) : capGeo, mat);
+      var cap = new THREE.Mesh(w ? (wideGeo[w] || (wideGeo[w] = keycapGeometry(w))) : capGeo, mat);
       cap.castShadow = cap.receiveShadow = true;
       motion.add(cap);
       if (skill.label) {
         var logo = new THREE.Mesh(
-          new THREE.PlaneGeometry(LOGO, LOGO),
+          logoGeo,
           new THREE.MeshStandardMaterial({
             map: logoTexture(skill), transparent: true, roughness: 0.6,
             depthWrite: false
@@ -255,7 +285,7 @@
         pressAmt: 0, pressTarget: 0, pressVel: 0, waveAmt: 0, waveVel: 0,
         col: col, row: row, revealY: 0, visibleAt: 0, dropAt: 0 };
       cap.userData.key = k;
-      keys.push(k);
+      keys.push(k); capMeshes.push(cap);
       return k;
     }
     SKILLS.forEach(function (skill, i) {
@@ -276,7 +306,7 @@
       var row = PHYSICAL[Math.floor(i / COLS)];
       if (row) byCode['Key' + row[i % COLS]] = keys[i];
     });
-    var held = {};
+    var held = {}, heldKeys = new Set();
     /* Tabrakan: keycap yang kena memberi impuls gelombang ke tetangga
        (jarak grid 1 = kuat, diagonal = lemah), tetangga spring balik. */
     function waveFrom(k, strength) {
@@ -297,14 +327,14 @@
       if (e.target && e.target.closest &&
           e.target.closest("input, textarea, select, [contenteditable]")) return;
       var k = e.code === 'Space' ? spaceKey : byCode[e.code];
-      if (k && !held[e.code]) { held[e.code] = k; setPressed(k, true); }
+      if (k && !held[e.code]) { held[e.code] = k; heldKeys.add(k); setPressed(k, true); }
     });
     window.addEventListener('keyup', function (e) {
-      if (held[e.code]) { setPressed(held[e.code], false); delete held[e.code]; }
+      if (held[e.code]) { setPressed(held[e.code], false); heldKeys.delete(held[e.code]); delete held[e.code]; }
     });
     window.addEventListener('blur', function () {
       Object.keys(held).forEach(function (c) { setPressed(held[c], false); });
-      held = {}; setPressed(hoverKey, false); hoverKey = null;
+      held = {}; heldKeys.clear(); setPressed(hoverKey, false); hoverKey = null;
     });
 
     var raycaster = new THREE.Raycaster();
@@ -321,12 +351,12 @@
       push.vrz += cap(-vx * 0.00035 * scale, 1.2);
       push.vrx += cap(vy * 0.0003 * scale, 1.0);
     }
+    var ndc = new THREE.Vector2(); /* dipakai ulang, tanpa alokasi per event */
     function pointerHit(e) {
-      var nx = (e.clientX / window.innerWidth) * 2 - 1;
-      var ny = (e.clientY / window.innerHeight) * 2 - 1;
-      raycaster.setFromCamera(new THREE.Vector2(nx, -ny), camera);
-      var caps = keys.map(function (k) { return k.cap; });
-      var hit = raycaster.intersectObjects(caps)[0];
+      ndc.set((e.clientX / window.innerWidth) * 2 - 1,
+        -((e.clientY / window.innerHeight) * 2 - 1));
+      raycaster.setFromCamera(ndc, camera);
+      var hit = raycaster.intersectObjects(capMeshes, false)[0];
       var onBoard = !!hit || raycaster.intersectObject(caseMesh).length > 0;
       return { key: hit ? hit.object.userData.key : null, onBoard: onBoard };
     }
@@ -345,7 +375,7 @@
          hover mouse = press; sentuhan diperluas untuk HP) */
       var hit = pointerHit(e), k = hit.key;
       if (k !== hoverKey) {
-        if (hoverKey && !Object.values(held).includes(hoverKey)) setPressed(hoverKey, false);
+        if (hoverKey && !heldKeys.has(hoverKey)) setPressed(hoverKey, false);
         hoverKey = k;
         if (hoverKey) {
           /* tabrakan makin keras bila kursor datang makin cepat */
@@ -367,7 +397,7 @@
     ['pointerup','pointercancel'].forEach(function (ev) {
       window.addEventListener(ev, function (e) {
         if (e.pointerType === 'mouse') return;
-        if (hoverKey && !Object.values(held).includes(hoverKey)) setPressed(hoverKey, false);
+        if (hoverKey && !heldKeys.has(hoverKey)) setPressed(hoverKey, false);
         hoverKey = null;
       }, { passive: true });
     });
@@ -429,6 +459,14 @@
       bs.wrap = null; bs.base = null; bs.offX = 0; bs.offY = 0;
     }
     var clampN = function (v, m) { return Math.max(-m, Math.min(m, v)); };
+    /* tulis ukuran blob hanya bila berubah >=1px: width/height/radius
+       memicu layout, transform tidak */
+    function blobSize() {
+      var w = Math.round(bs.w), h = Math.round(bs.h), r = Math.round(bs.r);
+      if (bs._w !== w) { bs._w = w; blob.style.width = w + 'px'; }
+      if (bs._h !== h) { bs._h = h; blob.style.height = h + 'px'; }
+      if (bs._r !== r) { bs._r = r; blob.style.borderRadius = r + 'px'; }
+    }
     function updateBlob(now) {
       if (!blob || !mouse.seen) return;
       /* tween elastic free-roam, restart tiap kursor bergerak (gsap.to) */
@@ -464,8 +502,7 @@
         bs.w += (b.w + 16 - bs.w) * 0.2; bs.h += (b.h + 16 - bs.h) * 0.2;
         bs.r += (12 - bs.r) * 0.2;
         blob.style.opacity = op; dot.style.opacity = '0';
-        blob.style.width = bs.w + 'px'; blob.style.height = bs.h + 'px';
-        blob.style.borderRadius = bs.r + 'px';
+        blobSize();
         blob.style.transform = 'translate(' + (bs.jx - bs.w / 2) + 'px,' +
           (bs.jy - bs.h / 2) + 'px)';
       } else {
@@ -475,8 +512,7 @@
         bs.w += (50 + scale * 300 - bs.w) * 0.4;
         bs.h += (50 - bs.h) * 0.4; bs.r += (25 - bs.r) * 0.4;
         blob.style.opacity = op; dot.style.opacity = op;
-        blob.style.width = bs.w + 'px'; blob.style.height = bs.h + 'px';
-        blob.style.borderRadius = bs.r + 'px';
+        blobSize();
         blob.style.transform = 'translate(' + (bs.posX - bs.w / 2) + 'px,' +
           (bs.posY - bs.h / 2) + 'px) rotate(' + Math.atan2(velY, velX) +
           'rad) scale(' + (1 + scale) + ',' + (1 - scale * 2) + ')';
@@ -492,10 +528,18 @@
     };
     var pose = { x: POSES.hero.x, y: POSES.hero.y, s: POSES.hero.s, yaw: 0 };
     var poseFrom = null, poseTo = POSES.hero, poseStart = 0, section = 'hero';
+    var sectionEls = [['skills', 0.5], ['projects', 0.7], ['contact', 0.3]]
+      .map(function (pair) { return [pair[0], pair[1], document.getElementById(pair[0])]; });
+    var syncQueued = false;
     function syncSection() {
+      if (syncQueued) return; /* maks sekali per frame, bukan per event scroll */
+      syncQueued = true;
+      requestAnimationFrame(function () { syncQueued = false; syncSectionNow(); });
+    }
+    function syncSectionNow() {
       var next = 'hero';
-      [['skills', 0.5], ['projects', 0.7], ['contact', 0.3]].forEach(function (pair) {
-        var el = document.getElementById(pair[0]);
+      sectionEls.forEach(function (pair) {
+        var el = pair[2];
         if (el && el.getBoundingClientRect().top <= window.innerHeight * pair[1]) next = pair[0];
       });
       if (next !== section) {
@@ -516,7 +560,10 @@
       camera.updateProjectionMatrix();
       if (reduced) { applyFrame(performance.now(), true); }
     }
-    window.addEventListener('resize', resize);
+    var resizeTimer = 0;
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer); resizeTimer = setTimeout(resize, 120);
+    });
 
     /* ---- reveal template: scale elastic 1.5s; keycap muncul stagger 70ms
        setelah 900ms, jatuh dari +0.506 bounce.out 0.5s ---- */
@@ -529,6 +576,14 @@
     if (reduced) keys.forEach(function (k) { k.motion.visible = true; });
 
     var running = true, raf = 0;
+    /* Batas FPS: render penuh saat ada interaksi/reveal, 30fps saat idle
+       (float/sway tetap halus di 30fps, beban main thread separuh) */
+    var lastActive = performance.now(), lastRender = 0;
+    function markActive() { lastActive = performance.now(); }
+    window.addEventListener('pointermove', markActive, { passive: true });
+    window.addEventListener('pointerdown', markActive, { passive: true });
+    window.addEventListener('keydown', markActive);
+    window.addEventListener('scroll', markActive, { passive: true });
     document.addEventListener('visibilitychange', function () {
       running = !document.hidden;
       if (running && !reduced) raf = requestAnimationFrame(frame);
@@ -638,8 +693,11 @@
     }
     function frame(now) {
       if (!running) return;
-      applyFrame(now, false);
       if (!reduced) raf = requestAnimationFrame(frame);
+      var active = now - lastActive < 1500 || now - start < 4500 || !!poseFrom;
+      if (!active && now - lastRender < 33) return; /* idle: maks ~30fps */
+      lastRender = now;
+      applyFrame(now, false);
     }
     resize();
     syncSection();

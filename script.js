@@ -33,7 +33,7 @@ function initParticles() {
                 resize:  true
             }
         },
-        retina_detect: true
+        retina_detect: false // hemat piksel canvas full-screen (PageSpeed desktop)
     });
 }
 
@@ -63,19 +63,24 @@ function initMouseGlow() {
     let mouseX = 0, mouseY = 0;
     let glowX  = 0, glowY  = 0;
 
+    let glowRaf = 0;
     document.addEventListener('mousemove', (e) => {
         mouseX = e.clientX;
         mouseY = e.clientY;
-    });
+        if (!glowRaf) glowRaf = requestAnimationFrame(animate);
+    }, { passive: true });
 
     function animate() {
+        glowRaf = 0;
+        if (document.hidden) return;
         glowX += (mouseX - glowX) * 0.1;
         glowY += (mouseY - glowY) * 0.1;
         mouseGlow.style.setProperty('--mouse-x', `${glowX}px`);
         mouseGlow.style.setProperty('--mouse-y', `${glowY}px`);
-        requestAnimationFrame(animate);
+        // berhenti saat glow sudah sampai: tidak ada rAF abadi saat idle
+        if (Math.abs(mouseX - glowX) > 0.5 || Math.abs(mouseY - glowY) > 0.5)
+            glowRaf = requestAnimationFrame(animate);
     }
-    animate();
 }
 
 /* ============================
@@ -358,8 +363,6 @@ function initBlog() {
    ============================ */
 document.addEventListener('DOMContentLoaded', () => {
     initTheme();
-    initParticles();
-    initMouseGlow();
     initNavbarScroll();
     initEscapeKey();
     initScrollReveal();
@@ -368,7 +371,15 @@ document.addEventListener('DOMContentLoaded', () => {
     initScrollProgress();
     initProjectFilter();
     initBlog();
-    // Tilt di-init setelah konten dinamis (blog) ter-render,
-    // agar semua .tilt-card (termasuk kartu blog) ikut diberi efek tilt
-    initTilt();
+    // Efek berat (partikel, tilt, mouse glow) ditunda sampai setelah
+    // load + idle: tidak memblokir pengukuran awal PageSpeed (TBT),
+    // tampilan akhir sama.
+    const initEffects = () => { initParticles(); initMouseGlow(); initTilt(); };
+    const schedule = () => {
+        if ('requestIdleCallback' in window)
+            requestIdleCallback(initEffects, { timeout: 2000 });
+        else setTimeout(initEffects, 350);
+    };
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
 });
