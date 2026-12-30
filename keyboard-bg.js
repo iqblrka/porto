@@ -14,6 +14,8 @@
      datang belakangan tidak mengubah layout -> tidak menambah CLS */
   canvas.style.width = '100%'; canvas.style.height = '100%';
   canvas.style.display = 'block';
+  /* Lebih transparan supaya teks di atasnya tetap terbaca jelas */
+  canvas.style.opacity = '0.55';
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function loadThree(cb) {
@@ -562,11 +564,14 @@
     });
 
     /* ---- pose per section scroll (motion.ts), disesuaikan untuk background ---- */
+    /* Pose diturunkan + diperkecil (2026-12-30): papan lama menutupi
+       ujung kanan teks deskripsi hero sehingga terlihat hilang. Sekarang
+       keyboard duduk di sepertiga bawah layar, di belakang/bawah teks. */
     var POSES = {
-      hero:     { x: 2.4,  y: -2.9, s: 0.80, yaw: 0 },
-      skills:   { x: 0,    y: -3.1, s: 1.00, yaw: Math.PI / 12 },
-      projects: { x: -2.4, y: -2.9, s: 0.90, yaw: Math.PI / 6 },
-      contact:  { x: 2.6,  y: -3.2, s: 0.75, yaw: -Math.PI / 12 }
+      hero:     { x: 3.0,  y: -4.7, s: 0.66, yaw: 0 },
+      skills:   { x: 0,    y: -4.5, s: 0.84, yaw: Math.PI / 12 },
+      projects: { x: -3.0, y: -4.5, s: 0.76, yaw: Math.PI / 6 },
+      contact:  { x: 3.1,  y: -4.8, s: 0.62, yaw: -Math.PI / 12 }
     };
     var pose = { x: POSES.hero.x, y: POSES.hero.y, s: POSES.hero.s, yaw: 0 };
     var poseFrom = null, poseTo = POSES.hero, poseStart = 0, section = 'hero';
