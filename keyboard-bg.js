@@ -25,14 +25,14 @@
     var x = c.getContext('2d');
     var g = x.createLinearGradient(0, 0, 0, 128);
     if (accent) { g.addColorStop(0, '#155e75'); g.addColorStop(1, '#0e3a52'); }
-    else { g.addColorStop(0, '#1b2740'); g.addColorStop(1, '#101828'); }
+    else { g.addColorStop(0, '#2a3a5f'); g.addColorStop(1, '#182642'); }
     x.fillStyle = g;
     x.beginPath();
     if (x.roundRect) x.roundRect(2, 2, 124, 124, 18); else x.rect(2, 2, 124, 124);
     x.fill();
     x.strokeStyle = accent ? 'rgba(56,224,216,.55)' : 'rgba(96,150,255,.28)';
     x.lineWidth = 3; x.stroke();
-    x.fillStyle = accent ? '#a5f3fc' : '#c7d6f5';
+    x.fillStyle = accent ? '#cffafe' : '#e8f0ff';
     x.font = '700 ' + (text.length > 1 ? 34 : 52) + 'px Arial, sans-serif';
     x.textAlign = 'center'; x.textBaseline = 'middle';
     x.fillText(text, 64, 68);
@@ -46,11 +46,11 @@
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     var scene = new THREE.Scene();
     var camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
-    camera.position.set(0, 7.5, 13);
-    camera.lookAt(0, -1.6, 0);
+    camera.position.set(0, 0.4, 15.5);
+    camera.lookAt(0, -1.2, 0);
 
-    scene.add(new THREE.AmbientLight(0x8fb4ff, 0.75));
-    var key = new THREE.DirectionalLight(0xffffff, 1.5);
+    scene.add(new THREE.AmbientLight(0xbcd4ff, 1.25));
+    var key = new THREE.DirectionalLight(0xffffff, 2.4);
     key.position.set(5, 10, 6); scene.add(key);
     var glow = new THREE.PointLight(0x22d3ee, 60, 30);
     glow.position.set(-6, 3, 5); scene.add(glow);
@@ -58,8 +58,8 @@
     glow2.position.set(7, 2, 4); scene.add(glow2);
 
     var board = new THREE.Group();
-    board.rotation.x = -0.62;
-    board.position.set(0, -4.6, -1.5);
+    board.rotation.x = 1.02; /* ~58deg: muka keycap menghadap kamera, miring 32deg dari vertikal */
+    board.position.set(0, -3.1, -1.5);
     scene.add(board);
 
     var rows = [
@@ -74,7 +74,7 @@
 
     var base = new THREE.Mesh(
       new THREE.BoxGeometry(STEP * 10 + 0.7, 0.35, STEP * 5 + 0.7),
-      new THREE.MeshStandardMaterial({ color: 0x0b1220, roughness: 0.45, metalness: 0.55 })
+      new THREE.MeshStandardMaterial({ color: 0x14213d, roughness: 0.45, metalness: 0.55 })
     );
     base.position.y = -0.32;
     board.add(base);
@@ -83,7 +83,7 @@
       w = w || KW;
       var accent = !!accents[label] || label === 'SPACE';
       var sideMat = new THREE.MeshStandardMaterial({
-        color: accent ? 0x164e63 : 0x141e33, roughness: 0.38, metalness: 0.35,
+        color: accent ? 0x1b6b82 : 0x22345a, roughness: 0.38, metalness: 0.35,
         emissive: 0x0891b2, emissiveIntensity: 0
       });
       var topMat = new THREE.MeshStandardMaterial({
@@ -140,9 +140,9 @@
       var w = window.innerWidth, h = window.innerHeight;
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
-      var s = w < 640 ? 0.62 : (w < 1024 ? 0.82 : 1);
+      var s = w < 640 ? 0.58 : (w < 1024 ? 0.85 : 1.08);
       board.scale.setScalar(s);
-      board.position.y = w < 640 ? -5.4 : -4.6;
+      board.position.y = w < 640 ? -3.9 : -3.1;
       camera.updateProjectionMatrix();
       if (reduced) renderer.render(scene, camera);
     }
@@ -162,8 +162,9 @@
       mouse.x += (mouse.tx - mouse.x) * 0.045;
       mouse.y += (mouse.ty - mouse.y) * 0.045;
       board.rotation.z = mouse.x * 0.07;
-      board.rotation.x = -0.62 + mouse.y * 0.06 + Math.sin(t * 0.5) * 0.012;
+      board.rotation.x = 1.02 - mouse.y * 0.07 + Math.sin(t * 0.5) * 0.012;
       board.position.x = mouse.x * 0.55;
+      board.position.y = (window.innerWidth < 640 ? -3.9 : -3.1) + Math.sin(t * 0.8) * 0.09; /* melayang */
       keys.forEach(function (k) {
         var target = 0;
         if (hoverPoint) {
