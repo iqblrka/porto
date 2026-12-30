@@ -130,16 +130,17 @@
      (1,0.35) 0.7s. pointer-events none; mati di HP & reduced-motion. */
   var blob = null, dot = null, bs = null;
   if (!reduced && window.matchMedia('(pointer:fine)').matches) {
-    var baseCss = 'position:fixed;left:0;top:0;pointer-events:none;' +
-      'backdrop-filter:invert(100%);-webkit-backdrop-filter:invert(100%);opacity:0;';
+    var baseCss = 'position:fixed;left:0;top:0;pointer-events:none;opacity:0;';
     blob = document.createElement('div');
     blob.setAttribute('aria-hidden', 'true');
     blob.style.cssText = baseCss + 'width:50px;height:50px;box-sizing:border-box;' +
-      'border:2px solid rgba(255,255,255,.9);border-radius:50%;z-index:9999;' +
+      'background:rgba(59,130,246,.07);' +
+      'border:2px solid rgba(125,211,252,.85);border-radius:50%;z-index:9999;' +
       'will-change:transform,width,height;';
     dot = document.createElement('div');
     dot.setAttribute('aria-hidden', 'true');
-    dot.style.cssText = baseCss + 'width:12px;height:12px;border-radius:50%;z-index:10000;';
+    dot.style.cssText = baseCss + 'width:12px;height:12px;border-radius:50%;z-index:10000;' +
+      'background:rgba(125,211,252,.9);';
     document.body.appendChild(blob); document.body.appendChild(dot);
     bs = { posX: innerWidth / 2, posY: innerHeight / 2, fromX: 0, fromY: 0,
       toX: innerWidth / 2, toY: innerHeight / 2, tweenAt: 0,
@@ -153,6 +154,9 @@
       releaseTarget();
       if (t && !bs.hidden) {
         var r = t.getBoundingClientRect();
+        /* kartu/elemen besar tidak dibungkus penuh: blob hanya untuk
+           tombol/tautan kecil, supaya tidak jadi persegi raksasa */
+        if (r.width > 320 || r.height > 120) return;
         bs.wrap = t;
         bs.base = { w: r.width, h: r.height, cx: r.left + r.width / 2, cy: r.top + r.height / 2 };
         bs.offX = 0; bs.offY = 0;
@@ -206,7 +210,7 @@
         'px,' + bs.release.fromY * (1 - re) + 'px)';
     }
     dot.style.transform = 'translate(' + (mouse.px - 6) + 'px,' + (mouse.py - 6) + 'px)';
-    var op = bs.hidden ? '0' : '1';
+    var op = bs.hidden ? '0' : (bs.wrap ? '0.85' : '0.75');
     if (bs.wrap && bs.base && document.contains(bs.wrap)) {
       /* magnetis: target tertarik ke kursor, blob membungkusnya */
       var b = bs.base;
@@ -216,7 +220,8 @@
       var tx = b.cx + bs.offX + clampN((mouse.px - b.cx) * 0.12, 10);
       var ty = b.cy + bs.offY + clampN((mouse.py - b.cy) * 0.12, 10);
       bs.jx += (tx - bs.jx) * 0.2; bs.jy += (ty - bs.jy) * 0.2;
-      bs.w += (b.w + 16 - bs.w) * 0.2; bs.h += (b.h + 16 - bs.h) * 0.2;
+      bs.w += (Math.min(b.w + 16, 336) - bs.w) * 0.2;
+      bs.h += (Math.min(b.h + 16, 136) - bs.h) * 0.2;
       bs.r += (12 - bs.r) * 0.2;
       blob.style.opacity = op; dot.style.opacity = '0';
       blobSize();

@@ -14,7 +14,7 @@
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="language" content="Indonesian">
     <meta name="theme-color" content="#080c16">
-    <script src="loading.js"></script>
+    <script src="loading.js?v=20261230c"></script>
     <meta name="color-scheme" content="dark light">
     <link rel="canonical" href="https://iqball.vercel.app/">
 
@@ -103,7 +103,7 @@
     <link rel="preload" as="image" href="https://files.catbox.moe/vc5vb3.webp" fetchpriority="high">
 
     <!-- Preload: CSS utama (critical, reduce render-blocking) -->
-    <link rel="preload" as="style" href="style.css">
+    <link rel="preload" as="style" href="style.css?v=20261230c">
 
     <!-- Tailwind CSS: build statis (di-generate oleh `npm run build`) -->
     <!-- Font Awesome: media=print lalu onload=all → non-blocking -->
@@ -114,7 +114,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=20261230c">
     <noscript><style>.scroll-reveal{opacity:1!important;transform:none!important}.skill-bar{width:var(--width)}</style></noscript>
 
     <style>
@@ -701,8 +701,8 @@
     </footer>
 
     <!-- Script dimuat di akhir + defer agar tidak blokir render halaman -->
-    <script defer src="script.js"></script>
-    <script defer src="keyboard-bg.js"></script>
+    <script defer src="script.js?v=20261230c"></script>
+    <script defer src="keyboard-bg.js?v=20261230c"></script>
     <!-- Back to top button -->
     <button id="back-to-top" aria-label="Kembali ke atas" class="btn-back-top fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full glass-effect border border-white/10 shadow-lg shadow-secondary/20 flex items-center justify-center text-secondary hover:text-white hover:border-secondary/50 hover:bg-secondary/20 hover:scale-110 hover:shadow-[0_0_25px_rgba(59,130,246,0.5)] transition-all duration-300 opacity-0 pointer-events-none translate-y-4" type="button">
         <i class="fas fa-arrow-up text-lg"></i>

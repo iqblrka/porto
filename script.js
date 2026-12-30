@@ -201,6 +201,39 @@ function initScrollReveal() {
 }
 
 /* ============================
+   SCROLLSPY NAV
+   ============================ */
+function initScrollSpy() {
+    const links = Array.from(document.querySelectorAll(
+        '#navbar a[href^="#"], #mobile-menu a[href^="#"]'));
+    const sections = ['home', 'about', 'projects', 'certificates', 'skills', 'contact']
+        .map(id => document.getElementById(id)).filter(Boolean);
+    if (!links.length || !sections.length) return;
+    let ticking = false;
+    const update = () => {
+        ticking = false;
+        const probe = window.scrollY + window.innerHeight * 0.35;
+        let current = sections[0];
+        sections.forEach(sec => { if (sec.offsetTop <= probe) current = sec; });
+        if (window.innerHeight + window.scrollY >=
+            document.documentElement.scrollHeight - 2)
+            current = sections[sections.length - 1];
+        links.forEach(a => {
+            const on = a.getAttribute('href') === '#' + current.id;
+            a.classList.toggle('nav-active', on);
+            if (on) a.setAttribute('aria-current', 'true');
+            else a.removeAttribute('aria-current');
+        });
+    };
+    const queue = () => {
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue, { passive: true });
+    update();
+}
+
+/* ============================
    FORM KONTAK — BUKA GMAIL
    ============================ */
 function initContactForm() {
@@ -407,6 +440,7 @@ function initBlog() {
 // SEGERA (script ini defer: DOM sudah ter-parse) — tidak menunggu
 // DOMContentLoaded apalagi init efek berat yang ditunda.
 initScrollReveal();
+initScrollSpy();
 document.addEventListener('DOMContentLoaded', () => {
     initTheme();
     initNavbarScroll();
