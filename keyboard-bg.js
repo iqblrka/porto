@@ -2,7 +2,9 @@
    (src/components/keyboard/scene.ts + motion.ts + key-well.ts + input.ts)
    ke vanilla Three.js. Grid 6 kolom keycap warna brand + logo skill,
    case hitam rounded-well, kamera diagonal, reveal elastic + drop bounce,
-   hover/ketik menekan keycap. Di belakang konten, pointer-events none.
+   hover/ketik menekan keycap. Tabrakan mouse: keycap spring memantul +
+   gelombang tetangga, papan terdorong spring, ElasticCursor magnetis
+   (parameter template). Di belakang konten, pointer-events none.
    Fallback aman: bila Three.js gagal dimuat, halaman tetap normal. */
 (function () {
   'use strict';
@@ -226,7 +228,7 @@
 
     var capGeo = keycapGeometry(1);
     var keys = [];
-    function addKey(skill, cx, cz, w) {
+    function addKey(skill, cx, cz, w, col, row) {
       var slot = new THREE.Group();
       slot.position.set(cx, 1.21117 - KEY_H / 2, cz);  /* keyY template */
       var motion = new THREE.Group(); slot.add(motion); spin.add(slot);
@@ -250,7 +252,8 @@
         motion.add(logo);
       }
       var k = { slot: slot, motion: motion, cap: cap, mat: mat, skill: skill,
-        pressAmt: 0, pressTarget: 0, revealY: 0, visibleAt: 0, dropAt: 0 };
+        pressAmt: 0, pressTarget: 0, pressVel: 0, waveAmt: 0, waveVel: 0,
+        col: col, row: row, revealY: 0, visibleAt: 0, dropAt: 0 };
       cap.userData.key = k;
       keys.push(k);
       return k;
@@ -258,13 +261,13 @@
     SKILLS.forEach(function (skill, i) {
       addKey(skill,
         (i % COLS - (COLS - 1) / 2) * PITCH,
-        (Math.floor(i / COLS) - rows / 2) * PITCH);
+        (Math.floor(i / COLS) - rows / 2) * PITCH, 0, i % COLS, Math.floor(i / COLS));
     });
     /* Baris bawah: spasi lebar di tengah + dua keycap aksen */
     var spaceZ = (rows - rows / 2) * PITCH;
-    addKey({ label: '', color: '#22262b' }, -2.3 * PITCH, spaceZ, 1.4);
-    var spaceKey = addKey({ label: '', color: '#171819' }, 0, spaceZ, 3.1);
-    addKey({ label: '', color: '#22262b' }, 2.3 * PITCH, spaceZ, 1.4);
+    addKey({ label: '', color: '#22262b' }, -2.3 * PITCH, spaceZ, 1.4, 0.5, rows);
+    var spaceKey = addKey({ label: '', color: '#171819' }, 0, spaceZ, 3.1, 2.5, rows);
+    addKey({ label: '', color: '#22262b' }, 2.3 * PITCH, spaceZ, 1.4, 4.5, rows);
 
     /* ---- input: hover mouse = tekan, ketik fisik = tekan (input.ts) ---- */
     var PHYSICAL = ['QWERTY', 'ASDFGH', 'ZXCVBN']; /* bottom-aligned 3 baris */
@@ -274,7 +277,22 @@
       if (row) byCode['Key' + row[i % COLS]] = keys[i];
     });
     var held = {};
-    function setPressed(k, down) { if (k) k.pressTarget = down ? 1 : 0; }
+    /* Tabrakan: keycap yang kena memberi impuls gelombang ke tetangga
+       (jarak grid 1 = kuat, diagonal = lemah), tetangga spring balik. */
+    function waveFrom(k, strength) {
+      if (reduced || !k) return;
+      keys.forEach(function (n) {
+        if (n === k) return;
+        var d = Math.hypot(n.col - k.col, n.row - k.row);
+        if (d <= 1.5) n.waveVel += strength * 3.6 * (d <= 1.01 ? 1 : 0.45);
+      });
+    }
+    function setPressed(k, down, strength) {
+      if (!k) return;
+      var was = k.pressTarget;
+      k.pressTarget = down ? 1 : 0;
+      if (down && !was) waveFrom(k, strength || 2.2);
+    }
     window.addEventListener('keydown', function (e) {
       if (e.target && e.target.closest &&
           e.target.closest("input, textarea, select, [contenteditable]")) return;
@@ -291,19 +309,59 @@
 
     var raycaster = new THREE.Raycaster();
     var hoverKey = null, mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+    /* Spring dorongan papan: mouse cepat menabrak papan -> papan
+       terdorong + berputar sesaat, lalu spring kembali halus. */
+    var push = { x: 0, y: 0, rz: 0, rx: 0, vx: 0, vy: 0, vrz: 0, vrx: 0 };
+    var lastPtr = null;
+    function boardImpulse(vx, vy, scale) {
+      if (reduced) return;
+      var cap = function (v, m) { return Math.max(-m, Math.min(m, v)); };
+      push.vx += cap(vx * 0.0009 * scale, 4.5);
+      push.vy += cap(-vy * 0.0007 * scale, 3.4);
+      push.vrz += cap(-vx * 0.00035 * scale, 1.2);
+      push.vrx += cap(vy * 0.0003 * scale, 1.0);
+    }
+    function pointerHit(e) {
+      var nx = (e.clientX / window.innerWidth) * 2 - 1;
+      var ny = (e.clientY / window.innerHeight) * 2 - 1;
+      raycaster.setFromCamera(new THREE.Vector2(nx, -ny), camera);
+      var caps = keys.map(function (k) { return k.cap; });
+      var hit = raycaster.intersectObjects(caps)[0];
+      var onBoard = !!hit || raycaster.intersectObject(caseMesh).length > 0;
+      return { key: hit ? hit.object.userData.key : null, onBoard: onBoard };
+    }
     window.addEventListener('pointermove', function (e) {
       mouse.tx = (e.clientX / window.innerWidth) * 2 - 1;
       mouse.ty = (e.clientY / window.innerHeight) * 2 - 1;
       mouse.px = e.clientX; mouse.py = e.clientY; mouse.seen = true;
+      var now = performance.now(), vx = 0, vy = 0, speed = 0;
+      if (lastPtr && now > lastPtr.t) {
+        var dt = (now - lastPtr.t) / 1000;
+        vx = (e.clientX - lastPtr.x) / dt; vy = (e.clientY - lastPtr.y) / dt;
+        speed = Math.hypot(vx, vy);
+      }
+      lastPtr = { x: e.clientX, y: e.clientY, t: now };
       /* mouse hover & geser jari sama-sama menekan keycap (template:
          hover mouse = press; sentuhan diperluas untuk HP) */
-      raycaster.setFromCamera(new THREE.Vector2(mouse.tx, -mouse.ty), camera);
-      var hit = raycaster.intersectObjects(keys.map(function (k) { return k.cap; }))[0];
-      var k = hit ? hit.object.userData.key : null;
+      var hit = pointerHit(e), k = hit.key;
       if (k !== hoverKey) {
         if (hoverKey && !Object.values(held).includes(hoverKey)) setPressed(hoverKey, false);
         hoverKey = k;
-        if (hoverKey) setPressed(hoverKey, true);
+        if (hoverKey) {
+          /* tabrakan makin keras bila kursor datang makin cepat */
+          setPressed(hoverKey, true, 2.2 + Math.min(speed / 900, 3.2));
+          if (speed > 500) boardImpulse(vx, vy, 0.55);
+        }
+      } else if (hit.onBoard && speed > 1400) {
+        boardImpulse(vx, vy, 1);
+      }
+    }, { passive: true });
+    window.addEventListener('pointerdown', function (e) {
+      var hit = pointerHit(e);
+      if (hit.key) {
+        hoverKey = hit.key;
+        setPressed(hit.key, true, 3.4);
+        boardImpulse(0, 260, 0.7);
       }
     }, { passive: true });
     ['pointerup','pointercancel'].forEach(function (ev) {
@@ -314,44 +372,115 @@
       }, { passive: true });
     });
 
-    /* ---- ElasticCursor template (ringan): blob 50px mengikuti kursor,
-       memampat searah kecepatan gerak (getScale min(dist/735,0.35),
-       getAngle atan2), membungkus link/tombol yang dihover, target
-       tertarik magnetis maks 12px. pointer-events none, tidak
-       mengganggu klik; mati di HP & reduced-motion. ---- */
-    var blob = null, blobState = null;
+    /* ---- ElasticCursor template, parameter persis ElasticCursor.tsx:
+       blob 50px, free-roam tween elastic.out(1,0.5) 1.5s mengikuti
+       kursor, vel=(target-pos)*1.2, squeeze getScale=min(dist/735,0.35)
+       (width 50+scale*300, scaleX 1+scale, scaleY 1-2*scale, rotate
+       atan2), dot 12px presisi di kursor. Menabrak link/tombol: blob
+       membungkus target (padding 8, radius 12, ease 0.2, lead parallax
+       0.12 maks 10px) dan target tertarik magnetis ke kursor (pull 0.35,
+       maks 12px, ease 0.25); lepas = target spring balik elastic.out
+       (1,0.35) 0.7s. pointer-events none; mati di HP & reduced-motion. */
+    var blob = null, dot = null, bs = null;
     if (!reduced && window.matchMedia('(pointer:fine)').matches) {
+      var baseCss = 'position:fixed;left:0;top:0;pointer-events:none;' +
+        'backdrop-filter:invert(100%);-webkit-backdrop-filter:invert(100%);opacity:0;';
       blob = document.createElement('div');
-      blob.setAttribute('aria-hidden','true');
-      blob.style.cssText = 'position:fixed;left:0;top:0;width:50px;height:50px;' +
-        'border:1.5px solid rgba(103,232,249,.55);border-radius:50%;' +
-        'background:radial-gradient(circle,rgba(103,232,249,.14),rgba(103,232,249,0) 70%);' +
-        'pointer-events:none;z-index:9999;opacity:0;will-change:transform,width,height;';
-      document.body.appendChild(blob);
-      blobState = { x: innerWidth/2, y: innerHeight/2, w: 50, h: 50, r: 25, wrap: null };
-      document.addEventListener('mouseover', function (e) {
+      blob.setAttribute('aria-hidden', 'true');
+      blob.style.cssText = baseCss + 'width:50px;height:50px;box-sizing:border-box;' +
+        'border:2px solid rgba(255,255,255,.9);border-radius:50%;z-index:9999;' +
+        'will-change:transform,width,height;';
+      dot = document.createElement('div');
+      dot.setAttribute('aria-hidden', 'true');
+      dot.style.cssText = baseCss + 'width:12px;height:12px;border-radius:50%;z-index:10000;';
+      document.body.appendChild(blob); document.body.appendChild(dot);
+      bs = { posX: innerWidth / 2, posY: innerHeight / 2, fromX: 0, fromY: 0,
+        toX: innerWidth / 2, toY: innerHeight / 2, tweenAt: 0,
+        jx: innerWidth / 2, jy: innerHeight / 2, w: 50, h: 50, r: 25,
+        wrap: null, base: null, offX: 0, offY: 0, release: null, hidden: false };
+      document.addEventListener('pointerover', function (e) {
+        bs.hidden = !!(e.target.closest &&
+          e.target.closest('input,textarea,select,[contenteditable]'));
         var t = e.target.closest && e.target.closest('a,button,[role=button]');
-        blobState.wrap = t || null;
+        if (t === bs.wrap) return;
+        releaseTarget();
+        if (t && !bs.hidden) {
+          var r = t.getBoundingClientRect();
+          bs.wrap = t;
+          bs.base = { w: r.width, h: r.height, cx: r.left + r.width / 2, cy: r.top + r.height / 2 };
+          bs.offX = 0; bs.offY = 0;
+          bs.jx = bs.posX; bs.jy = bs.posY; /* morph mulai dari posisi kursor */
+          t.style.willChange = 'transform';
+        }
       }, { passive: true });
+      window.addEventListener('scroll', function () {
+        if (!bs.wrap || !bs.base) return;
+        var r = bs.wrap.getBoundingClientRect();
+        bs.base.w = r.width; bs.base.h = r.height;
+        bs.base.cx = r.left - bs.offX + r.width / 2;
+        bs.base.cy = r.top - bs.offY + r.height / 2;
+      }, { passive: true });
+      window.addEventListener('blur', releaseTarget);
     }
-    function updateBlob() {
+    function releaseTarget() {
+      if (!bs || !bs.wrap) return;
+      var el = bs.wrap;
+      bs.release = { el: el, fromX: bs.offX, fromY: bs.offY, at: performance.now() };
+      bs.wrap = null; bs.base = null; bs.offX = 0; bs.offY = 0;
+    }
+    var clampN = function (v, m) { return Math.max(-m, Math.min(m, v)); };
+    function updateBlob(now) {
       if (!blob || !mouse.seen) return;
-      var st = blobState, tx = mouse.px, ty = mouse.py, tw = 50, th = 50, tr = 25;
-      if (st.wrap && document.contains(st.wrap)) {
-        var r = st.wrap.getBoundingClientRect();
-        tx = r.left + r.width/2; ty = r.top + r.height/2;
-        tw = r.width + 16; th = r.height + 16; tr = 12;
+      /* tween elastic free-roam, restart tiap kursor bergerak (gsap.to) */
+      if (bs.toX !== mouse.px || bs.toY !== mouse.py) {
+        bs.fromX = bs.posX; bs.fromY = bs.posY;
+        bs.toX = mouse.px; bs.toY = mouse.py; bs.tweenAt = now;
       }
-      var dx = tx - st.x, dy = ty - st.y;
-      st.x += dx * 0.2; st.y += dy * 0.2;
-      st.w += (tw - st.w) * 0.2; st.h += (th - st.h) * 0.2; st.r += (tr - st.r) * 0.2;
-      var squeeze = st.wrap ? 0 : Math.min(Math.hypot(dx, dy) / 735, 0.35);
-      var ang = Math.atan2(dy, dx);
-      blob.style.opacity = '1';
-      blob.style.width = st.w + 'px'; blob.style.height = st.h + 'px';
-      blob.style.borderRadius = st.r + 'px';
-      blob.style.transform = 'translate(' + (st.x - st.w/2) + 'px,' + (st.y - st.h/2) +
-        'px) rotate(' + ang + 'rad) scale(' + (1 + squeeze) + ',' + (1 - squeeze) + ')';
+      var tt = Math.min((now - bs.tweenAt) / 1500, 1);
+      var te = Ease.elasticOut(1, 0.5)(tt);
+      bs.posX = bs.fromX + (bs.toX - bs.fromX) * te;
+      bs.posY = bs.fromY + (bs.toY - bs.fromY) * te;
+      var velX = (bs.toX - bs.posX) * 1.2, velY = (bs.toY - bs.posY) * 1.2;
+      /* target lepas: spring balik elastic.out(1,0.35) 0.7s */
+      if (bs.release) {
+        var rt = Math.min((now - bs.release.at) / 700, 1);
+        var re = Ease.elasticOut(1, 0.35)(rt);
+        var el = bs.release.el;
+        if (rt >= 1) { el.style.transform = ''; el.style.willChange = ''; bs.release = null; }
+        else el.style.transform = 'translate(' + bs.release.fromX * (1 - re) +
+          'px,' + bs.release.fromY * (1 - re) + 'px)';
+      }
+      dot.style.transform = 'translate(' + (mouse.px - 6) + 'px,' + (mouse.py - 6) + 'px)';
+      var op = bs.hidden ? '0' : '1';
+      if (bs.wrap && bs.base && document.contains(bs.wrap)) {
+        /* magnetis: target tertarik ke kursor, blob membungkusnya */
+        var b = bs.base;
+        bs.offX += (clampN((mouse.px - b.cx) * 0.35, 12) - bs.offX) * 0.25;
+        bs.offY += (clampN((mouse.py - b.cy) * 0.35, 12) - bs.offY) * 0.25;
+        bs.wrap.style.transform = 'translate(' + bs.offX + 'px,' + bs.offY + 'px)';
+        var tx = b.cx + bs.offX + clampN((mouse.px - b.cx) * 0.12, 10);
+        var ty = b.cy + bs.offY + clampN((mouse.py - b.cy) * 0.12, 10);
+        bs.jx += (tx - bs.jx) * 0.2; bs.jy += (ty - bs.jy) * 0.2;
+        bs.w += (b.w + 16 - bs.w) * 0.2; bs.h += (b.h + 16 - bs.h) * 0.2;
+        bs.r += (12 - bs.r) * 0.2;
+        blob.style.opacity = op; dot.style.opacity = '0';
+        blob.style.width = bs.w + 'px'; blob.style.height = bs.h + 'px';
+        blob.style.borderRadius = bs.r + 'px';
+        blob.style.transform = 'translate(' + (bs.jx - bs.w / 2) + 'px,' +
+          (bs.jy - bs.h / 2) + 'px)';
+      } else {
+        if (bs.wrap) releaseTarget();
+        var scale = Math.min(Math.hypot(velX, velY) / 735, 0.35);
+        bs.jx = bs.posX; bs.jy = bs.posY;
+        bs.w += (50 + scale * 300 - bs.w) * 0.4;
+        bs.h += (50 - bs.h) * 0.4; bs.r += (25 - bs.r) * 0.4;
+        blob.style.opacity = op; dot.style.opacity = op;
+        blob.style.width = bs.w + 'px'; blob.style.height = bs.h + 'px';
+        blob.style.borderRadius = bs.r + 'px';
+        blob.style.transform = 'translate(' + (bs.posX - bs.w / 2) + 'px,' +
+          (bs.posY - bs.h / 2) + 'px) rotate(' + Math.atan2(velY, velX) +
+          'rad) scale(' + (1 + scale) + ',' + (1 - scale * 2) + ')';
+      }
     }
 
     /* ---- pose per section scroll (motion.ts), disesuaikan untuk background ---- */
@@ -406,8 +535,19 @@
       else cancelAnimationFrame(raf);
     });
 
+    var lastNow = 0;
     function applyFrame(now, instant) {
       var t = (now - start) / 1000;
+      var dt = lastNow ? Math.min((now - lastNow) / 1000, 0.05) : 1 / 60;
+      lastNow = now;
+      /* spring dorongan papan (kaku sedang, redaman ringan = memantul) */
+      if (!reduced && !instant) {
+        var pk = 90, pc = 7.5;
+        push.vx += (-pk * push.x - pc * push.vx) * dt; push.x += push.vx * dt;
+        push.vy += (-pk * push.y - pc * push.vy) * dt; push.y += push.vy * dt;
+        push.vrz += (-pk * push.rz - pc * push.vrz) * dt; push.rz += push.vrz * dt;
+        push.vrx += (-pk * push.rx - pc * push.vrx) * dt; push.rx += push.vrx * dt;
+      }
       /* reveal scale */
       var rs = reduced ? 1 : Ease.elasticOut(1, 0.6)(Math.min(t / 1.5, 1));
       reveal.scale.setScalar(Math.max(rs, 0.001));
@@ -432,12 +572,13 @@
         mouse.x += (mouse.tx - mouse.x) * 0.06;
         mouse.y += (mouse.ty - mouse.y) * 0.06;
       }
-      board.position.set(pose.x + mouse.x * 0.55, pose.y + floatY - mouse.y * 0.32, 0);
+      board.position.set(pose.x + mouse.x * 0.55 + push.x,
+        pose.y + floatY - mouse.y * 0.32 + push.y, 0);
       board.scale.setScalar(pose.s * fitScale);
       spin.rotation.y = -Math.PI / 12 + pose.yaw + sway + mouse.x * 0.22;
-      spin.rotation.x = 0.119863065 - mouse.y * 0.12;
-      spin.rotation.z = mouse.x * -0.03;
-      updateBlob();
+      spin.rotation.x = 0.119863065 - mouse.y * 0.12 + push.rx;
+      spin.rotation.z = mouse.x * -0.03 + push.rz;
+      updateBlob(now);
 
       keys.forEach(function (k) {
         if (!reduced) {
@@ -445,13 +586,23 @@
           var dt = (t - k.dropAt) / 0.5;
           k.revealY = dt <= 0 ? 0.506 : dt >= 1 ? 0 : 0.506 * (1 - Ease.bounceOut(dt));
         }
-        /* tekan: travel -keyHeight*0.6, transisi 0.1s easeInOut, emissive 0.7 */
-        var dir = k.pressTarget - k.pressAmt;
-        var step = Math.sign(dir) * Math.min(Math.abs(dir), 1 / 60 / 0.1);
-        k.pressAmt += reduced ? dir : step;
-        var e = Ease.easeInOut(Math.max(0, Math.min(1, k.pressAmt)));
-        k.motion.position.y = k.revealY - e * KEY_H * 0.6;
-        k.mat.emissiveIntensity = e * 0.7;
+        /* tekan spring: travel -keyHeight*0.6 + emissive brand 0.7
+           (template 0.1s easeInOut); spring membuat keycap memantul
+           balik melewati posisi diam saat kursor pergi. Gelombang
+           tetangga = spring terpisah yang meluruh. */
+        if (reduced) { k.pressAmt = k.pressTarget; k.waveAmt = 0; }
+        else if (!instant) {
+          var kk = 420, cc = 26; /* cepat menekan, overshoot kecil */
+          k.pressVel += (kk * (k.pressTarget - k.pressAmt) - cc * k.pressVel) * dt;
+          k.pressAmt += k.pressVel * dt;
+          var wk = 300, wc = 13;
+          k.waveVel += (-wk * k.waveAmt - wc * k.waveVel) * dt;
+          k.waveAmt += k.waveVel * dt;
+        }
+        var e = Math.max(-0.3, Math.min(1.15, k.pressAmt));
+        k.motion.position.y = k.revealY - e * KEY_H * 0.6 -
+          Math.max(-0.2, Math.min(0.5, k.waveAmt)) * KEY_H * 0.22;
+        k.mat.emissiveIntensity = Math.max(0, Math.min(1, k.pressAmt)) * 0.7;
       });
       renderer.render(scene, camera);
     }
